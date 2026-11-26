@@ -1,0 +1,32 @@
+/**
+ * Plain 组件共享层（编译版）。
+ * 仅保留类型别名与 cx 透传；视图一律用 plain 的 JSX 编写，由 plain 编译器编译为直接 DOM。
+ *
+ * 规则（对照 plain 契约 lint）：
+ * - 不解构 props（PLAIN_E1105）；动态 props 是真 getter，直接读 props.x，
+ *   带默认值时包成 thunk：`const variant = () => props.variant ?? 'default'`。
+ * - 不快照 props（PLAIN_E1107 / E1112）；别把 props 取值存进组件体变量，
+ *   在 JSX / effect / 事件回调里直接读；children 是 lazy thunk，要显式调用 props.children()。
+ * - on* 事件 prop 与函数型 prop 读出来就是函数，直接调用 props.onXxx(...)；
+ *   内建元素属性只接受普通值，不传 getter / 函数。
+ * - 不用 JSX 属性展开（PLAIN_E1008 编译期硬错）；透传属性显式列出。
+ */
+import { cx as cxFn } from '../utils/cx';
+import type { Renderable } from 'plain';
+export declare const cx: typeof cxFn;
+export type { Renderable };
+/** 布尔属性 -> '' | undefined（约定：真返回空串使属性生效，假返回 undefined 不渲染） */
+export declare function numAttr(b: any): string | undefined;
+/**
+ * 纯布尔 HTML 属性（hidden / disabled 等）的取值：真 -> ''（渲染成 `hidden=""`，与 React 一致），
+ * 假 -> undefined（不渲染）。返回类型放宽为 any 是为了能直接喂给 JSX 的布尔属性位。
+ */
+export declare function boolAttr(b: boolean): any;
+/**
+ * 合并内联样式：base 为组件计算值，extra 为外部传入的 style。
+ * 注意：plain 的 style 属性只接受「对象或字符串」的求值结果，**不接受函数**
+ * （传函数会把函数本身写进 DOM）；属性表达式本身就在 effect 内求值，
+ * 因此这里直接用对象即可保持响应式。
+ * extra 为字符串时无法与组件计算值合并，按对象语义忽略（与 React 端 CSSProperties 一致）。
+ */
+export declare function mergeStyle(base: Record<string, any>, extra?: string | Record<string, any>): Record<string, any>;

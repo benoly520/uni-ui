@@ -1,11 +1,15 @@
 /* ============================================================
    uni-ui-h5 · 移动端设计令牌
-   源码统一使用 px（设计稿 375 宽），构建时由 postcss-pxtorem
-   自动转换为 rem；运行时由 src/flexible.ts 设置 html font-size。
-   1px 发丝线保留 px（minPixelValue: 2），不做转换。
+   源码基于 750 设计稿、使用 2 倍 px；构建时输出两份：
+   · dist/theme.css    → rem（rootValue 75，配合 html font-size = 视口/10）
+   · dist/theme.px.css → 1x CSS px（供宿主自定义适配或固定尺寸）
+   1px 发丝线始终保留 px；--h5-scale 供宿主整体缩放组件。
    ============================================================ */
 
 :root {
+  /* — 整体缩放：宿主可覆盖为数字，用于对齐自身根字号 / 适配方案 — */
+  --h5-scale: 1;
+
   /* — 品牌与语义色 — */
   --h5-color-brand: #0a84ff;
   --h5-color-brand-active: #0060df;
@@ -25,24 +29,24 @@
   --h5-color-border-active: rgba(0, 0, 0, 0.2);
 
   /* — 圆角 — */
-  --h5-radius-sm: 6px;
-  --h5-radius-md: 10px;
-  --h5-radius-pill: 999px;
+  --h5-radius-sm: calc(12px * var(--h5-scale));
+  --h5-radius-md: calc(20px * var(--h5-scale));
+  --h5-radius-pill: calc(1998px * var(--h5-scale));
 
   /* — 字体 — */
   --h5-font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue",
     "Microsoft YaHei", sans-serif;
-  --h5-font-size-sm: 14px;
-  --h5-font-size-md: 16px;
-  --h5-font-size-lg: 17px;
+  --h5-font-size-sm: calc(28px * var(--h5-scale));
+  --h5-font-size-md: calc(32px * var(--h5-scale));
+  --h5-font-size-lg: calc(34px * var(--h5-scale));
 
-  /* — 按钮尺寸（移动端触控高度不低于 44px）— */
-  --h5-btn-height-sm: 36px;
-  --h5-btn-height-md: 44px;
-  --h5-btn-height-lg: 50px;
-  --h5-btn-pad-sm: 12px;
-  --h5-btn-pad-md: 20px;
-  --h5-btn-pad-lg: 24px;
+  /* — 按钮尺寸（750 设计稿：72 / 88 / 100px，即 1x 36 / 44 / 50px）— */
+  --h5-btn-height-sm: calc(72px * var(--h5-scale));
+  --h5-btn-height-md: calc(88px * var(--h5-scale));
+  --h5-btn-height-lg: calc(100px * var(--h5-scale));
+  --h5-btn-pad-sm: calc(24px * var(--h5-scale));
+  --h5-btn-pad-md: calc(40px * var(--h5-scale));
+  --h5-btn-pad-lg: calc(48px * var(--h5-scale));
 
   /* — 动效 — */
   --h5-ease: cubic-bezier(0.2, 0.8, 0.3, 1);
@@ -77,7 +81,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: calc(12px * var(--h5-scale));
   box-sizing: border-box;
   height: var(--h5-btn-height-md);
   margin: 0;
@@ -106,7 +110,7 @@
 }
 
 .h5-btn:focus-visible {
-  box-shadow: 0 0 0 3px var(--h5-color-brand-soft);
+  box-shadow: 0 0 0 calc(6px * var(--h5-scale)) var(--h5-color-brand-soft);
 }
 
 /* — 尺寸 — */
@@ -209,10 +213,10 @@
 }
 
 .h5-btn__spinner {
-  width: 16px;
-  height: 16px;
+  width: calc(32px * var(--h5-scale));
+  height: calc(32px * var(--h5-scale));
   flex: 0 0 auto;
-  border: 2px solid currentColor;
+  border: calc(4px * var(--h5-scale)) solid currentColor;
   border-right-color: transparent;
   border-radius: 50%;
   animation: h5-btn-spin 700ms linear infinite;

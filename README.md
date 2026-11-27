@@ -63,8 +63,9 @@ pnpm dev
 ## H5 开发
 
 `h5/` 是独立的移动 Web 组件库，包名 `uni-ui-h5`，导入路径为
-`uni-ui-h5/react`、`uni-ui-h5/vue`、`uni-ui-h5/plain`、`uni-ui-h5/theme.css`。
-源码使用 px，构建时自动转换为 rem；组件契约与 PC 完全分离。
+`uni-ui-h5/react`、`uni-ui-h5/vue`、`uni-ui-h5/plain`、`uni-ui-h5/theme.css`、
+`uni-ui-h5/theme.px.css`。源码基于 750 设计稿、2 倍 px；构建输出 rem 与 1x px 两份样式，
+组件契约与 PC 完全分离。
 
 在本仓库根目录执行：
 

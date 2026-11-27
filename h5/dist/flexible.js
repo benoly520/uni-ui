@@ -3,7 +3,7 @@ function setupRem(options = {}) {
     return () => {
     };
   }
-  const { designWidth = 375, rootValue = 37.5, maxWidth = 750 } = options;
+  const { designWidth = 750, rootValue = 75, maxWidth = 750 } = options;
   const root = document.documentElement;
   const apply = () => {
     const viewportWidth = root.clientWidth || window.innerWidth || designWidth;

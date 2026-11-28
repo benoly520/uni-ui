@@ -68,16 +68,22 @@ function onOverlayMouseDown(e: MouseEvent) {
 
 let escHandler: ((e: KeyboardEvent) => void) | null = null;
 
+let focusFrame: number | undefined;
+
 function applyOpen(open: boolean) {
+  if (focusFrame !== undefined) cancelAnimationFrame(focusFrame);
+  focusFrame = undefined;
   const overlay = overlayRef.value;
   if (!overlay) return;
   if (open) {
     lastFocus = document.activeElement as HTMLElement | null;
     overlay.removeAttribute('inert');
     overlay.setAttribute('aria-hidden', 'false');
-    requestAnimationFrame(() => {
+    focusFrame = requestAnimationFrame(() => {
+      focusFrame = undefined;
+      if (!props.open || !overlay.isConnected) return;
       const f = focusables();
-      (f[0] ?? overlay).focus();
+      (f[0] ?? overlay.querySelector<HTMLElement>('[role="dialog"]'))?.focus();
     });
     // 先摘旧监听：immediate 与 onMounted 可能对同一开态调用两次，避免重复累积
     if (escHandler) document.removeEventListener('keydown', escHandler);
@@ -102,6 +108,7 @@ watch(() => props.open, applyOpen, { immediate: true });
 onMounted(() => applyOpen(props.open));
 
 onBeforeUnmount(() => {
+  if (focusFrame !== undefined) cancelAnimationFrame(focusFrame);
   if (escHandler) document.removeEventListener('keydown', escHandler);
 });
 
@@ -125,6 +132,7 @@ const labelText = () =>
       class="ui-drawer ui-glass"
       :class="side !== 'right' && `ui-drawer--${side}`"
       role="dialog"
+      tabindex="-1"
       aria-modal="true"
       :aria-label="labelText()"
     >

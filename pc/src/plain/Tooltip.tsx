@@ -105,6 +105,7 @@ export function Tooltip(props: TooltipProps) {
       };
     });
     return () => {
+      clearTimers();
       if (detach) {
         detach();
         detach = null;

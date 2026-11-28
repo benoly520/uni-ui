@@ -59,14 +59,14 @@ watch(
   (v) => {
     if (v) expanded.value = v.slice();
   },
-  { deep: true },
+  { deep: true, immediate: true },
 );
 watch(
   () => props.checkedKeys,
   (v) => {
     if (v) checked.value = v.slice();
   },
-  { deep: true },
+  { deep: true, immediate: true },
 );
 
 function toggleExpand(key: string) {

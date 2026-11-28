@@ -112,7 +112,9 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
   }, [open]);
 
   const onRootKey = (e: React.KeyboardEvent) => {
-    if (e.key === 'Escape') setOpen(false);
+    if (e.key !== 'Escape' || !open) return;
+    setOpen(false);
+    rootRef.current?.querySelector<HTMLButtonElement>('.ui-select-trigger')?.focus();
   };
 
   const onOptionClick = (opt: SelectOption) => {

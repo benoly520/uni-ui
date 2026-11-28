@@ -76,10 +76,11 @@ export function Drawer(props: DrawerProps) {
       setOpen(false);
       return;
     }
-    if (e.key !== 'Tab') return;
+    if (e.key !== 'Tab' || !isOpen()) return;
     const el = overlayEl;
     if (!el) return;
-    const f = el.querySelectorAll<HTMLElement>(FOCUSABLE);
+    const f = Array.from(el.querySelectorAll<HTMLElement>(FOCUSABLE))
+      .filter((node) => !node.matches(':disabled'));
     if (!f.length) return;
     const first = f[0];
     const last = f[f.length - 1];
@@ -95,8 +96,9 @@ export function Drawer(props: DrawerProps) {
   const refCb = (el: HTMLElement) => {
     overlayEl = el;
     el.addEventListener('keydown', onKeyDown);
-    applyInert();
+    const focusEffect = effect(syncFocus);
     return () => {
+      focusEffect.dispose();
       el.removeEventListener('keydown', onKeyDown);
       overlayEl = null;
     };
@@ -104,7 +106,7 @@ export function Drawer(props: DrawerProps) {
 
   // open 变化时同步 inert，并在打开时把焦点移入面板
   let lastFocus: HTMLElement | null = null;
-  effect(() => {
+  const syncFocus = () => {
     const open = isOpen();
     applyInert();
     if (!open) {
@@ -116,11 +118,12 @@ export function Drawer(props: DrawerProps) {
     lastFocus = document.activeElement as HTMLElement | null;
     requestAnimationFrame(() => {
       const el = overlayEl;
-      if (!el) return;
-      const f = el.querySelectorAll<HTMLElement>(FOCUSABLE);
-      (f[0] ?? el).focus();
+      if (!isOpen() || !el?.isConnected) return;
+      const f = Array.from(el.querySelectorAll<HTMLElement>(FOCUSABLE))
+        .filter((node) => !node.matches(':disabled'));
+      (f[0] ?? el.querySelector<HTMLElement>('[role="dialog"]'))?.focus();
     });
-  });
+  };
 
   const dialogLabel = () =>
     props.ariaLabel ||
@@ -148,6 +151,7 @@ export function Drawer(props: DrawerProps) {
         )}
         style={props.style}
         role="dialog"
+        tabindex={-1}
         aria-modal="true"
         aria-label={dialogLabel()}
       >

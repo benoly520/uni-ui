@@ -62,7 +62,7 @@ export const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(
     },
     ref,
   ) {
-    const isControlled = value != null;
+    const isControlled = value !== undefined;
     const rootRef = useRef<HTMLDivElement | null>(null);
     const popRef = useRef<HTMLDivElement | null>(null);
 
@@ -98,12 +98,13 @@ export const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(
     }, [isControlled, value]);
 
     const triggerText = (() => {
+      const committed = isControlled ? initFrom(value ?? null) : { start, end };
       if (range) {
-        if (start && end) return `${fmt(start)} ~ ${fmt(end)}`;
-        if (start) return fmt(start);
+        if (committed.start && committed.end) return `${fmt(committed.start)} ~ ${fmt(committed.end)}`;
+        if (committed.start) return fmt(committed.start);
         return placeholder ?? '选择日期区间';
       }
-      return start ? fmt(start) : placeholder ?? '选择日期';
+      return committed.start ? fmt(committed.start) : placeholder ?? '选择日期';
     })();
 
     const popAria = range ? '选择日期区间' : '选择日期';

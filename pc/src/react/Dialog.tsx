@@ -71,7 +71,7 @@ export const Dialog = forwardRef<HTMLDivElement, DialogProps>(function Dialog(
       overlay.setAttribute('aria-hidden', 'false');
       const id = requestAnimationFrame(() => {
         const f = focusables();
-        (f[0] ?? overlay).focus();
+        (f[0] ?? overlay.querySelector<HTMLElement>('[role="dialog"]'))?.focus();
       });
       return () => cancelAnimationFrame(id);
     } else {
@@ -127,6 +127,7 @@ export const Dialog = forwardRef<HTMLDivElement, DialogProps>(function Dialog(
         className={cx('ui-dialog', 'ui-glass', className)}
         style={style}
         role="dialog"
+        tabIndex={-1}
         aria-modal="true"
         aria-label={ariaLabel ?? (typeof title === 'string' ? title : '对话框')}
       >

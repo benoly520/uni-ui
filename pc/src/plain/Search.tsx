@@ -55,8 +55,9 @@ export function Search(props: SearchProps) {
   };
 
   const select = (o: SearchOption) => {
-    props.onSelect?.(o);
     if (!isControlled()) inner.set(o.label);
+    props.onChange?.(o.label);
+    props.onSelect?.(o);
     open.set(false);
     active.set(-1);
   };
@@ -78,8 +79,20 @@ export function Search(props: SearchProps) {
     }
   };
 
+  /** 外部点击关闭建议，卸载时回收同一个监听函数。 */
+  const refRoot = (el: HTMLElement) => {
+    const onClick = (event: MouseEvent) => {
+      if (el.contains(event.target as Node)) return;
+      open.set(false);
+      active.set(-1);
+    };
+    document.addEventListener('click', onClick);
+    return () => document.removeEventListener('click', onClick);
+  };
+
   return (
     <div
+      ref={refRoot}
       data-glass={props.glass === false ? 'off' : undefined}
       id={props.id}
       class={cx('ui-search', open() && 'open', props.className)}

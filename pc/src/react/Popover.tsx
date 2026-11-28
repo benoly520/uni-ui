@@ -1,6 +1,7 @@
 import React, {
   forwardRef,
   useCallback,
+  useEffect,
   useId,
   useRef,
   useState,
@@ -63,6 +64,7 @@ export const Popover = forwardRef<HTMLDivElement, PopoverProps>(function Popover
   const popId = id ?? autoId;
   const rootRef = useRef<HTMLDivElement>(null);
   const hideTimer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(hideTimer.current), []);
 
   const setOpen = useCallback(
     (next: boolean) => {

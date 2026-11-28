@@ -122,6 +122,15 @@ function toggleAll() {
   }
 }
 
+function onRowCheck(e: Event, key: string) {
+  toggleRow(key);
+  (e.target as HTMLInputElement).checked = selectedSet.value.has(key);
+}
+function onAllCheck(e: Event) {
+  toggleAll();
+  (e.target as HTMLInputElement).checked = allChecked.value;
+}
+
 function onRowClick(e: MouseEvent, key: string) {
   if (props.selectable && (e.target as HTMLElement).closest('.col-check')) return;
   if (props.selectable) toggleRow(key);
@@ -146,7 +155,7 @@ function onRowClick(e: MouseEvent, key: string) {
               class="row-check-all"
               aria-label="全选"
               :checked="allChecked"
-              @change="toggleAll"
+              @change="onAllCheck"
             />
           </th>
           <th
@@ -181,7 +190,7 @@ function onRowClick(e: MouseEvent, key: string) {
               class="row-check"
               aria-label="选择"
               :checked="selectedSet.has(row[rowKey])"
-              @change="toggleRow(row[rowKey])"
+              @change="onRowCheck($event, row[rowKey])"
               @click.stop
             />
           </td>

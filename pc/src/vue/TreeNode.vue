@@ -23,8 +23,10 @@ function onRowClick(e: MouseEvent) {
 function onCaretClick() {
   if (hasChildren.value) props.onExpand(props.node.key);
 }
-function onCheckClick() {
+function onCheckClick(e: Event) {
+  const input = e.target as HTMLInputElement;
   props.onCheck(props.node.key);
+  input.checked = isChecked.value;
 }
 </script>
 

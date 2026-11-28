@@ -1,6 +1,7 @@
 import React, {
   forwardRef,
   useCallback,
+  useEffect,
   useId,
   useRef,
   useState,
@@ -75,6 +76,10 @@ export const Tooltip = forwardRef<HTMLSpanElement, TooltipProps>(function Toolti
   const tipId = id ?? autoId;
   const hideTimer = useRef<number | undefined>(undefined);
   const showTimer = useRef<number | undefined>(undefined);
+  useEffect(() => () => {
+    window.clearTimeout(hideTimer.current);
+    window.clearTimeout(showTimer.current);
+  }, []);
 
   const setOpen = useCallback(
     (next: boolean) => {

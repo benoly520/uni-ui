@@ -31,7 +31,7 @@ const emit = defineEmits<{
   (e: 'change', value: DatePickerValue): void;
 }>();
 
-const isControlled = computed(() => props.value != null);
+const isControlled = computed(() => props.value !== undefined);
 const open = ref(false);
 // 根节点 ref：外部点击判定用自身实例，避免同页多实例时 querySelector 命中第一个
 const rootRef = ref<HTMLElement | null>(null);
@@ -60,7 +60,7 @@ function initFrom(v: DatePickerValue): { start: Date | null; end: Date | null; v
   return { start: s, end: null, view: new Date((s ?? today).getFullYear(), (s ?? today).getMonth(), 1) };
 }
 
-const init = initFrom(props.defaultValue ?? null);
+const init = initFrom(props.value ?? props.defaultValue ?? null);
 const view = ref<Date>(init.view);
 const start = ref<Date | null>(init.start);
 const end = ref<Date | null>(init.end);
@@ -68,8 +68,8 @@ const end = ref<Date | null>(init.end);
 watch(
   () => props.value,
   (v) => {
-    if (!isControlled.value || v == null) return;
-    const r = initFrom(v);
+    if (!isControlled.value) return;
+    const r = initFrom(v ?? null);
     start.value = r.start;
     end.value = r.end;
     view.value = r.view;
@@ -80,12 +80,13 @@ const popAria = computed(() => (props.range ? '选择日期区间' : '选择日�
 const triggerAria = computed(() => props['aria-label'] ?? popAria.value);
 
 const triggerText = computed(() => {
+  const committed = isControlled.value ? initFrom(props.value ?? null) : { start: start.value, end: end.value };
   if (props.range) {
-    if (start.value && end.value) return `${fmt(start.value)} ~ ${fmt(end.value)}`;
-    if (start.value) return fmt(start.value);
+    if (committed.start && committed.end) return `${fmt(committed.start)} ~ ${fmt(committed.end)}`;
+    if (committed.start) return fmt(committed.start);
     return props.placeholder ?? '选择日期区间';
   }
-  return start.value ? fmt(start.value) : props.placeholder ?? '选择日期';
+  return committed.start ? fmt(committed.start) : props.placeholder ?? '选择日期';
 });
 
 function commit(s: Date | null, e: Date | null) {

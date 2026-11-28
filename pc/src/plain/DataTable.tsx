@@ -157,7 +157,10 @@ export function DataTable(props: DataTableProps) {
                   class="row-check-all"
                   aria-label="全选"
                   checked={allChecked()}
-                  onChange={toggleAll}
+                  onChange={(e: Event) => {
+                    toggleAll();
+                    (e.target as HTMLInputElement).checked = allChecked();
+                  }}
                 />
               </th>
             )}
@@ -202,7 +205,10 @@ export function DataTable(props: DataTableProps) {
                       class="row-check"
                       aria-label="选择"
                       checked={isSel()}
-                      onChange={() => toggleRow(key)}
+                      onChange={(e: Event) => {
+                        toggleRow(key);
+                        (e.target as HTMLInputElement).checked = isSel();
+                      }}
                       onClick={(e: MouseEvent) => e.stopPropagation()}
                     />
                   </td>

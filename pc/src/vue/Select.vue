@@ -78,6 +78,11 @@ function onOptionClick(opt: SelectOption) {
 }
 
 const rootRef = ref<HTMLElement | null>(null);
+function onRootKey(e: KeyboardEvent) {
+  if (e.key !== 'Escape' || !open.value) return;
+  open.value = false;
+  rootRef.value?.querySelector<HTMLButtonElement>('.ui-select-trigger')?.focus();
+}
 function onDocClick(e: MouseEvent) {
   if (rootRef.value && !rootRef.value.contains(e.target as Node)) open.value = false;
 }
@@ -95,7 +100,7 @@ onBeforeUnmount(() => document.removeEventListener('click', onDocClick));
     class="ui-select"
     :class="open && 'open'"
     :data-multiple="multiple || undefined"
-    @keydown="(e: KeyboardEvent) => { if (e.key === 'Escape') open = false; }"
+    @keydown="onRootKey"
   >
     <button
       type="button"

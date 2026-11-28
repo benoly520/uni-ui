@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from 'vue';
+import { computed, onMounted, onBeforeUnmount, ref, watch } from 'vue';
 
 interface VTableColumn {
   key: string;
@@ -64,9 +64,13 @@ const windowRows = computed(() => {
 });
 
 // 父级替换 rows（尤其变短）后即时重算窗口，避免沿用旧 range 渲染越界行
-watch(() => [props.rows.length, props.rowHeight], recompute);
+watch(() => [props.rows.length, props.rowHeight, props.buffer], recompute);
 
-onMounted(recompute);
+onMounted(() => {
+  recompute();
+  window.addEventListener('resize', recompute);
+});
+onBeforeUnmount(() => window.removeEventListener('resize', recompute));
 </script>
 
 <template>

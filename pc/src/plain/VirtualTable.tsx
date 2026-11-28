@@ -1,4 +1,4 @@
-import { signal } from 'plain';
+import { signal, effect } from 'plain';
 import { cx } from './_shared';
 
 export interface VTableColumn {
@@ -57,23 +57,44 @@ export function VirtualTable(props: VirtualTableProps) {
   const windowIndices = () => {
     const [s, e] = range();
     const out: number[] = [];
-    for (let i = s; i < e; i++) out.push(i);
+    for (let i = s; i < Math.min(e, total()); i++) out.push(i);
     return out;
   };
 
-  let vtEl: HTMLElement | null = null;
   const refVt = (el: HTMLElement) => {
-    vtEl = el;
     const onResize = () => recompute(el.scrollTop, el.clientHeight);
+    const windowEffect = effect(onResize);
     window.addEventListener('resize', onResize);
     return () => {
+      windowEffect.dispose();
       window.removeEventListener('resize', onResize);
-      vtEl = null;
     };
   };
-  // 初始窗口（一次性，无泄漏）
-  requestAnimationFrame(() => {
-    if (vtEl) recompute(vtEl.scrollTop, vtEl.clientHeight);
+
+  /** 按当前窗口创建行，确保索引变化后内容与偏移同时更新。 */
+  const renderRows = () => windowIndices().map((i) => {
+    const row = () => (props.rows as Record<string, any>[])[i];
+    const rh = () => Number(props.rowHeight ?? 33);
+    return (
+      <div
+        key={i}
+        class="ui-vtable-row"
+        style={{ ...gridStyle(), transform: `translateY(${i * rh()}px)` }}
+      >
+        {(props.columns as VTableColumn[]).map((col) => {
+          const trend = () => row() ? col.trend?.(row()) : undefined;
+          return (
+            <span
+              class={cx(col.sticky && 'sticky-col', col.numeric && 'ui-num',
+                trend() && `ui-num--${trend()}`)}
+              data-num={col.numeric || undefined}
+            >
+              {row()?.[col.key]}
+            </span>
+          );
+        })}
+      </div>
+    );
   });
 
   const ariaLabel = () => props.ariaLabel;
@@ -103,33 +124,7 @@ export function VirtualTable(props: VirtualTableProps) {
           class="ui-vtable-viewport"
           style={{ height: `${total() * Number(props.rowHeight ?? 33)}px` }}
         >
-          {(windowIndices()).map((i) => {
-            const row = (props.rows as Record<string, any>[])[i];
-            const rh = Number(props.rowHeight ?? 33);
-            return (
-              <div
-                class="ui-vtable-row"
-                // plain 的 style 只接受「对象或字符串」求值结果，传取值函数会被静默丢弃
-                style={{ ...gridStyle(), transform: `translateY(${i * rh}px)` }}
-              >
-                {(props.columns as VTableColumn[]).map((col) => {
-                  const t = () => (col.trend ? col.trend(row) : undefined);
-                  return (
-                    <span
-                      class={cx(
-                        col.sticky && 'sticky-col',
-                        col.numeric && 'ui-num',
-                        t() && `ui-num--${t()}`,
-                      )}
-                      data-num={col.numeric || undefined}
-                    >
-                      {row[col.key]}
-                    </span>
-                  );
-                })}
-              </div>
-            );
-          })}
+          {renderRows()}
         </div>
       </div>
       <div class="ui-vtable-meta">渲染 {range()[1] - range()[0]} 行 / 共 {total()} 行</div>

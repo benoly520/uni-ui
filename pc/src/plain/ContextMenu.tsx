@@ -92,6 +92,8 @@ export function ContextMenu(props: ContextMenuProps) {
 
   const refCb = (el: HTMLElement) => {
     rootEl = el;
+    document.addEventListener('mousedown', onDoc);
+    document.addEventListener('keydown', onKey);
     const t = getTarget();
     if (t && t.addEventListener) {
       const onCtx = (e: MouseEvent) => {
@@ -100,8 +102,6 @@ export function ContextMenu(props: ContextMenuProps) {
         setOpen(true);
       };
       t.addEventListener('contextmenu', onCtx);
-      document.addEventListener('mousedown', onDoc);
-      document.addEventListener('keydown', onKey);
       return () => {
         t.removeEventListener('contextmenu', onCtx);
         document.removeEventListener('mousedown', onDoc);
@@ -110,6 +110,8 @@ export function ContextMenu(props: ContextMenuProps) {
       };
     }
     return () => {
+      document.removeEventListener('mousedown', onDoc);
+      document.removeEventListener('keydown', onKey);
       rootEl = null;
     };
   };

@@ -57,7 +57,7 @@ export function Select(props: SelectProps) {
     return isMulti() ? labels.join('、') : labels[0] ?? placeholder();
   };
   const filtered = () => {
-    const q = query().toLowerCase();
+    const q = query().trim().toLowerCase();
     const o = opts() || [];
     if (!searchable() || !q) return o;
     return o.filter(
@@ -90,7 +90,9 @@ export function Select(props: SelectProps) {
     open.set(false);
   };
   const onDocKey = (e: KeyboardEvent) => {
-    if (e.key === 'Escape' && open()) open.set(false);
+    if (e.key !== 'Escape' || !open() || !rootEl?.contains(e.target as Node)) return;
+    open.set(false);
+    rootEl.querySelector<HTMLButtonElement>('.ui-select-trigger')?.focus();
   };
   const refRoot = (el: HTMLElement) => {
     rootEl = el;

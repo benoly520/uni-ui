@@ -36,7 +36,7 @@ const startOfMonth = (d: Date | null) =>
  */
 export function DatePicker(props: DatePickerProps) {
   const range = () => props.range ?? false;
-  const isControlled = () => props.value != null;
+  const isControlled = () => props.value !== undefined;
   const placeholder = () => props.placeholder;
   const ariaLabel = () => props['aria-label'];
   const inner = signal<DatePickerValue>(
@@ -47,12 +47,16 @@ export function DatePicker(props: DatePickerProps) {
         : null,
   );
   const get = () => (isControlled() ? (props.value as DatePickerValue) : inner());
+  /** 读取已提交日期所在月份，空区间回退当前月份。 */
+  const selectedMonth = () => {
+    const value = get();
+    const start = Array.isArray(value) ? value[0] : value;
+    return startOfMonth(parse(start));
+  };
 
   const open = signal(false);
-  const view = signal<Date>(
-    startOfMonth(parse(range() ? (get() as any[])[0] : (get() as string))) || new Date(),
-  );
-  const rangeSel = signal<any>(range() ? get() : null);
+  const view = signal<Date>(selectedMonth());
+  const rangeSel = signal<any>(range() ? (get() ?? [null, null]) : null);
 
   const dataRange = () => (range() ? '' : undefined);
 
@@ -162,8 +166,17 @@ export function DatePicker(props: DatePickerProps) {
     );
   };
 
+  const refRoot = (el: HTMLElement) => {
+    const onDoc = (event: MouseEvent) => {
+      if (!el.contains(event.target as Node)) open.set(false);
+    };
+    document.addEventListener('mousedown', onDoc);
+    return () => document.removeEventListener('mousedown', onDoc);
+  };
+
   return (
     <div
+      ref={refRoot}
       data-glass={props.glass === false ? 'off' : undefined}
       id={props.id}
       class={cx('ui-datepicker', props.className)}
@@ -180,9 +193,7 @@ export function DatePicker(props: DatePickerProps) {
           e.stopPropagation();
           if (!open()) {
             if (range()) rangeSel.set(get() || [null, null]);
-            view.set(
-              startOfMonth(parse(range() ? (get() as any[])[0] : (get() as string))) || new Date(),
-            );
+            view.set(selectedMonth());
           }
           open.set(!open());
         }}
@@ -249,8 +260,7 @@ export function DatePicker(props: DatePickerProps) {
             class="ui-btn ui-btn--primary ui-size-sm"
             data-act="clear"
             onClick={() => {
-              const empty: any = range() ? [null, null] : null;
-              setVal(empty);
+              setVal(null);
               if (range()) rangeSel.set([null, null]);
               // 契约 datepicker.behavior.md：清除保留弹层，仅复位选中与占位文案（不收起）
 

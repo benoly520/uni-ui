@@ -79,7 +79,7 @@ export const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(
       overlay.setAttribute('aria-hidden', 'false');
       const id = requestAnimationFrame(() => {
         const f = focusables();
-        (f[0] ?? overlay).focus();
+        (f[0] ?? overlay.querySelector<HTMLElement>('[role="dialog"]'))?.focus();
       });
       return () => cancelAnimationFrame(id);
     } else {
@@ -135,6 +135,7 @@ export const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(
         className={cx('ui-drawer', 'ui-glass', side !== 'right' && `ui-drawer--${side}`, className)}
         style={style}
         role="dialog"
+        tabIndex={-1}
         aria-modal="true"
         aria-label={ariaLabel ?? (typeof title === 'string' ? title : '抽屉')}
       >

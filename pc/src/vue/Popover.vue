@@ -24,6 +24,7 @@ const props = withDefaults(
   }>(),
   {
     glass: true,
+    open: undefined,
     defaultOpen: false,
     ariaLabel: 'Popover',
   },
@@ -41,6 +42,7 @@ const open = computed(() => (isControlled.value ? (props.open as boolean) : inne
 
 const rootRef = ref<HTMLElement | null>(null);
 let hideTimer: number | undefined;
+onUnmounted(() => window.clearTimeout(hideTimer));
 
 function setOpen(next: boolean) {
   if (!isControlled.value) innerOpen.value = next;

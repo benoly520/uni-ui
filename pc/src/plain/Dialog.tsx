@@ -57,15 +57,15 @@ export function Dialog(props: DialogProps) {
 
   const refCb = (el: HTMLElement) => {
     overlayEl = el;
-    applyInert();
     const onKey = (e: KeyboardEvent) => {
       if (closeOnEsc() && e.key === 'Escape' && isOpen()) {
         e.preventDefault();
         setOpen(false);
         return;
       }
-      if (e.key !== 'Tab') return;
-      const f = el.querySelectorAll<HTMLElement>(FOCUSABLE);
+      if (e.key !== 'Tab' || !isOpen()) return;
+      const f = Array.from(el.querySelectorAll<HTMLElement>(FOCUSABLE))
+        .filter((node) => !node.matches(':disabled'));
       if (!f.length) return;
       const first = f[0];
       const last = f[f.length - 1];
@@ -78,25 +78,33 @@ export function Dialog(props: DialogProps) {
       }
     };
     el.addEventListener('keydown', onKey);
-    return () => el.removeEventListener('keydown', onKey);
+    const focusEffect = effect(syncFocus);
+    return () => {
+      focusEffect.dispose();
+      el.removeEventListener('keydown', onKey);
+      overlayEl = null;
+    };
   };
 
   let lastFocus: HTMLElement | null = null;
-  effect(() => {
+  const syncFocus = () => {
     const open = isOpen();
     applyInert();
     if (open) {
       // 记录打开前的焦点元素，关闭时归还（契约 dialog.behavior.md:26）
       lastFocus = document.activeElement as HTMLElement | null;
       requestAnimationFrame(() => {
-        const f = overlayEl?.querySelectorAll<HTMLElement>(FOCUSABLE);
-        if (f && f.length) f[0].focus();
+        const el = overlayEl;
+        if (!isOpen() || !el?.isConnected) return;
+        const f = Array.from(el.querySelectorAll<HTMLElement>(FOCUSABLE))
+          .filter((node) => !node.matches(':disabled'));
+        (f[0] ?? el.querySelector<HTMLElement>('[role="dialog"]'))?.focus();
       });
     } else {
       lastFocus?.focus?.();
       lastFocus = null;
     }
-  });
+  };
 
   const dialogLabel = () =>
     props.ariaLabel ||
@@ -119,6 +127,7 @@ export function Dialog(props: DialogProps) {
         class={cx('ui-dialog', 'ui-glass', props.className)}
         style={props.style}
         role="dialog"
+        tabindex={-1}
         aria-modal="true"
         aria-label={dialogLabel()}
       >

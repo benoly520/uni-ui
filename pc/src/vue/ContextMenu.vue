@@ -77,7 +77,7 @@ watch(isOpen, (o) => {
     if (onDoc) document.removeEventListener('mousedown', onDoc);
     if (onKey) document.removeEventListener('keydown', onKey);
   }
-});
+}, { immediate: true });
 
 watch(
   () => [isOpen.value, pos.value, props.items],
@@ -88,7 +88,7 @@ watch(
     let py = pos.value.y;
     if (px + r.width > window.innerWidth) px = px - r.width;
     if (py + r.height > window.innerHeight) py = py - r.height;
-    pos.value = { x: px, y: py };
+    if (px !== pos.value.x || py !== pos.value.y) pos.value = { x: px, y: py };
   },
   { deep: true },
 );

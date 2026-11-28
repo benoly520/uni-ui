@@ -7,7 +7,7 @@ function nextTipId() {
 </script>
 
 <script setup lang="ts">
-import { computed, cloneVNode, ref, type CSSProperties, type VNode } from 'vue';
+import { computed, cloneVNode, ref, onBeforeUnmount, type CSSProperties, type VNode } from 'vue';
 
 type TooltipVariant = 'invert' | 'surface';
 type TooltipPlacement = 'top' | 'bottom' | 'left' | 'right';
@@ -35,6 +35,7 @@ const props = withDefaults(
   }>(),
   {
     glass: true,
+    open: undefined,
     variant: 'surface',
     placement: 'top',
     defaultOpen: false,
@@ -60,6 +61,8 @@ function clearTimers() {
   window.clearTimeout(hideTimer);
   window.clearTimeout(showTimer);
 }
+onBeforeUnmount(clearTimers);
+
 function setOpen(next: boolean) {
   if (!isControlled.value) innerOpen.value = next;
   emit('open-change', next);

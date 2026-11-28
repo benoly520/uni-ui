@@ -124,7 +124,10 @@ export function Tree(props: TreeProps) {
               checked={isOn()}
               aria-label={'选择 ' + label()}
               onClick={(e: MouseEvent) => e.stopPropagation()}
-              onChange={() => toggleCheck(node)}
+              onChange={(e: Event) => {
+                toggleCheck(node);
+                (e.target as HTMLInputElement).checked = isOn();
+              }}
             />
           )}
           <span class="ui-tree-label">{label()}</span>

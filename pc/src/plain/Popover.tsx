@@ -58,11 +58,14 @@ export function Popover(props: PopoverProps) {
   let rootEl: HTMLElement | null = null;
   const refCb = (el: HTMLElement) => {
     rootEl = el;
-    const trigger = el.firstElementChild as HTMLElement | null;
-    if (trigger) {
+    const first = el.firstElementChild as HTMLElement | null;
+    const trigger = first?.classList.contains('ui-popover-panel') ? null : first;
+    const ariaEffect = effect(() => {
+      if (!trigger) return;
       trigger.setAttribute('aria-controls', popId());
-      // 初始态也要写 aria-expanded：下面的 effect 首次运行时 ref 可能还没绑定
       trigger.setAttribute('aria-expanded', shown() ? 'true' : 'false');
+    });
+    if (trigger) {
       const onClick = () => setOpen(!shown());
       const onFocusIn = () => show();
       const onFocusOut = (e: FocusEvent) => {
@@ -73,6 +76,8 @@ export function Popover(props: PopoverProps) {
       el.addEventListener('focusin', onFocusIn);
       el.addEventListener('focusout', onFocusOut);
       return () => {
+        window.clearTimeout(hideTimer);
+        ariaEffect.dispose();
         trigger.removeEventListener('click', onClick);
         el.removeEventListener('focusin', onFocusIn);
         el.removeEventListener('focusout', onFocusOut);
@@ -80,19 +85,11 @@ export function Popover(props: PopoverProps) {
       };
     }
     return () => {
+      window.clearTimeout(hideTimer);
+      ariaEffect.dispose();
       rootEl = null;
     };
   };
-  // 显隐或 ID 变化后同步触发元素的无障碍属性
-  effect(() => {
-    const id = popId();
-    const expanded = shown() ? 'true' : 'false';
-    const trigger = rootEl?.firstElementChild as HTMLElement | null;
-    if (trigger) {
-      trigger.setAttribute('aria-controls', id);
-      trigger.setAttribute('aria-expanded', expanded);
-    }
-  });
 
   return (
     <div

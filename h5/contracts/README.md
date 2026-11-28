@@ -5,9 +5,8 @@
 
 ## 定位
 
-- H5 是独立产品：React / Vue / Plain 三套视图实现 + 一套无框架 Vanilla 控制器，
-  共享本目录的契约与 `theme.css` token。
-- 一致性靠 **契约 + DOM 快照对拍** 保证：四端产物标签、class、层级必须逐字一致。
+- H5 是独立产品：React / Vue / Plain 三套视图实现，共享本目录的契约与 `theme.css` token。
+- 一致性靠 **契约 + DOM 快照对拍** 保证：三端产物标签、class、层级必须逐字一致。
 - 设计基线是移动端：触控优先、375 设计稿（1x CSS px）、默认 px 产物 + 可选 rem 产物。
 
 ## 每个组件的契约文件
@@ -31,15 +30,13 @@
 2. **颜色零硬编码**：组件样式只引用 `--h5-*` token（白 / 黑文本对比除外）。
 3. **默认 1x px**：源码基于 375 设计稿写 1x CSS px；构建默认输出 px，另可选输出 rem；
    750 设计稿贡献组件时先 ÷2；1px 发丝线保留 px。
-4. **四端同构**：React / Vue / Plain / Vanilla 的 props / options 命名、默认值、class 顺序、
-   DOM 层级一致。
+4. **三端同构**：React / Vue / Plain 的 props 命名、默认值、class 顺序、DOM 层级一致。
 5. **宿主适配不侵入**：库不自动设置根字号；默认用 `theme.css`，标准 flexible 可选用
    `theme.rem.css`，特殊方案覆盖 `--h5-scale` 或由宿主自行转换。
-6. **先改契约再改实现**：行为或 DOM 变更必须先更新本目录，再同步四端实现。
+6. **先改契约再改实现**：行为或 DOM 变更必须先更新本目录，再同步三端实现。
 
 ## 当前进度
 
 - [x] `button.{api,behavior,dom}.md`
-- [x] `button.vanilla.md`
 - [x] `token.md`
 - [x] `icon.md`

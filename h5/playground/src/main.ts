@@ -9,7 +9,6 @@ import { buttonCases } from './cases';
 import { reactCases } from './react-demos';
 import { vueCases } from './vue-demos';
 import { plainCases } from './plain-demos';
-import { mountVanillaCase } from './vanilla-demos';
 
 // 演示以手机宽度封顶，避免桌面端根字号被放大；生产环境按产品需要选择 maxWidth。
 setupRem({ maxWidth: 430 });
@@ -23,7 +22,7 @@ app.innerHTML = `
       <button class="h5-btn h5-btn--ghost h5-btn--small" id="pg-theme" type="button">暗色</button>
     </div>
   </header>
-  <p class="pg-hint">React / Vue / Plain / Vanilla 渲染同一组用例；Playground 作为宿主按 375 / 37.5 将库的 px 转为 rem。</p>
+  <p class="pg-hint">React / Vue / Plain 渲染同一组用例；Playground 作为宿主按 375 / 37.5 将库的 px 转为 rem。</p>
   <main class="pg-main" id="pg-main"></main>
 `;
 
@@ -83,8 +82,6 @@ createPanel('Vue 3', 'vue 3', (stage, index) => {
 createPanel('Plain', 'direct DOM', (stage, index) => {
   mountPlain(stage, () => plainCases[index]());
 });
-
-createPanel('Vanilla', 'no framework', mountVanillaCase);
 
 /* — 明暗主题切换 — */
 const themeBtn = document.getElementById('pg-theme') as HTMLButtonElement;

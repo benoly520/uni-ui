@@ -1,4 +1,4 @@
-/** Button 演示用例的唯一元数据来源：四端按相同顺序渲染同一组标题与说明。 */
+/** Button 演示用例的唯一元数据来源：三端按相同顺序渲染同一组标题与说明。 */
 export interface ButtonCaseMeta {
   title: string;
   desc: string;

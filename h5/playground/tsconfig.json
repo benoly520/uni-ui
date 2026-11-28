@@ -12,7 +12,6 @@
       "uni-ui-h5/react": ["../src/react/index.ts"],
       "uni-ui-h5/vue": ["../src/vue/index.ts"],
       "uni-ui-h5/plain": ["../src/plain/index.ts"],
-      "uni-ui-h5/vanilla": ["../src/vanilla/index.ts"],
       "uni-ui-h5/flexible": ["../src/flexible.ts"],
       "uni-ui-h5/theme.css": ["../theme.css"],
       "plain": ["../../../plain-framework/dist/index.d.ts"],

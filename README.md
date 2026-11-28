@@ -7,7 +7,7 @@
 | 目录 | 场景 | 状态 |
 | --- | --- | --- |
 | [`pc/`](./pc/README.md) | 桌面 Web，支持 React / Vue / Plain | 已有组件库 |
-| [`h5/`](./h5/README.md) | 移动 Web，支持 React / Vue / Plain + Vanilla（无框架） | 已有组件库（Button） |
+| [`h5/`](./h5/README.md) | 移动 Web，支持 React / Vue / Plain | 已有组件库（Button） |
 | `weapp/` | 微信小程序 | 目录预留，尚未实现 |
 | `tui/` | 终端交互界面（TUI），不是脚手架 CLI | 目录预留，尚未实现 |
 
@@ -17,8 +17,7 @@
 - 不创建跨端的 `shared`、`core`、公共 token 包，也不通过相对路径引用其他端的文件。
 - 只在品牌色、视觉气质、状态色语义等设计理念上保持一致，各端分别实现。
 - 允许重复代码，不为去重引入跨端耦合；各端不要求相同 DOM、API 或组件清单。
-- 同一端内部可以共享主题、工具和契约；PC 与 H5 的 React / Vue / Plain 应在各自端内对齐；
-  H5 另有遵循同一契约的 Vanilla 入口。
+- 同一端内部可以共享主题、工具和契约；PC 与 H5 的 React / Vue / Plain 应在各自端内对齐。
 - 微信小程序和 TUI 的技术选型独立决定，不预设沿用 Web 的三个框架。
 - 每个实际实现的端应能脱离本仓库的其他端独立开发、构建和发布。
 
@@ -64,9 +63,9 @@ pnpm dev
 ## H5 开发
 
 `h5/` 是独立的移动 Web 组件库，包名 `uni-ui-h5`，导入路径为
-`uni-ui-h5/react`、`uni-ui-h5/vue`、`uni-ui-h5/plain`、`uni-ui-h5/vanilla`、
+`uni-ui-h5/react`、`uni-ui-h5/vue`、`uni-ui-h5/plain`、
 `uni-ui-h5/theme.css`、`uni-ui-h5/theme.rem.css`。源码与默认产物使用 375 基准 1x CSS px，
-另提供可选 rem 产物；Vanilla 为无框架 DOM 入口；组件契约与 PC 完全分离。
+另提供可选 rem 产物；组件契约与 PC 完全分离。
 
 在本仓库根目录执行：
 

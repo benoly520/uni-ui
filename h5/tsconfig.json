@@ -20,5 +20,5 @@
     "rootDir": "src",
     "types": ["react", "react-dom", "vite/client"]
   },
-  "include": ["src/react", "src/vue", "src/vanilla", "src/utils", "src/flexible.ts", "env.d.ts"]
+  "include": ["src/react", "src/vue", "src/utils", "src/flexible.ts", "env.d.ts"]
 }

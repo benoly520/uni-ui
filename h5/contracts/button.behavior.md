@@ -1,6 +1,6 @@
 # Button · 行为契约（button.behavior.md）
 
-> 移动端交互基线：触控优先，不依赖 hover；四端行为与 ARIA 必须一致。
+> 移动端交互基线：触控优先，不依赖 hover；三端行为与 ARIA 必须一致。
 
 ## 交互状态
 
@@ -14,7 +14,6 @@
 
 - 不使用 hover 作为必要反馈；移动端以 `:active` 与 loading 为主要反馈。
 - `focus-visible` 只在键盘 / 辅助设备聚焦时出现，触控点击不显示光环。
-- Vanilla 使用原生 `click` 监听，并在 `disabled` / `loading` 时阻止回调，行为与组件端一致。
 
 ## 状态机
 

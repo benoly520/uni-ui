@@ -1,7 +1,7 @@
 {
   "name": "uni-ui-h5",
   "version": "0.1.0",
-  "description": "面向移动 Web 的独立组件库（React 18 + Vue 3 + Plain + Vanilla），源码与默认产物使用 375 基准 1x CSS px，另提供可选 rem 产物。",
+  "description": "面向移动 Web 的独立组件库（React 18 + Vue 3 + Plain），源码与默认产物使用 375 基准 1x CSS px，另提供可选 rem 产物。",
   "type": "module",
   "license": "MIT",
   "author": "benoly520",
@@ -36,14 +36,6 @@
       "types": "./dist/plain/*.d.ts",
       "import": "./dist/plain/*.js"
     },
-    "./vanilla": {
-      "types": "./dist/vanilla/index.d.ts",
-      "import": "./dist/vanilla.js"
-    },
-    "./vanilla/*": {
-      "types": "./dist/vanilla/*.d.ts",
-      "import": "./dist/vanilla/*.js"
-    },
     "./flexible": {
       "types": "./dist/flexible.d.ts",
       "import": "./dist/flexible.js"
@@ -62,27 +54,13 @@
     "types:plain": "tsc -p tsconfig.plain.json",
     "typecheck": "vue-tsc -p tsconfig.json --noEmit",
     "typecheck:plain": "tsc --noEmit -p tsconfig.plain.json",
-    "test": "node --test test/plain/*.test.mjs test/vanilla/*.test.mjs"
+    "test": "node --test test/plain/*.test.mjs"
   },
   "peerDependencies": {
     "plain": "^0.7.0",
     "react": "^18.0.0",
     "react-dom": "^18.0.0",
     "vue": "^3.4.0"
-  },
-  "peerDependenciesMeta": {
-    "plain": {
-      "optional": true
-    },
-    "react": {
-      "optional": true
-    },
-    "react-dom": {
-      "optional": true
-    },
-    "vue": {
-      "optional": true
-    }
   },
   "devDependencies": {
     "@types/react": "^18.3.0",

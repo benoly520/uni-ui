@@ -22,7 +22,7 @@ app.innerHTML = `
       <button class="h5-btn h5-btn--ghost h5-btn--small" id="pg-theme" type="button">暗色</button>
     </div>
   </header>
-  <p class="pg-hint">React / Vue / Plain 渲染同一组用例；根字号随视口缩放，组件尺寸由 rem 驱动。</p>
+  <p class="pg-hint">React / Vue / Plain 渲染同一组用例；Playground 作为宿主按 375 / 37.5 将库的 px 转为 rem。</p>
   <main class="pg-main" id="pg-main"></main>
 `;
 

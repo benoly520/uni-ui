@@ -1,7 +1,7 @@
 {
   "name": "uni-ui-h5",
   "version": "0.1.0",
-  "description": "面向移动 Web 的独立组件库（React 18 + Vue 3 + Plain），源码基于 750 设计稿 2 倍 px，构建输出 rem 与 1x px 两份样式。",
+  "description": "面向移动 Web 的独立组件库（React 18 + Vue 3 + Plain），源码与默认产物使用 375 基准 1x CSS px，另提供可选 rem 产物。",
   "type": "module",
   "license": "MIT",
   "author": "benoly520",
@@ -41,7 +41,7 @@
       "import": "./dist/flexible.js"
     },
     "./theme.css": "./dist/theme.css",
-    "./theme.px.css": "./dist/theme.px.css"
+    "./theme.rem.css": "./dist/theme.rem.css"
   },
   "main": "./dist/react.js",
   "module": "./dist/react.js",

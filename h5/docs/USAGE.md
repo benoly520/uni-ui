@@ -1,8 +1,8 @@
 # uni-ui-h5 使用指南
 
-`uni-ui-h5` 是面向 **移动 Web** 的独立组件库，同时支持 **React 18** / **Vue 3** / **Plain**。
-源码与默认产物使用 **375 设计稿、1x CSS px**，不依赖宿主根字号；另提供可选 rem 产物。
-组件本身零样式，视觉来自主题文件的 `--h5-*` token。
+`uni-ui-h5` 是面向 **移动 Web** 的独立组件库，同时支持 **React 18** / **Vue 3** / **Plain**，
+并提供无框架 **Vanilla** 入口。源码与默认产物使用 **375 设计稿、1x CSS px**，不依赖宿主根字号；
+另提供可选 rem 产物。组件本身零样式，视觉来自主题文件的 `--h5-*` token。
 
 ---
 
@@ -17,9 +17,12 @@ npm i uni-ui-h5 vue
 
 # Plain 项目（另需 plain 运行时与编译器）
 npm i uni-ui-h5 plain
+
+# Vanilla（无框架）
+npm i uni-ui-h5
 ```
 
-`react` / `react-dom` / `vue` / `plain` 均为 **peer 依赖**，按所选端安装。
+`react` / `react-dom` / `vue` / `plain` 均为**可选 peer 依赖**，按所选端安装；Vanilla 不需要额外依赖。
 
 ## 2. 引入组件
 
@@ -70,6 +73,26 @@ export function Actions() {
 ```
 
 Plain 的 `.tsx` 需由 `plain/vite` 插件编译为直接 DOM；写法见 `playground/src/plain-demos.tsx`。
+
+### Vanilla
+
+```ts
+import 'uni-ui-h5/theme.css';
+import { createButton } from 'uni-ui-h5/vanilla';
+
+const save = createButton({
+  children: '保存',
+  onClick: () => console.log('保存'),
+});
+
+document.querySelector('#actions')!.append(save.el);
+
+// 异步提交
+save.update({ loading: true });
+```
+
+`createButton` 只创建节点，不自动挂载；`update` 合并选项并重新渲染；`destroy` 移除监听并从 DOM
+移除节点。完整生命周期与选项见 [`contracts/button.vanilla.md`](../contracts/button.vanilla.md)。
 
 > **关键约束**：必须 `import 'uni-ui-h5/theme.css'` 一次（标准 flexible 可改用
 > `uni-ui-h5/theme.rem.css`）。组件文件不携带任何样式（无 scoped / 无运行时 CSS-in-JS），
@@ -171,16 +194,18 @@ SSR 环境调用会直接返回空函数，不会访问 DOM。
 - `size`：`large` / `medium`（默认）/ `small`
 - `block` 通栏、`round` 胶囊、`loading` 加载态、`disabled` 禁用
 - `icon` 图标节点、`type` 表单语义、`click` 事件（禁用 / 加载时不触发）
+- Vanilla：`createButton(options)`，返回 `{ el, update, destroy }`，零框架依赖
 
 完整 API、行为与 DOM 契约见：
 
 - [`contracts/button.api.md`](../contracts/button.api.md)
+- [`contracts/button.vanilla.md`](../contracts/button.vanilla.md)
 - [`contracts/button.behavior.md`](../contracts/button.behavior.md)
 - [`contracts/button.dom.md`](../contracts/button.dom.md)
 
 ## 6. Playground
 
-三端并排展示同一组 Button 用例。Playground 作为宿主，通过 PostCSS 按 375 / 37.5
+四端并排展示同一组 Button 用例。Playground 作为宿主，通过 PostCSS 按 375 / 37.5
 将库的 px 转为 rem，并演示根字号随视口变化：
 
 ```bash
@@ -195,11 +220,12 @@ Playground 通过 alias 直接消费 `src/` 源码与 `theme.css`，无需先构
 
 ```bash
 pnpm install
-pnpm run typecheck          # React / Vue
+pnpm run typecheck          # React / Vue / Vanilla
 pnpm run typecheck:plain    # Plain
 pnpm run build              # 单文件产物
 pnpm run build:modules      # 按组件拆分产物
-pnpm run build && pnpm test # Plain Button 行为测试
+pnpm run build && pnpm test # Plain + Vanilla Button 行为测试
 ```
 
-测试位于 `test/plain/`，使用 Node 原生 test runner + jsdom，直接消费 `dist/plain.js`。
+测试位于 `test/plain/` 与 `test/vanilla/`，使用 Node 原生 test runner + jsdom，
+直接消费 `dist/plain.js` / `dist/vanilla.js`。

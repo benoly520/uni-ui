@@ -1,6 +1,6 @@
 # Button · DOM 结构契约（button.dom.md）
 
-> 快照对拍基准。React / Vue / Plain 三端必须产出完全一致的标签、class 顺序与层级。
+> 快照对拍基准。React / Vue / Plain / Vanilla 四端必须产出完全一致的标签、class 顺序与层级。
 
 ## 通用结构
 
@@ -44,3 +44,5 @@
 4. 所有颜色与尺寸来自 `--h5-*` token，禁止组件内硬编码。
 5. loading 与 disabled 时根节点必须带原生 `disabled`；loading 额外带 `aria-busy="true"`。
 6. 图标快照记法统一使用 `{icon}`，表示由使用方传入，组件不注入默认图形（见 `icon.md`）。
+7. Vanilla 通过 `createButton` 产出同一结构；`children` / `icon` 可直接传 DOM 节点，
+   `update` 会重建内部内容，loading 时 icon 被 spinner 替换。

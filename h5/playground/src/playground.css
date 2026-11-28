@@ -89,6 +89,12 @@ body {
   }
 }
 
+@media (min-width: 1240px) {
+  .pg-main {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
 .pg-panel {
   padding: 14px;
   background: #ffffff;

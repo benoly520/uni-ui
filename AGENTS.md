@@ -3,7 +3,7 @@
 ## 产品边界
 
 - `pc/`：桌面 Web 组件库，现有实现支持 React / Vue / Plain。
-- `h5/`：独立移动 Web 组件库，计划支持 React / Vue / Plain，目前仅预留目录。
+- `h5/`：独立移动 Web 组件库，支持 React / Vue / Plain，并提供无框架 Vanilla 入口。
 - `weapp/`：独立微信小程序组件库，目前仅预留目录，技术方案尚未确定。
 - `tui/`：独立终端交互组件库，不是脚手架 CLI，目前仅预留目录。
 
@@ -20,7 +20,8 @@
 
 ## 同端多框架
 
-- PC 与 H5 各自内部的 React / Vue / Plain 对齐本端的 API、行为和 DOM 契约。
+- PC 与 H5 各自内部的 React / Vue / Plain 对齐本端的 API、行为和 DOM 契约；
+  H5 的 Vanilla 入口遵循同一套契约。
 - 同端内部允许共享主题、契约和纯工具函数，不把该约束扩展到不同端之间。
 - 微信小程序与 TUI 独立选型，不强行沿用 Web 三框架结构。
 

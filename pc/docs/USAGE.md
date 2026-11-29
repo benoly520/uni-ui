@@ -75,7 +75,24 @@ Plain 端同构：`import { Button } from 'uni-ui/plain'`，配合 `plain/vite` 
 }
 ```
 
-市场域另有独立的涨跌色约定，与 `danger` / `success` 刻意分开（中国「红=涨」不是 danger）：默认 `cn` 红涨绿跌，加 `data-mkt="intl"` 切国际绿涨红跌。
+### 3.3 市场域与涨跌色
+
+涨跌色是**独立的语义色** `--ui-color-up` / `--ui-color-down`，与 `danger` / `success` 刻意分开（中国「红=涨」不是 danger）。默认 `cn` 红涨绿跌；国际市场在宿主根元素加属性即可整体翻转为绿涨红跌：
+
+```html
+<html data-mkt="intl">
+```
+
+这是**应用级配置**，请由使用方在根元素上设定，不提供运行时切换控件。下表列出受影响的组件：
+
+| 消费方 | 表现 |
+|---|---|
+| Stat | 指标值 / delta 的涨跌着色与三角箭头 |
+| VirtualTable | `col.trend` 指定的单元格着色 |
+| Tag / Search 联想标签 | `type="up" / "down"` 的标签色 |
+| 图表（`useChartTheme`） | `theme.up` / `theme.down` 随 `data-mkt` 自动重算 |
+
+暗色主题下涨跌色会自动取提亮值，无需额外配置。
 
 ### 3.1 字体（需自行加载）
 
@@ -191,7 +208,7 @@ playground/
     main.ts             # 外壳：顶栏导航 + hash 路由（首页 / 组件）
     home.ts             # 首页叙事区块
     showcase.ts         # 组件页：侧边导航 + 三端页签 + 代码块 + API 表
-    controls.ts         # 顶栏全局控件（主题 / 涨跌色 / 密度 / 品牌色）
+    controls.ts         # 顶栏全局控件（主题 / 品牌色）
     registry.ts         # 组件清单（分类 + 元数据 + API 速查）
     react-demos.tsx     # 各组件的 React 演示（key = 导出名）
     vue-demos.ts        # 各组件的 Vue 演示（h() 渲染函数，key = 导出名）

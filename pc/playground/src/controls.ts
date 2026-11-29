@@ -1,7 +1,13 @@
 /**
- * 全局控件：主题明暗、涨跌色约定、信息密度、多品牌换肤。
+ * 全局控件：主题明暗、多品牌换肤。
  * 这些状态写入 documentElement，跨路由持久生效。
  */
+
+/** 品牌色持久化键名（主题、色板、复位按钮共用） */
+const BRAND_KEY = 'uni-ui:playground-brand';
+
+/** 默认品牌色：晴空蓝（与 theme.css 的 --ui-color-brand 一致） */
+const DEFAULT_BRAND = '#0a84ff';
 
 /** 初始化顶部导航栏的全局控件（只在启动时调用一次） */
 export function initGlobalControls(): void {
@@ -31,27 +37,34 @@ export function initGlobalControls(): void {
     }
   });
 
-  // 涨跌色约定：data-mkt=cn(红涨绿跌) / intl(绿涨红跌)
-  const mktBtn = document.getElementById('mktBtn');
-  mktBtn?.addEventListener('click', () => {
-    const toIntl = html.dataset.mkt !== 'intl';
-    html.dataset.mkt = toIntl ? 'intl' : 'cn';
-    mktBtn.textContent = '涨跌色：' + (toIntl ? '国际' : '中国');
-  });
+  // 多品牌换肤：恢复上次品牌色；复位按钮回到默认晴空蓝
+  let currentBrand = DEFAULT_BRAND;
+  try {
+    const saved = localStorage.getItem(BRAND_KEY);
+    if (saved) currentBrand = saved;
+  } catch {
+    // localStorage 不可用时回退默认品牌色，不影响其余功能
+  }
+  setBrandColor(currentBrand);
 
-  // 信息密度：紧凑 / 宽松（theme.css 的 html.density-cozy 控制）
-  const densityBtn = document.getElementById('densityBtn');
-  densityBtn?.addEventListener('click', () => {
-    const cozy = html.classList.toggle('density-cozy');
-    densityBtn.textContent = '密度：' + (cozy ? '宽松' : '紧凑');
-  });
-
-  // 多品牌换肤：复位品牌色到默认晴空蓝，并同步色板选中态
   const skinReset = document.getElementById('skinReset');
   skinReset?.addEventListener('click', () => {
-    html.style.setProperty('--ui-color-brand', '#0a84ff');
-    syncSkinPressed('#0a84ff');
+    setBrandColor(DEFAULT_BRAND);
   });
+}
+
+/**
+ * 设置品牌色并持久化，同步色板选中态。
+ * @param brand 品牌色值
+ */
+export function setBrandColor(brand: string): void {
+  document.documentElement.style.setProperty('--ui-color-brand', brand);
+  syncSkinPressed(brand);
+  try {
+    localStorage.setItem(BRAND_KEY, brand);
+  } catch {
+    // 忽略持久化失败，不影响当前会话的换肤体验
+  }
 }
 
 /** 把色板（.skin）的选中态与给定品牌色对齐 */

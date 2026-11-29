@@ -2,6 +2,7 @@
  * 首页（介绍页）内容：直接复用设计原型 uni-ui-design-preview.html 的
  * 「Hero」「设计定调」「Tokens」三块，保持对应样式与交互。
  */
+import { setBrandColor } from './controls';
 
 // 三块原始结构（Hero / 设计定调 / Tokens），仅把 Hero 的 CTA 改为站内路由锚点
 export const homeSections = /* html */ `
@@ -109,15 +110,10 @@ export const homeSections = /* html */ `
 export function initHome(scope: HTMLElement): void {
   const html = document.documentElement;
 
-  // 多品牌换肤：只覆盖 --ui-color-brand，全站跟随
+  // 多品牌换肤：只覆盖 --ui-color-brand，全站跟随，并持久化到 localStorage
   scope.querySelectorAll<HTMLElement>('.skin').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const brand = btn.dataset.skin!;
-      html.style.setProperty('--ui-color-brand', brand);
-      scope
-        .querySelectorAll('.skin')
-        .forEach((b) => b.setAttribute('aria-pressed', 'false'));
-      btn.setAttribute('aria-pressed', 'true');
+      setBrandColor(btn.dataset.skin!);
     });
   });
   // 进入首页时，把色板选中态与当前品牌色对齐（跨路由保持视觉一致）

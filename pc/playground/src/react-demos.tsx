@@ -199,7 +199,6 @@ export const reactDocs: Record<string, DemoCase[]> = {
       ),
     },
     {
-    {
       title: '原生 type',
       desc: 'type 决定按钮在表单内的提交行为：submit 触发表单提交、button 仅响应点击、reset 重置表单。',
       code: `<Button type="submit" variant="primary">type=submit</Button>\n<Button type="button" variant="outline">type=button</Button>\n<Button type="reset" variant="ghost">type=reset</Button>`,
@@ -356,7 +355,6 @@ export const reactDocs: Record<string, DemoCase[]> = {
       ),
     },
     {
-    {
       title: '尺寸 / 类型 / 长度',
       desc: 'size 四档尺寸；type 透传原生 input 类型（password / number / email 等）；maxLength 限制输入长度。',
       code: `<Input size="lg" placeholder="size=lg" />\n<Input size="sm" placeholder="size=sm" />\n<Input type="password" defaultValue="secret" />\n<Input maxLength={6} defaultValue="600519" placeholder="maxLength=6" />`,
@@ -438,7 +436,6 @@ export const reactDocs: Record<string, DemoCase[]> = {
         </div>
       ),
     },
-    {
     {
       title: '受控值（value）',
       desc: 'value + onChange 受控（多选时传数组），非受控用 defaultValue。',
@@ -544,7 +541,6 @@ export const reactDocs: Record<string, DemoCase[]> = {
       ),
     },
     {
-    {
       title: '受控值（value）',
       desc: 'value + onChange 受控，配合 placeholder 自定义占位；非受控用 defaultValue。',
       code: `const [v, setV] = useState('2026-01-01');\n<DatePicker value={v} onChange={setV} placeholder="选择报告日期" />\n<p>当前值：{v || '未选择'}</p>`,
@@ -638,7 +634,6 @@ export const reactDocs: Record<string, DemoCase[]> = {
         </div>
       ),
     },
-    {
     {
       title: '受控输入 / 初始值 / 选中回调',
       desc: 'value + onChange 受控关键词（非受控用 defaultValue）；onSelect 回传被选中的 option 对象（value / code / tag 全量）。',
@@ -786,7 +781,6 @@ export const reactDocs: Record<string, DemoCase[]> = {
       ),
     },
     {
-    {
       title: '受控选中（value）',
       desc: 'value + onChange 受控选中 key，非受控用 defaultValue。',
       code: `const [v, setV] = useState('a');\n<Tabs items={items} value={v} onChange={setV} />\n<p>当前 tab：{v}</p>`,
@@ -895,7 +889,6 @@ export const reactDocs: Record<string, DemoCase[]> = {
       Comp: () => <Pagination total={240} pageSize={10} defaultPage={3} />,
     },
     {
-    {
       title: '受控翻页与 siblingCount',
       desc: 'page + onChange 受控当前页；siblingCount 控制当前页两侧保留的页码数。',
       code: `const [p, setP] = useState(1);\n<Pagination total={500} pageSize={10} page={p} onChange={setP} siblingCount={2} />\n<p>当前第 {p} 页</p>`,
@@ -923,7 +916,6 @@ export const reactDocs: Record<string, DemoCase[]> = {
         </div>
       ),
     },
-    {
     {
       title: '方位 / 延迟 / 禁用',
       desc: 'placement 四向定位；delay 为显示延迟毫秒；disabled 为 true 时完全不弹层（仍保留无障碍标签）。',
@@ -1265,7 +1257,6 @@ export const reactDocs: Record<string, DemoCase[]> = {
       ),
     },
     {
-    {
       title: '受控排序与选中',
       desc: 'sortKey + sortDir 受控排序列（组件只维护表头指示与回调，数据排序由业务侧执行）；selectedKeys + onSelect 受控选中行。',
       code: `const [sort, setSort] = useState<{ key: string; dir: 'asc' | 'desc' }>({ key: 'price', dir: 'desc' });\nconst [sel, setSel] = useState<string[]>([]);\nconst rows = [...data].sort((a, b) => sort.dir === 'asc' ? a.price - b.price : b.price - a.price);\n<DataTable columns={columns} data={rows} compact selectable rowKey="code"\n  sortKey={sort.key} sortDir={sort.dir}\n  onSort={(key, dir) => setSort({ key, dir })}\n  selectedKeys={sel} onSelect={setSel} />\n<p>排序：{sort.key} {sort.dir} · 已选 {sel.length} 行</p>`,
@@ -1344,7 +1335,6 @@ export const reactDocs: Record<string, DemoCase[]> = {
         </div>
       ),
     },
-    {
   ],
 
   Message: [
@@ -1365,7 +1355,6 @@ export const reactDocs: Record<string, DemoCase[]> = {
         </div>
       ),
     },
-    {
   ],
 
   // ——— 补齐 plain 侧已有、React/Vue 侧原先缺失的用例（Accordion / Form / VirtualTable）———
@@ -1401,7 +1390,6 @@ export const reactDocs: Record<string, DemoCase[]> = {
         <Form fields={formFields} onSubmit={(v) => showMessage('已提交 ' + v.code, 'success')} />
       ),
     },
-    {
     {
       title: '栅格开关 / 字段类型 / 提交文案',
       desc: 'grid 默认 true（字段排成栅格），false 退化为纵向单列；submitText 自定义提交按钮文案；FormField.type 支持 text / date / number / email。',
@@ -1458,7 +1446,6 @@ export const reactDocs: Record<string, DemoCase[]> = {
       code: `<VirtualTable rows={rows} columns={cols} rowHeight={33} />`,
       Comp: () => <VirtualTable rows={vtableRows} columns={vtableColumns} rowHeight={33} />,
     },
-    {
     {
       title: '缓冲行与无障碍名',
       desc: 'buffer 控制可视窗口上下额外渲染的行数（越大滚动越稳、开销越高）；ariaLabel 提供表格无障碍名。',

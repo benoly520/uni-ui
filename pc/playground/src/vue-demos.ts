@@ -187,7 +187,6 @@ export const vueDocs: Record<string, DemoCase[]> = {
       ),
     },
     {
-    {
       code: `<Button type="submit" variant="primary">type=submit</Button>\n<Button type="button" variant="outline">type=button</Button>\n<Button type="reset" variant="ghost">type=reset</Button>`,
       Comp: defineComponent({
         setup() {
@@ -326,7 +325,6 @@ export const vueDocs: Record<string, DemoCase[]> = {
       ),
     },
     {
-    {
       code: `<Input size="lg" placeholder="size=lg" />\n<Input size="sm" placeholder="size=sm" />\n<Input type="password" default-value="secret" />\n<Input :max-length="6" default-value="600519" placeholder="maxLength=6" />`,
       Comp: defineComponent({
         setup() {
@@ -400,7 +398,6 @@ export const vueDocs: Record<string, DemoCase[]> = {
         ]),
       ),
     },
-    {
     {
       code: `<script setup>\nconst v = ref('600519');\n</script>\n<Select :options="options" :value="v" @change="v = $event" />\n<p>当前值：{{ v }}</p>`,
       Comp: defineComponent({
@@ -575,7 +572,6 @@ export const vueDocs: Record<string, DemoCase[]> = {
         ]),
       ),
     },
-    {
     {
       code: `<script setup>\nconst q = ref('茅台');\nconst picked = ref('未选择');\n</script>\n<Search v-model:value=\"q\" :options=\"options\" @select=\"(o) => (picked = o.label)\" />\n<Search default-value=\"茅台\" :options=\"options\" />\n<p>当前输入：{{ q }} · 已选：{{ picked }}</p>`,
       Comp: defineComponent({
@@ -860,7 +856,6 @@ export const vueDocs: Record<string, DemoCase[]> = {
       ),
     },
     {
-    {
       code: `<Tooltip content="上方" placement="top"><Button>top</Button></Tooltip>\n<Tooltip content="延迟 600ms" :delay="600"><Button>delay</Button></Tooltip>\n<Tooltip content="不会出现" disabled><Button>disabled</Button></Tooltip>`,
       Comp: defineComponent({
         setup() {
@@ -974,7 +969,6 @@ export const vueDocs: Record<string, DemoCase[]> = {
       }),
     },
     {
-    {
       code: `<script setup>\nconst open = ref(false);\n</script>\n<Button @click="open = true">打开（点遮罩不关闭）</Button>\n<Dialog :open="open" title="填写中" :close-on-overlay="false" @open-change="open = $event">\n  点击背景不会关闭，需点按钮或按 Esc。\n</Dialog>`,
       Comp: defineComponent({
         setup() {
@@ -1021,7 +1015,6 @@ export const vueDocs: Record<string, DemoCase[]> = {
         },
       }),
     },
-    {
     {
       code: `<script setup>\nconst a = ref(false);\nconst b = ref(false);\n</script>\n<Button @click="a = true">底部 + 无关闭按钮</Button>\n<Button variant="outline" @click="b = true">左侧 + 点遮罩不关闭</Button>\n<Drawer :open="a" title="底部抽屉" side="bottom" :show-close="false" @open-change="a = $event">\n  bottom 方向 + 隐藏关闭按钮。\n</Drawer>\n<Drawer :open="b" title="左侧抽屉" side="left" :close-on-overlay="false" @open-change="b = $event">\n  左侧滑出，点遮罩不关闭。\n</Drawer>`,
       Comp: defineComponent({

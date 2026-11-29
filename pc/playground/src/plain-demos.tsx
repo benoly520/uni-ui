@@ -205,7 +205,6 @@ export const plainDocs: Record<string, PlainCase[]> = {
       ),
     },
     {
-    {
       title: '原生 type',
       desc: 'type 决定按钮在表单内的提交行为：submit 触发表单提交、button 仅响应点击、reset 重置表单。',
       code: `<Button type="submit" variant="primary">type=submit</Button>\n<Button type="button" variant="outline">type=button</Button>\n<Button type="reset" variant="ghost">type=reset</Button>`,
@@ -374,7 +373,6 @@ export const plainDocs: Record<string, PlainCase[]> = {
       ),
     },
     {
-    {
       title: '尺寸 / 类型 / 长度',
       desc: 'size 四档尺寸；type 透传原生 input 类型（password / number / email 等）；maxLength 限制输入长度。',
       code: `<Input size="lg" placeholder="size=lg" />\n<Input size="sm" placeholder="size=sm" />\n<Input type="password" defaultValue="secret" />\n<Input maxLength={6} defaultValue="600519" placeholder="maxLength=6" />`,
@@ -456,7 +454,6 @@ export const plainDocs: Record<string, PlainCase[]> = {
         </div>
       ),
     },
-    {
     {
       title: '受控值（value）',
       desc: 'value + onChange 受控（多选时传数组），非受控用 defaultValue。',
@@ -562,7 +559,6 @@ export const plainDocs: Record<string, PlainCase[]> = {
       ),
     },
     {
-    {
       title: '受控值（value）',
       desc: 'value + onChange 受控，配合 placeholder 自定义占位；非受控用 defaultValue。',
       code: `const v = signal<string | null>('2026-01-01');\n<DatePicker value={v()} onChange={(val) => v.set(val)} placeholder="选择报告日期" />\n<p>当前值：{v() || '未选择'}</p>`,
@@ -666,7 +662,6 @@ export const plainDocs: Record<string, PlainCase[]> = {
         </div>
       ),
     },
-    {
     {
       title: '受控输入 / 初始值 / 选中回调',
       desc: 'value + onChange 受控关键词（非受控用 defaultValue）；onSelect 回传被选中的 option 对象（value / code / tag 全量）。',
@@ -815,7 +810,6 @@ export const plainDocs: Record<string, PlainCase[]> = {
       ),
     },
     {
-    {
       title: '受控选中（value）',
       desc: 'value + onChange 受控选中 key，非受控用 defaultValue。',
       code: `const v = signal('a');\n<Tabs items={items} value={v()} onChange={(k) => v.set(k)} />\n<p>当前 tab：{v()}</p>`,
@@ -932,7 +926,6 @@ export const plainDocs: Record<string, PlainCase[]> = {
       ),
     },
     {
-    {
       title: '受控翻页与 siblingCount',
       desc: 'page + onChange 受控当前页；siblingCount 控制当前页两侧保留的页码数。',
       code: `const p = signal(1);\n<Pagination total={500} pageSize={10} page={p()} onChange={(v) => p.set(v)} siblingCount={2} />\n<p>当前第 {p()} 页</p>`,
@@ -970,7 +963,6 @@ export const plainDocs: Record<string, PlainCase[]> = {
         </div>
       ),
     },
-    {
     {
       title: '方位 / 延迟 / 禁用',
       desc: 'placement 四向定位；delay 为显示延迟毫秒；disabled 为 true 时完全不弹层（仍保留无障碍标签）。',
@@ -1331,7 +1323,6 @@ export const plainDocs: Record<string, PlainCase[]> = {
       ),
     },
     {
-    {
       title: '受控排序与选中',
       desc: 'sortKey + sortDir 受控排序列（组件只维护表头指示与回调，数据排序由业务侧执行）；selectedKeys + onSelect 受控选中行。',
       code: `const sort = signal<{ key: string; dir: 'asc' | 'desc' }>({ key: 'price', dir: 'desc' });\nconst sel = signal<string[]>([]);\nconst rows = () => [...tableData].sort((a, b) => sort().dir === 'asc' ? a.price - b.price : b.price - a.price);\n<DataTable columns={columns} data={rows()} compact selectable rowKey="code"\n  sortKey={sort().key} sortDir={sort().dir}\n  onSort={(key, dir) => sort.set({ key, dir })}\n  selectedKeys={sel()} onSelect={(keys) => sel.set(keys)} />\n<p>排序：{sort().key} {sort().dir} · 已选 {sel().length} 行</p>`,
@@ -1409,7 +1400,6 @@ export const plainDocs: Record<string, PlainCase[]> = {
         </div>
       ),
     },
-    {
   ],
 
   Message: [
@@ -1432,7 +1422,6 @@ export const plainDocs: Record<string, PlainCase[]> = {
         </div>
       ),
     },
-    {
   ],
 
   // ——— Accordion / Form / VirtualTable：plain 侧用例（React/Vue 用例见 react-demos / vue-demos）———
@@ -1487,7 +1476,6 @@ export const plainDocs: Record<string, PlainCase[]> = {
         return <Form fields={fields} onSubmit={(v: any) => console.log(v)} />;
       },
     },
-    {
     {
       title: '栅格开关 / 字段类型 / 提交文案',
       desc: 'grid 默认 true（字段排成栅格），false 退化为纵向单列；submitText 自定义提交按钮文案；FormField.type 支持 text / date / number / email。',
@@ -1564,7 +1552,6 @@ export const plainDocs: Record<string, PlainCase[]> = {
         return <VirtualTable rows={rows} columns={cols} rowHeight={33} />;
       },
     },
-    {
     {
       title: '缓冲行与无障碍名',
       desc: 'buffer 控制可视窗口上下额外渲染的行数（越大滚动越稳、开销越高）；ariaLabel 提供表格无障碍名。',

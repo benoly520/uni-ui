@@ -1,7 +1,5 @@
 import { type CSSProperties } from 'vue';
 type __VLS_Props = {
-    /** 玻璃材质开关：false 时根节点输出 data-glass="off"，由 theme.css 回退为不透明实心面；默认 true 保持既有磨砂观感 */
-    glass?: boolean;
     /** 可见性；命令式/受控都用 show 切换入场/退场动画 */
     show?: boolean;
     /** 轻提示正文 */
@@ -16,7 +14,6 @@ type __VLS_Slots = {} & {
     default?: (props: typeof __VLS_5) => any;
 };
 declare const __VLS_component: import("vue").DefineComponent<__VLS_Props, {}, {}, {}, {}, import("vue").ComponentOptionsMixin, import("vue").ComponentOptionsMixin, {}, string, import("vue").PublicProps, Readonly<__VLS_Props> & Readonly<{}>, {
-    glass: boolean;
     icon: undefined;
     content: string;
     show: boolean;

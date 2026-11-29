@@ -205,16 +205,6 @@ export const plainDocs: Record<string, PlainCase[]> = {
       ),
     },
     {
-      title: '玻璃开关（glass）',
-      desc: '组件默认实心面；传 false 时根节点输出 data-glass="off"，theme.css 移除蒙板层的 backdrop-filter（真移除合成层，不是把透明度压到 100%）。左为默认，右为关闭。',
-      code: `<Button variant="default">默认：磨砂</Button>\n<Button variant="default" glass={false}>关闭：实心</Button>`,
-      Comp: () => (
-        <div class="demo-row">
-          <Button variant="default">默认：磨砂</Button>
-          <Button variant="default" glass={false}>关闭：实心</Button>
-        </div>
-      ),
-    },
     {
       title: '原生 type',
       desc: 'type 决定按钮在表单内的提交行为：submit 触发表单提交、button 仅响应点击、reset 重置表单。',
@@ -384,16 +374,6 @@ export const plainDocs: Record<string, PlainCase[]> = {
       ),
     },
     {
-      title: '玻璃开关（glass）',
-      desc: '组件默认实心面；传 false 时根节点输出 data-glass="off"，theme.css 移除蒙板层的 backdrop-filter（真移除合成层，不是把透明度压到 100%）。左为默认，右为关闭。',
-      code: `<Input placeholder="默认：磨砂" />\n<Input placeholder="关闭：实心" glass={false} />`,
-      Comp: () => (
-        <div class="demo-row">
-          <Input placeholder="默认：磨砂" />
-          <Input placeholder="关闭：实心" glass={false} />
-        </div>
-      ),
-    },
     {
       title: '尺寸 / 类型 / 长度',
       desc: 'size 四档尺寸；type 透传原生 input 类型（password / number / email 等）；maxLength 限制输入长度。',
@@ -477,29 +457,6 @@ export const plainDocs: Record<string, PlainCase[]> = {
       ),
     },
     {
-      title: '玻璃开关（glass）',
-      desc: '组件默认实心面；传 false 时根节点输出 data-glass="off"，theme.css 移除蒙板层的 backdrop-filter（真移除合成层，不是把透明度压到 100%）。左为默认，右为关闭。',
-      code: `<Select options={options} placeholder="默认：磨砂" />\n<Select options={options} placeholder="关闭：实心" glass={false} />`,
-      Comp: () => (
-        <div class="demo-row">
-          <Select
-            options={[
-              { label: '贵州茅台', value: '600519' },
-              { label: '宁德时代', value: '300750' },
-            ]}
-            placeholder="默认：磨砂"
-          />
-          <Select
-            glass={false}
-            options={[
-              { label: '贵州茅台', value: '600519' },
-              { label: '宁德时代', value: '300750' },
-            ]}
-            placeholder="关闭：实心"
-          />
-        </div>
-      ),
-    },
     {
       title: '受控值（value）',
       desc: 'value + onChange 受控（多选时传数组），非受控用 defaultValue。',
@@ -605,16 +562,6 @@ export const plainDocs: Record<string, PlainCase[]> = {
       ),
     },
     {
-      title: '玻璃开关（glass）',
-      desc: '组件默认实心面；传 false 时根节点输出 data-glass="off"，theme.css 移除蒙板层的 backdrop-filter（真移除合成层，不是把透明度压到 100%）。左为默认，右为关闭。',
-      code: `<DatePicker defaultValue="2026-01-01" />\n<DatePicker defaultValue="2026-01-01" glass={false} />`,
-      Comp: () => (
-        <div class="demo-row">
-          <DatePicker defaultValue="2026-01-01" />
-          <DatePicker defaultValue="2026-01-01" glass={false} />
-        </div>
-      ),
-    },
     {
       title: '受控值（value）',
       desc: 'value + onChange 受控，配合 placeholder 自定义占位；非受控用 defaultValue。',
@@ -720,29 +667,6 @@ export const plainDocs: Record<string, PlainCase[]> = {
       ),
     },
     {
-      title: '玻璃开关（glass）',
-      desc: '组件默认实心面；传 false 时根节点输出 data-glass="off"，theme.css 移除蒙板层的 backdrop-filter（真移除合成层，不是把透明度压到 100%）。左为默认，右为关闭。',
-      code: `<Search options={options} placeholder="默认：磨砂" />\n<Search options={options} placeholder="关闭：实心" glass={false} />`,
-      Comp: () => (
-        <div class="demo-row">
-          <Search
-            options={[
-              { label: '贵州茅台', value: '600519', code: 'SH' },
-              { label: '宁德时代', value: '300750', code: 'SZ' },
-            ]}
-            placeholder="默认：磨砂"
-          />
-          <Search
-            glass={false}
-            options={[
-              { label: '贵州茅台', value: '600519', code: 'SH' },
-              { label: '宁德时代', value: '300750', code: 'SZ' },
-            ]}
-            placeholder="关闭：实心"
-          />
-        </div>
-      ),
-    },
     {
       title: '受控输入 / 初始值 / 选中回调',
       desc: 'value + onChange 受控关键词（非受控用 defaultValue）；onSelect 回传被选中的 option 对象（value / code / tag 全量）。',
@@ -891,29 +815,6 @@ export const plainDocs: Record<string, PlainCase[]> = {
       ),
     },
     {
-      title: '玻璃开关（glass）',
-      desc: '组件默认实心面；传 false 时根节点输出 data-glass="off"，theme.css 移除蒙板层的 backdrop-filter（真移除合成层，不是把透明度压到 100%）。左为默认，右为关闭。',
-      code: `<Tabs items={items} defaultValue="on-a" />\n<Tabs items={items} defaultValue="on-a" glass={false} />`,
-      Comp: () => (
-        <div class="demo-row">
-          <Tabs
-            defaultValue="on-a"
-            items={[
-              { key: 'on-a', label: '概况', content: '默认磨砂。滚动箭头随 glass 变化。' },
-              { key: 'on-b', label: '财务', content: '营收 / 利润。' },
-            ]}
-          />
-          <Tabs
-            glass={false}
-            defaultValue="off-a"
-            items={[
-              { key: 'off-a', label: '概况', content: '关闭玻璃：实心。' },
-              { key: 'off-b', label: '财务', content: '营收 / 利润。' },
-            ]}
-          />
-        </div>
-      ),
-    },
     {
       title: '受控选中（value）',
       desc: 'value + onChange 受控选中 key，非受控用 defaultValue。',
@@ -1031,16 +932,6 @@ export const plainDocs: Record<string, PlainCase[]> = {
       ),
     },
     {
-      title: '玻璃开关（glass）',
-      desc: '组件默认实心面；传 false 时根节点输出 data-glass="off"，theme.css 移除蒙板层的 backdrop-filter（真移除合成层，不是把透明度压到 100%）。左为默认，右为关闭。',
-      code: `<Pagination total={240} pageSize={10} defaultPage={3} />\n<Pagination total={240} pageSize={10} defaultPage={3} glass={false} />`,
-      Comp: () => (
-        <div class="demo-row">
-          <Pagination total={240} pageSize={10} defaultPage={3} />
-          <Pagination total={240} pageSize={10} defaultPage={3} glass={false} />
-        </div>
-      ),
-    },
     {
       title: '受控翻页与 siblingCount',
       desc: 'page + onChange 受控当前页；siblingCount 控制当前页两侧保留的页码数。',
@@ -1066,7 +957,7 @@ export const plainDocs: Record<string, PlainCase[]> = {
   Tooltip: [
     {
       title: '提示变体',
-      desc: '默认 surface 跟随主题表面并带毛玻璃；variant=invert 切换为反转色。默认 placement=top。',
+      desc: '默认 surface 跟随主题表面；variant=invert 切换为反转色。默认 placement=top。',
       code: `<Tooltip content="这是一条提示"><Button>悬停查看</Button></Tooltip>\n<Tooltip content="反转色提示" variant="invert"><Button variant="outline">invert</Button></Tooltip>`,
       Comp: () => (
         <div class="demo-row">
@@ -1080,20 +971,6 @@ export const plainDocs: Record<string, PlainCase[]> = {
       ),
     },
     {
-      title: '玻璃开关（glass）',
-      desc: '组件默认实心面；传 false 时根节点输出 data-glass="off"，theme.css 移除蒙板层的 backdrop-filter（真移除合成层，不是把透明度压到 100%）。',
-      code: `<Tooltip content="默认：磨砂气泡"><Button>悬停：磨砂</Button></Tooltip>\n<Tooltip content="关闭：实心气泡" variant="surface" glass={false}><Button variant="outline">悬停：实心</Button></Tooltip>`,
-      Comp: () => (
-        <div class="demo-row">
-          <Tooltip content="默认：磨砂气泡">
-            <Button>悬停：磨砂</Button>
-          </Tooltip>
-          <Tooltip content="关闭：实心气泡" variant="surface" glass={false}>
-            <Button variant="outline">悬停：实心</Button>
-          </Tooltip>
-        </div>
-      ),
-    },
     {
       title: '方位 / 延迟 / 禁用',
       desc: 'placement 四向定位；delay 为显示延迟毫秒；disabled 为 true 时完全不弹层（仍保留无障碍标签）。',
@@ -1204,7 +1081,7 @@ export const plainDocs: Record<string, PlainCase[]> = {
             <Button onClick={() => a.set(true)}>默认：磨砂</Button>
             <Button variant="outline" onClick={() => b.set(true)}>关闭：实心</Button>
             <Dialog open={a()} onOpenChange={(v: boolean) => a.set(v)} title="磨砂面板">
-              面板背景走 backdrop-filter 毛玻璃。
+              蒙板层背景带背景模糊。
             </Dialog>
             <Dialog open={b()} onOpenChange={(v: boolean) => b.set(v)} title="实心面板" glass={false}>
               背景为不透明实心面，无 backdrop-filter。
@@ -1270,7 +1147,7 @@ export const plainDocs: Record<string, PlainCase[]> = {
             <Button onClick={() => a.set(true)}>默认：磨砂</Button>
             <Button variant="outline" onClick={() => b.set(true)}>关闭：实心</Button>
             <Drawer open={a()} onOpenChange={(v: boolean) => a.set(v)} title="磨砂抽屉">
-              抽屉面板背景走 backdrop-filter 毛玻璃。
+              抽屉蒙板层背景带背景模糊。
             </Drawer>
             <Drawer open={b()} onOpenChange={(v: boolean) => b.set(v)} title="实心抽屉" glass={false}>
               背景为不透明实心面，无 backdrop-filter。
@@ -1454,16 +1331,6 @@ export const plainDocs: Record<string, PlainCase[]> = {
       ),
     },
     {
-      title: '玻璃开关（glass）',
-      desc: '组件默认实心面；传 false 时根节点输出 data-glass="off"，theme.css 移除蒙板层的 backdrop-filter（真移除合成层，不是把透明度压到 100%）。左为默认，右为关闭。',
-      code: `<DataTable columns={columns} data={data} compact />\n<DataTable columns={columns} data={data} compact glass={false} />`,
-      Comp: () => (
-        <div class="demo-row">
-          <DataTable columns={tableColumns} data={tableData} compact />
-          <DataTable columns={tableColumns} data={tableData} compact glass={false} />
-        </div>
-      ),
-    },
     {
       title: '受控排序与选中',
       desc: 'sortKey + sortDir 受控排序列（组件只维护表头指示与回调，数据排序由业务侧执行）；selectedKeys + onSelect 受控选中行。',
@@ -1543,18 +1410,6 @@ export const plainDocs: Record<string, PlainCase[]> = {
       ),
     },
     {
-      title: '玻璃开关（glass）',
-      desc: '组件默认实心面；传 false 时根节点输出 data-glass="off"，theme.css 移除蒙板层的 backdrop-filter（真移除合成层，不是把透明度压到 100%）。',
-      code: `toast('默认：磨砂');\ntoast('关闭：实心', { glass: false });`,
-      Comp: () => (
-        <div class="demo-row">
-          <Button onClick={() => toast('默认：磨砂')}>默认 Toast</Button>
-          <Button variant="outline" onClick={() => toast('关闭：实心', { glass: false })}>
-            关闭玻璃 Toast
-          </Button>
-        </div>
-      ),
-    },
   ],
 
   Message: [
@@ -1578,18 +1433,6 @@ export const plainDocs: Record<string, PlainCase[]> = {
       ),
     },
     {
-      title: '玻璃开关（glass）',
-      desc: '组件默认实心面；传 false 时根节点输出 data-glass="off"，theme.css 移除蒙板层的 backdrop-filter（真移除合成层，不是把透明度压到 100%）。',
-      code: `showMessage('默认：磨砂', 'success');\nshowMessage('关闭：实心', 'success', 2600, false);`,
-      Comp: () => (
-        <div class="demo-row">
-          <Button onClick={() => showMessage('默认：磨砂', 'success')}>默认 Message</Button>
-          <Button variant="outline" onClick={() => showMessage('关闭：实心', 'success', 2600, false)}>
-            关闭玻璃 Message
-          </Button>
-        </div>
-      ),
-    },
   ],
 
   // ——— Accordion / Form / VirtualTable：plain 侧用例（React/Vue 用例见 react-demos / vue-demos）———
@@ -1645,22 +1488,6 @@ export const plainDocs: Record<string, PlainCase[]> = {
       },
     },
     {
-      title: '玻璃开关（glass）',
-      desc: '组件默认实心面；传 false 时根节点输出 data-glass="off"，theme.css 移除蒙板层的 backdrop-filter（真移除合成层，不是把透明度压到 100%）。',
-      code: `<Form fields={fields} idPrefix="glass-on" />\n<Form fields={fields} idPrefix="glass-off" glass={false} />`,
-      Comp: () => {
-        const fields = [
-          { name: 'name', label: '名称', rules: [{ required: true, message: '必填' }] },
-          { name: 'code', label: '代码', placeholder: '大写字母数字' },
-        ];
-        return (
-          <div class="demo-row">
-            <Form fields={fields} idPrefix="glass-on" onSubmit={() => {}} />
-            <Form fields={fields} idPrefix="glass-off" glass={false} onSubmit={() => {}} />
-          </div>
-        );
-      },
-    },
     {
       title: '栅格开关 / 字段类型 / 提交文案',
       desc: 'grid 默认 true（字段排成栅格），false 退化为纵向单列；submitText 自定义提交按钮文案；FormField.type 支持 text / date / number / email。',
@@ -1738,26 +1565,6 @@ export const plainDocs: Record<string, PlainCase[]> = {
       },
     },
     {
-      title: '玻璃开关（glass）',
-      desc: '组件默认实心面；传 false 时根节点输出 data-glass="off"，theme.css 移除蒙板层的 backdrop-filter（真移除合成层，不是把透明度压到 100%）。左为默认，右为关闭。',
-      code: `<VirtualTable rows={rows} columns={columns} />\n<VirtualTable rows={rows} columns={columns} glass={false} />`,
-      Comp: () => {
-        const cols = [
-          { key: 'code', title: '代码', sticky: true, width: '96px' },
-          { key: 'name', title: '名称', width: '1fr' },
-        ];
-        const rows = Array.from({ length: 200 }, (_, i) => ({
-          code: 'GN' + (1000 + i),
-          name: '标的 ' + i,
-        }));
-        return (
-          <div class="demo-row">
-            <VirtualTable rows={rows} columns={cols} rowHeight={33} />
-            <VirtualTable rows={rows} columns={cols} rowHeight={33} glass={false} />
-          </div>
-        );
-      },
-    },
     {
       title: '缓冲行与无障碍名',
       desc: 'buffer 控制可视窗口上下额外渲染的行数（越大滚动越稳、开销越高）；ariaLabel 提供表格无障碍名。',

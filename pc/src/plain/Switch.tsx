@@ -4,8 +4,6 @@ import { cx } from './_shared';
 export type SwitchSize = 'lg' | 'md' | 'sm' | 'xs';
 
 export interface SwitchProps {
-  /** 玻璃材质开关：false 时根节点输出 data-glass="off"，由 theme.css 回退为不透明实心面；默认 true 保持既有磨砂观感 */
-  glass?: boolean;
   checked?: boolean;
   defaultChecked?: boolean;
   onChange?: (checked: boolean) => void;
@@ -29,7 +27,6 @@ export function Switch(props: SwitchProps) {
   const on = () => (isControlled() ? !!props.checked : inner());
   return (
     <button
-      data-glass={props.glass === false ? 'off' : undefined}
       id={props.id}
       type="button"
       role="switch"

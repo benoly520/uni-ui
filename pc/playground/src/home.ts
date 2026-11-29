@@ -91,7 +91,7 @@ export const homeSections = /* html */ `
 
       <div class="cell cell-12 ui-glass reveal">
         <h3>材质策略 — 实心面为主，蒙板层保留毛玻璃</h3>
-        <p class="ui-label">组件默认使用实心面，保证数据密集场景的可读性与性能；仅 Dialog / Drawer 的蒙板层保留 <code style="font-family:var(--ui-font-mono);">blur(6px)</code>，用于模态弹出时收拢视觉焦点。如需关闭蒙板层模糊，传 <code style="font-family:var(--ui-font-mono);">glass={false}</code> 或在祖先元素加 <code style="font-family:var(--ui-font-mono);">data-glass="off"</code>。</p>
+        <p class="ui-label">组件默认使用实心面，保证数据密集场景的可读性与性能；仅 Dialog / Drawer 的蒙板层保留 <code style="font-family:var(--ui-font-mono);">blur(6px)</code>，用于模态弹出时收拢视觉焦点。如需关闭蒙板层模糊，在 Dialog / Drawer 上传 <code style="font-family:var(--ui-font-mono);">glass={false}</code>。</p>
       </div>
     </div>
   </section>

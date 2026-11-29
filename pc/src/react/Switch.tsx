@@ -8,8 +8,6 @@ import { cx } from '../utils/cx';
 export type SwitchSize = 'lg' | 'md' | 'xs' | 'sm';
 
 export interface SwitchProps {
-  /** 玻璃材质开关：false 时根节点输出 data-glass="off"，由 theme.css 回退为不透明实心面；默认 true 保持既有磨砂观感 */
-  glass?: boolean;
   /** 受控开/关 */
   checked?: boolean;
   /** 非受控初始值 */
@@ -26,14 +24,12 @@ export interface SwitchProps {
 }
 
 /**
- * Switch · 毛玻璃开关（基础输入组）
  * - role="switch" + aria-checked 为状态真理源，CSS 据其移动滑块
  * - 受控 checked + onChange；非受控 defaultChecked
  * - 不携带样式，全部走 theme.css
  */
 export const Switch = forwardRef<HTMLButtonElement, SwitchProps>(function Switch(
   {
-    glass,
     checked,
     defaultChecked = false,
     onChange,
@@ -58,7 +54,6 @@ export const Switch = forwardRef<HTMLButtonElement, SwitchProps>(function Switch
 
   return (
     <button
-      data-glass={glass === false ? 'off' : undefined}
       ref={ref}
       type="button"
       role="switch"

@@ -20,7 +20,6 @@
 | `checkedKeys` | `string[]` | — | 受控勾选 | 受控模式 |
 | `onExpand` | `(keys, info) => void` | — | — | 展开变化 |
 | `onCheck` | `(keys, info) => void` | — | — | 勾选变化 |
-| `glass` | `boolean` | `true` | 仅 `false` 时输出 `data-glass="off"` | 蒙板层磨砂开关，`false` 移除遮罩模糊（见 token.md §蒙板层磨砂开关） |
 
 ### `TreeData`
 | 字段 | 类型 | 说明 |
@@ -42,11 +41,6 @@
 - 勾选框筛入板块，勾选不触发折叠（`@click.stop`）。
 - 数据驱动、受控 / 非受控双模式。
 
-## 玻璃开关（glass）
-- `glass?: boolean`，默认 `true`：不输出任何属性，渲染结果与引入开关前完全一致。
-- 传 `false` 时根节点输出 `data-glass="off"`，theme.css §4.1 移除蒙板层的 `backdrop-filter`；组件默认实心面，遮罩保留半透明黑。
-- 本组件不含磨砂面（不消耗 `--ui-glass-tint` / `backdrop-filter`），为三端 API 一致性保留，传 `false` 无视觉变化；内部组合的玻璃组件由其自身 `glass` 控制。
-- 全站关闭用 `<html data-glass="off">`；任意祖先元素加该属性即对其子树生效（逃生阀）。
 
 ## 命名纪律
 - 全部 class 手写稳定（`ui-tree*`）；禁 scoped / CSS-in-JS / hash。

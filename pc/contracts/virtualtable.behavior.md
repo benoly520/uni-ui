@@ -8,7 +8,7 @@
 |---|---|---|
 | 纵向滚动 | 表头 `position:sticky; top:0` 吸顶；仅可视窗口 + 上下 buffer 行渲染 | 滚动 |
 | 横向滚动 | 首列 `.sticky-col` 冻结（`position:sticky; left:0`） | 横向滚动（列多时） |
-| 行 hover | 行底纹 `glass-tint/0.40` | 指针悬停 |
+| 行 hover | 行底纹 `--ui-bg` | 指针悬停 |
 
 ## 状态机
 - 无显式状态机。纯滚动驱动：`scroll → 计算 [s,e) → 重渲染窗口`。DOM 节点数恒定 ≈ `vis` + 表头（预览 5000 行仅 ~22 节点）。

@@ -1,7 +1,5 @@
 type TagType = 'brand' | 'up' | 'down' | 'default';
 type __VLS_Props = {
-    /** 玻璃材质开关：false 时根节点输出 data-glass="off"，由 theme.css 回退为不透明实心面；默认 true 保持既有磨砂观感 */
-    glass?: boolean;
     /** 语义类型（default 无修饰类） */
     type?: TagType;
     /** 可关闭：渲染关闭按钮并发出 close */
@@ -20,7 +18,6 @@ declare const __VLS_component: import("vue").DefineComponent<__VLS_Props, {}, {}
 }, string, import("vue").PublicProps, Readonly<__VLS_Props> & Readonly<{
     onClose?: (() => any) | undefined;
 }>, {
-    glass: boolean;
     type: TagType;
     icon: undefined;
     color: string;

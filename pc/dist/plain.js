@@ -192,11 +192,6 @@ function Accordion(props) {
     const __f1 = document.createDocumentFragment();
     const __el2 = createEl("div", __f1);
     effect(() => {
-      const __v = props.glass === false ? "off" : void 0;
-      if (__v === false || __v == null) __el2.removeAttribute("data-glass");
-      else __el2.setAttribute("data-glass", stringify(__v));
-    });
-    effect(() => {
       const __v = props.id || uid;
       if (__v == null) __el2.removeAttribute("id");
       else __el2.id = __v;
@@ -283,11 +278,6 @@ function Avatar(props) {
   {
     const __f1 = document.createDocumentFragment();
     const __el2 = createEl("span", __f1);
-    effect(() => {
-      const __v = props.glass === false ? "off" : void 0;
-      if (__v === false || __v == null) __el2.removeAttribute("data-glass");
-      else __el2.setAttribute("data-glass", stringify(__v));
-    });
     effect(() => {
       const __v = props.id;
       if (__v == null) __el2.removeAttribute("id");
@@ -380,11 +370,6 @@ function Badge(props) {
     const __f1 = document.createDocumentFragment();
     const __el2 = createEl("span", __f1);
     effect(() => {
-      const __v = props.glass === false ? "off" : void 0;
-      if (__v === false || __v == null) __el2.removeAttribute("data-glass");
-      else __el2.setAttribute("data-glass", stringify(__v));
-    });
-    effect(() => {
       const __v = props.id;
       if (__v == null) __el2.removeAttribute("id");
       else __el2.id = __v;
@@ -434,11 +419,6 @@ function Breadcrumb(props) {
   {
     const __f1 = document.createDocumentFragment();
     const __el2 = createEl("nav", __f1);
-    effect(() => {
-      const __v = props.glass === false ? "off" : void 0;
-      if (__v === false || __v == null) __el2.removeAttribute("data-glass");
-      else __el2.setAttribute("data-glass", stringify(__v));
-    });
     effect(() => {
       const __v = props.id;
       if (__v == null) __el2.removeAttribute("id");
@@ -511,11 +491,6 @@ function Button(props) {
   {
     const __f1 = document.createDocumentFragment();
     const __el2 = createEl("button", __f1);
-    effect(() => {
-      const __v = props.glass === false ? "off" : void 0;
-      if (__v === false || __v == null) __el2.removeAttribute("data-glass");
-      else __el2.setAttribute("data-glass", stringify(__v));
-    });
     effect(() => {
       const __v = props.id;
       if (__v == null) __el2.removeAttribute("id");
@@ -642,11 +617,6 @@ function ContextMenu(props) {
   {
     const __f1 = document.createDocumentFragment();
     const __el2 = createEl("div", __f1);
-    effect(() => {
-      const __v = props.glass === false ? "off" : void 0;
-      if (__v === false || __v == null) __el2.removeAttribute("data-glass");
-      else __el2.setAttribute("data-glass", stringify(__v));
-    });
     effect(() => {
       const __v = props.id;
       if (__v == null) __el2.removeAttribute("id");
@@ -792,11 +762,6 @@ function DataTable(props) {
   {
     const __f1 = document.createDocumentFragment();
     const __el2 = createEl("div", __f1);
-    effect(() => {
-      const __v = props.glass === false ? "off" : void 0;
-      if (__v === false || __v == null) __el2.removeAttribute("data-glass");
-      else __el2.setAttribute("data-glass", stringify(__v));
-    });
     effect(() => {
       const __v = props.id;
       if (__v == null) __el2.removeAttribute("id");
@@ -1095,11 +1060,6 @@ function DatePicker(props) {
     const __f3 = document.createDocumentFragment();
     const __el4 = createEl("div", __f3);
     __ref(__el4, refRoot);
-    effect(() => {
-      const __v = props.glass === false ? "off" : void 0;
-      if (__v === false || __v == null) __el4.removeAttribute("data-glass");
-      else __el4.setAttribute("data-glass", stringify(__v));
-    });
     effect(() => {
       const __v = props.id;
       if (__v == null) __el4.removeAttribute("id");
@@ -1570,11 +1530,6 @@ function Empty(props) {
     const __f1 = document.createDocumentFragment();
     const __el2 = createEl("div", __f1);
     effect(() => {
-      const __v = props.glass === false ? "off" : void 0;
-      if (__v === false || __v == null) __el2.removeAttribute("data-glass");
-      else __el2.setAttribute("data-glass", stringify(__v));
-    });
-    effect(() => {
       const __v = props.id;
       if (__v == null) __el2.removeAttribute("id");
       else __el2.id = __v;
@@ -1714,11 +1669,6 @@ function Form(props) {
     const __f12 = document.createDocumentFragment();
     const __el13 = createEl("form", __f12);
     effect(() => {
-      const __v = props.glass === false ? "off" : void 0;
-      if (__v === false || __v == null) __el13.removeAttribute("data-glass");
-      else __el13.setAttribute("data-glass", stringify(__v));
-    });
-    effect(() => {
       const __v = props.id;
       if (__v == null) __el13.removeAttribute("id");
       else __el13.id = __v;
@@ -1780,11 +1730,6 @@ function Input(props) {
     when(__f1, () => showWrap(), () => {
       const __f2 = document.createDocumentFragment();
       const __el3 = createEl("span", __f2);
-      effect(() => {
-        const __v = props.glass === false ? "off" : void 0;
-        if (__v === false || __v == null) __el3.removeAttribute("data-glass");
-        else __el3.setAttribute("data-glass", stringify(__v));
-      });
       __el3.setAttribute("class", "ui-input-wrap");
       effect(() => {
         const __s = props.style;
@@ -1859,11 +1804,6 @@ function Input(props) {
       const __f9 = document.createDocumentFragment();
       const __el10 = createEl("input", __f9);
       effect(() => {
-        const __v = props.glass === false ? "off" : void 0;
-        if (__v === false || __v == null) __el10.removeAttribute("data-glass");
-        else __el10.setAttribute("data-glass", stringify(__v));
-      });
-      effect(() => {
         __el10.className = stringify(cx(
           "ui-input",
           size() !== "md" && "ui-size-" + size(),
@@ -1933,11 +1873,6 @@ function Message(props) {
     const __f1 = document.createDocumentFragment();
     const __el2 = createEl("div", __f1);
     effect(() => {
-      const __v = props.glass === false ? "off" : void 0;
-      if (__v === false || __v == null) __el2.removeAttribute("data-glass");
-      else __el2.setAttribute("data-glass", stringify(__v));
-    });
-    effect(() => {
       const __v = props.id;
       if (__v == null) __el2.removeAttribute("id");
       else __el2.id = __v;
@@ -2006,11 +1941,6 @@ function NumberInput(props) {
   {
     const __f1 = document.createDocumentFragment();
     const __el2 = createEl("div", __f1);
-    effect(() => {
-      const __v = props.glass === false ? "off" : void 0;
-      if (__v === false || __v == null) __el2.removeAttribute("data-glass");
-      else __el2.setAttribute("data-glass", stringify(__v));
-    });
     effect(() => {
       const __v = props.id;
       if (__v == null) __el2.removeAttribute("id");
@@ -2156,11 +2086,6 @@ function Pagination(props) {
     const __f1 = document.createDocumentFragment();
     const __el2 = createEl("nav", __f1);
     effect(() => {
-      const __v = props.glass === false ? "off" : void 0;
-      if (__v === false || __v == null) __el2.removeAttribute("data-glass");
-      else __el2.setAttribute("data-glass", stringify(__v));
-    });
-    effect(() => {
       const __v = props.id;
       if (__v == null) __el2.removeAttribute("id");
       else __el2.id = __v;
@@ -2303,11 +2228,6 @@ function Popover(props) {
     const __f1 = document.createDocumentFragment();
     const __el2 = createEl("div", __f1);
     effect(() => {
-      const __v = props.glass === false ? "off" : void 0;
-      if (__v === false || __v == null) __el2.removeAttribute("data-glass");
-      else __el2.setAttribute("data-glass", stringify(__v));
-    });
-    effect(() => {
       __el2.className = stringify(cx("ui-popover", props.className));
     });
     effect(() => {
@@ -2361,11 +2281,6 @@ function Progress(props) {
   {
     const __f1 = document.createDocumentFragment();
     const __el2 = createEl("div", __f1);
-    effect(() => {
-      const __v = props.glass === false ? "off" : void 0;
-      if (__v === false || __v == null) __el2.removeAttribute("data-glass");
-      else __el2.setAttribute("data-glass", stringify(__v));
-    });
     effect(() => {
       const __v = props.id;
       if (__v == null) __el2.removeAttribute("id");
@@ -2463,11 +2378,6 @@ function Search(props) {
     const __f1 = document.createDocumentFragment();
     const __el2 = createEl("div", __f1);
     __ref(__el2, refRoot);
-    effect(() => {
-      const __v = props.glass === false ? "off" : void 0;
-      if (__v === false || __v == null) __el2.removeAttribute("data-glass");
-      else __el2.setAttribute("data-glass", stringify(__v));
-    });
     effect(() => {
       const __v = props.id;
       if (__v == null) __el2.removeAttribute("id");
@@ -2601,11 +2511,6 @@ function Segmented(props) {
     const __f1 = document.createDocumentFragment();
     const __el2 = createEl("div", __f1);
     effect(() => {
-      const __v = props.glass === false ? "off" : void 0;
-      if (__v === false || __v == null) __el2.removeAttribute("data-glass");
-      else __el2.setAttribute("data-glass", stringify(__v));
-    });
-    effect(() => {
       const __v = props.id;
       if (__v == null) __el2.removeAttribute("id");
       else __el2.id = __v;
@@ -2735,11 +2640,6 @@ function Select(props) {
   {
     const __f1 = document.createDocumentFragment();
     const __el2 = createEl("div", __f1);
-    effect(() => {
-      const __v = props.glass === false ? "off" : void 0;
-      if (__v === false || __v == null) __el2.removeAttribute("data-glass");
-      else __el2.setAttribute("data-glass", stringify(__v));
-    });
     effect(() => {
       const __v = props.id;
       if (__v == null) __el2.removeAttribute("id");
@@ -2874,11 +2774,6 @@ function Skeleton(props) {
     const __f1 = document.createDocumentFragment();
     const __el2 = createEl("div", __f1);
     effect(() => {
-      const __v = props.glass === false ? "off" : void 0;
-      if (__v === false || __v == null) __el2.removeAttribute("data-glass");
-      else __el2.setAttribute("data-glass", stringify(__v));
-    });
-    effect(() => {
       const __v = props.id;
       if (__v == null) __el2.removeAttribute("id");
       else __el2.id = __v;
@@ -2982,11 +2877,6 @@ function Slider(props) {
   {
     const __f1 = document.createDocumentFragment();
     const __el2 = createEl("div", __f1);
-    effect(() => {
-      const __v = props.glass === false ? "off" : void 0;
-      if (__v === false || __v == null) __el2.removeAttribute("data-glass");
-      else __el2.setAttribute("data-glass", stringify(__v));
-    });
     effect(() => {
       const __v = props.id;
       if (__v == null) __el2.removeAttribute("id");
@@ -3121,11 +3011,6 @@ function Stat(props) {
     const __f1 = document.createDocumentFragment();
     const __el2 = createEl("div", __f1);
     effect(() => {
-      const __v = props.glass === false ? "off" : void 0;
-      if (__v === false || __v == null) __el2.removeAttribute("data-glass");
-      else __el2.setAttribute("data-glass", stringify(__v));
-    });
-    effect(() => {
       const __v = props.id;
       if (__v == null) __el2.removeAttribute("id");
       else __el2.id = __v;
@@ -3198,11 +3083,6 @@ function Steps(props) {
   {
     const __f1 = document.createDocumentFragment();
     const __el2 = createEl("div", __f1);
-    effect(() => {
-      const __v = props.glass === false ? "off" : void 0;
-      if (__v === false || __v == null) __el2.removeAttribute("data-glass");
-      else __el2.setAttribute("data-glass", stringify(__v));
-    });
     effect(() => {
       const __v = props.id;
       if (__v == null) __el2.removeAttribute("id");
@@ -3294,11 +3174,6 @@ function Switch(props) {
   {
     const __f1 = document.createDocumentFragment();
     const __el2 = createEl("button", __f1);
-    effect(() => {
-      const __v = props.glass === false ? "off" : void 0;
-      if (__v === false || __v == null) __el2.removeAttribute("data-glass");
-      else __el2.setAttribute("data-glass", stringify(__v));
-    });
     effect(() => {
       const __v = props.id;
       if (__v == null) __el2.removeAttribute("id");
@@ -3424,11 +3299,6 @@ function Tabs(props) {
     const __f1 = document.createDocumentFragment();
     const __el2 = createEl("div", __f1);
     effect(() => {
-      const __v = props.glass === false ? "off" : void 0;
-      if (__v === false || __v == null) __el2.removeAttribute("data-glass");
-      else __el2.setAttribute("data-glass", stringify(__v));
-    });
-    effect(() => {
       const __v = props.id;
       if (__v == null) __el2.removeAttribute("id");
       else __el2.id = __v;
@@ -3550,11 +3420,6 @@ function Tag(props) {
     const __f1 = document.createDocumentFragment();
     const __el2 = createEl("span", __f1);
     effect(() => {
-      const __v = props.glass === false ? "off" : void 0;
-      if (__v === false || __v == null) __el2.removeAttribute("data-glass");
-      else __el2.setAttribute("data-glass", stringify(__v));
-    });
-    effect(() => {
       const __v = props.id;
       if (__v == null) __el2.removeAttribute("id");
       else __el2.id = __v;
@@ -3615,11 +3480,6 @@ function Toast(props) {
   {
     const __f1 = document.createDocumentFragment();
     const __el2 = createEl("div", __f1);
-    effect(() => {
-      const __v = props.glass === false ? "off" : void 0;
-      if (__v === false || __v == null) __el2.removeAttribute("data-glass");
-      else __el2.setAttribute("data-glass", stringify(__v));
-    });
     effect(() => {
       const __v = props.id;
       if (__v == null) __el2.removeAttribute("id");
@@ -3722,11 +3582,6 @@ function Tooltip(props) {
   {
     const __f1 = document.createDocumentFragment();
     const __el2 = createEl("span", __f1);
-    effect(() => {
-      const __v = props.glass === false ? "off" : void 0;
-      if (__v === false || __v == null) __el2.removeAttribute("data-glass");
-      else __el2.setAttribute("data-glass", stringify(__v));
-    });
     effect(() => {
       __el2.className = stringify(cx(
         "ui-tip",
@@ -3907,11 +3762,6 @@ function Tree(props) {
     const __f14 = document.createDocumentFragment();
     const __el15 = createEl("div", __f14);
     effect(() => {
-      const __v = props.glass === false ? "off" : void 0;
-      if (__v === false || __v == null) __el15.removeAttribute("data-glass");
-      else __el15.setAttribute("data-glass", stringify(__v));
-    });
-    effect(() => {
       const __v = props.id;
       if (__v == null) __el15.removeAttribute("id");
       else __el15.id = __v;
@@ -4024,11 +3874,6 @@ function VirtualTable(props) {
     const __f10 = document.createDocumentFragment();
     const __el11 = createEl("div", __f10);
     effect(() => {
-      const __v = props.glass === false ? "off" : void 0;
-      if (__v === false || __v == null) __el11.removeAttribute("data-glass");
-      else __el11.setAttribute("data-glass", stringify(__v));
-    });
-    effect(() => {
       const __v = props.id;
       if (__v == null) __el11.removeAttribute("id");
       else __el11.id = __v;
@@ -4099,7 +3944,6 @@ let container$1 = null;
 const showS$1 = signal(false);
 const contentS$1 = signal("");
 const iconS = signal(void 0);
-const glassS$1 = signal(true);
 let timer$1 = null;
 function ensureMount$1() {
   if (container$1) return;
@@ -4116,9 +3960,6 @@ function ensureMount$1() {
       },
       get icon() {
         return iconS();
-      },
-      get glass() {
-        return glassS$1();
       }
     })
   );
@@ -4127,7 +3968,6 @@ function toast(content, options) {
   const duration = (options == null ? void 0 : options.duration) ?? 2400;
   contentS$1.set(content);
   iconS.set(options == null ? void 0 : options.icon);
-  glassS$1.set((options == null ? void 0 : options.glass) ?? true);
   ensureMount$1();
   showS$1.set(true);
   if (timer$1) clearTimeout(timer$1);
@@ -4137,7 +3977,6 @@ let container = null;
 const showS = signal(false);
 const contentS = signal("");
 const typeS = signal("info");
-const glassS = signal(true);
 let timer = null;
 function ensureMount() {
   if (container) return;
@@ -4154,17 +3993,13 @@ function ensureMount() {
       },
       get content() {
         return contentS();
-      },
-      get glass() {
-        return glassS();
       }
     })
   );
 }
-function showMessage(text, type = "info", duration = 2600, glass = true) {
+function showMessage(text, type = "info", duration = 2600) {
   contentS.set(text);
   typeS.set(type);
-  glassS.set(glass);
   ensureMount();
   showS.set(true);
   if (timer) clearTimeout(timer);

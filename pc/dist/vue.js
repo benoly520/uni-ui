@@ -59,18 +59,17 @@ const IconTable = defineIcon("IconTable", () => [
   h("path", { d: "M3 9h18" }),
   h("path", { d: "M3 15h18" })
 ]);
-const _hoisted_1$w = ["data-glass"];
-const _hoisted_2$t = ["aria-expanded", "onClick"];
-const _hoisted_3$k = {
+const _hoisted_1$w = { class: "ui-accordion" };
+const _hoisted_2$n = ["aria-expanded", "onClick"];
+const _hoisted_3$j = {
   key: 0,
   class: "ui-accordion-badge"
 };
-const _hoisted_4$i = { class: "ui-accordion-caret ui-icon" };
+const _hoisted_4$h = { class: "ui-accordion-caret ui-icon" };
 const _hoisted_5$b = { class: "ui-accordion-panel-inner" };
 const _sfc_main$w = /* @__PURE__ */ defineComponent({
   __name: "Accordion",
   props: {
-    glass: { type: Boolean, default: true },
     items: {},
     activeKeys: { default: void 0 },
     defaultActiveKeys: { default: () => [] }
@@ -103,10 +102,7 @@ const _sfc_main$w = /* @__PURE__ */ defineComponent({
       { deep: true, immediate: true }
     );
     return (_ctx, _cache) => {
-      return openBlock(), createElementBlock("div", {
-        class: "ui-accordion",
-        "data-glass": __props.glass === false ? "off" : void 0
-      }, [
+      return openBlock(), createElementBlock("div", _hoisted_1$w, [
         (openBlock(true), createElementBlock(Fragment, null, renderList(__props.items, (item) => {
           return openBlock(), createElementBlock("div", {
             key: item.key,
@@ -119,11 +115,11 @@ const _sfc_main$w = /* @__PURE__ */ defineComponent({
               onClick: ($event) => toggle(item.key)
             }, [
               createElementVNode("span", null, toDisplayString(item.title), 1),
-              item.badge != null ? (openBlock(), createElementBlock("span", _hoisted_3$k, toDisplayString(item.badge), 1)) : createCommentVNode("", true),
-              createElementVNode("span", _hoisted_4$i, [
+              item.badge != null ? (openBlock(), createElementBlock("span", _hoisted_3$j, toDisplayString(item.badge), 1)) : createCommentVNode("", true),
+              createElementVNode("span", _hoisted_4$h, [
                 createVNode(unref(IconCaret), { "stroke-width": 2.4 })
               ])
-            ], 8, _hoisted_2$t),
+            ], 8, _hoisted_2$n),
             createElementVNode("div", {
               class: "ui-accordion-panel",
               ref_for: true,
@@ -135,20 +131,19 @@ const _sfc_main$w = /* @__PURE__ */ defineComponent({
             ], 512)
           ], 2);
         }), 128))
-      ], 8, _hoisted_1$w);
+      ]);
     };
   }
 });
-const _hoisted_1$v = ["aria-label", "data-glass"];
-const _hoisted_2$s = ["src", "alt"];
-const _hoisted_3$j = {
+const _hoisted_1$v = ["aria-label"];
+const _hoisted_2$m = ["src", "alt"];
+const _hoisted_3$i = {
   key: 0,
   class: "ui-icon"
 };
 const _sfc_main$v = /* @__PURE__ */ defineComponent({
   __name: "Avatar",
   props: {
-    glass: { type: Boolean, default: true },
     src: {},
     alt: {},
     text: {},
@@ -176,8 +171,7 @@ const _sfc_main$v = /* @__PURE__ */ defineComponent({
       return openBlock(), createElementBlock("span", {
         class: "ui-avatar",
         style: normalizeStyle(rootStyle.value),
-        "aria-label": __props.ariaLabel,
-        "data-glass": __props.glass === false ? "off" : void 0
+        "aria-label": __props.ariaLabel
       }, [
         __props.src ? (openBlock(), createElementBlock("img", {
           key: 0,
@@ -185,8 +179,8 @@ const _sfc_main$v = /* @__PURE__ */ defineComponent({
           src: __props.src,
           alt: __props.alt ?? "",
           style: { "width": "100%", "height": "100%", "borderRadius": "50%", "objectFit": "cover" }
-        }, null, 8, _hoisted_2$s)) : (openBlock(), createElementBlock(Fragment, { key: 1 }, [
-          __props.icon != null ? (openBlock(), createElementBlock("span", _hoisted_3$j, [
+        }, null, 8, _hoisted_2$m)) : (openBlock(), createElementBlock(Fragment, { key: 1 }, [
+          __props.icon != null ? (openBlock(), createElementBlock("span", _hoisted_3$i, [
             (openBlock(), createBlock(resolveDynamicComponent(__props.icon)))
           ])) : (openBlock(), createElementBlock(Fragment, { key: 1 }, [
             createTextVNode(toDisplayString(__props.text), 1)
@@ -196,8 +190,7 @@ const _sfc_main$v = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _hoisted_1$u = ["data-glass"];
-const _hoisted_2$r = {
+const _hoisted_1$u = {
   key: 0,
   class: "ui-badge-dot",
   style: { "width": "8px", "height": "8px", "border-radius": "50%", "background": "currentColor", "flex": "none" }
@@ -205,7 +198,6 @@ const _hoisted_2$r = {
 const _sfc_main$u = /* @__PURE__ */ defineComponent({
   __name: "Badge",
   props: {
-    glass: { type: Boolean, default: true },
     tone: { default: "brand" },
     dot: { type: Boolean, default: false },
     count: {},
@@ -227,32 +219,30 @@ const _sfc_main$u = /* @__PURE__ */ defineComponent({
       return visible.value ? (openBlock(), createElementBlock("span", {
         key: 0,
         class: "ui-badge",
-        style: normalizeStyle(toneStyle.value),
-        "data-glass": __props.glass === false ? "off" : void 0
+        style: normalizeStyle(toneStyle.value)
       }, [
-        __props.dot ? (openBlock(), createElementBlock("span", _hoisted_2$r)) : createCommentVNode("", true),
+        __props.dot ? (openBlock(), createElementBlock("span", _hoisted_1$u)) : createCommentVNode("", true),
         content.value !== null ? (openBlock(), createElementBlock(Fragment, { key: 1 }, [
           createTextVNode(toDisplayString(content.value), 1)
         ], 64)) : renderSlot(_ctx.$slots, "default", {}, void 0, void 0, 2)
-      ], 12, _hoisted_1$u)) : createCommentVNode("", true);
+      ], 4)) : createCommentVNode("", true);
     };
   }
 });
-const _hoisted_1$t = ["aria-label", "data-glass"];
-const _hoisted_2$q = {
+const _hoisted_1$t = ["aria-label"];
+const _hoisted_2$l = {
   key: 0,
   class: "current",
   "aria-current": "page"
 };
-const _hoisted_3$i = ["href"];
-const _hoisted_4$h = {
+const _hoisted_3$h = ["href"];
+const _hoisted_4$g = {
   key: 2,
   class: "sep"
 };
 const _sfc_main$t = /* @__PURE__ */ defineComponent({
   __name: "Breadcrumb",
   props: {
-    glass: { type: Boolean, default: true },
     items: {},
     separator: { default: "/" },
     ariaLabel: { default: "路径导航" }
@@ -261,33 +251,31 @@ const _sfc_main$t = /* @__PURE__ */ defineComponent({
     return (_ctx, _cache) => {
       return openBlock(), createElementBlock("nav", {
         class: "ui-breadcrumb",
-        "aria-label": __props.ariaLabel,
-        "data-glass": __props.glass === false ? "off" : void 0
+        "aria-label": __props.ariaLabel
       }, [
         (openBlock(true), createElementBlock(Fragment, null, renderList(__props.items, (it, i) => {
           return openBlock(), createElementBlock(Fragment, {
             key: `g-${i}`
           }, [
-            i === __props.items.length - 1 ? (openBlock(), createElementBlock("span", _hoisted_2$q, toDisplayString(it.label), 1)) : (openBlock(), createElementBlock("a", {
+            i === __props.items.length - 1 ? (openBlock(), createElementBlock("span", _hoisted_2$l, toDisplayString(it.label), 1)) : (openBlock(), createElementBlock("a", {
               key: 1,
               href: it.href
-            }, toDisplayString(it.label), 9, _hoisted_3$i)),
-            i !== __props.items.length - 1 ? (openBlock(), createElementBlock("span", _hoisted_4$h, toDisplayString(__props.separator), 1)) : createCommentVNode("", true)
+            }, toDisplayString(it.label), 9, _hoisted_3$h)),
+            i !== __props.items.length - 1 ? (openBlock(), createElementBlock("span", _hoisted_4$g, toDisplayString(__props.separator), 1)) : createCommentVNode("", true)
           ], 64);
         }), 128))
       ], 8, _hoisted_1$t);
     };
   }
 });
-const _hoisted_1$s = ["data-glass", "type", "disabled", "aria-busy"];
-const _hoisted_2$p = {
+const _hoisted_1$s = ["type", "disabled", "aria-busy"];
+const _hoisted_2$k = {
   key: 0,
   class: "ui-icon"
 };
 const _sfc_main$s = /* @__PURE__ */ defineComponent({
   __name: "Button",
   props: {
-    glass: { type: Boolean, default: true },
     variant: { default: "default" },
     size: { default: "md" },
     pill: { type: Boolean, default: false },
@@ -314,14 +302,13 @@ const _sfc_main$s = /* @__PURE__ */ defineComponent({
     }
     return (_ctx, _cache) => {
       return openBlock(), createElementBlock("button", {
-        "data-glass": __props.glass === false ? "off" : void 0,
         class: normalizeClass(cls.value),
         type: __props.type,
         disabled: isDisabled.value,
         "aria-busy": __props.loading || void 0,
         onClick
       }, [
-        __props.icon != null ? (openBlock(), createElementBlock("span", _hoisted_2$p, [
+        __props.icon != null ? (openBlock(), createElementBlock("span", _hoisted_2$k, [
           (openBlock(), createBlock(resolveDynamicComponent(__props.icon)))
         ])) : createCommentVNode("", true),
         renderSlot(_ctx.$slots, "default")
@@ -329,20 +316,19 @@ const _sfc_main$s = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _hoisted_1$r = ["data-glass", "aria-label"];
-const _hoisted_2$o = {
+const _hoisted_1$r = ["aria-label"];
+const _hoisted_2$j = {
   key: 0,
   class: "ui-contextmenu-sep"
 };
-const _hoisted_3$h = ["data-key", "onClick"];
-const _hoisted_4$g = {
+const _hoisted_3$g = ["data-key", "onClick"];
+const _hoisted_4$f = {
   key: 0,
   class: "ui-contextmenu-shortcut"
 };
 const _sfc_main$r = /* @__PURE__ */ defineComponent({
   __name: "ContextMenu",
   props: {
-    glass: { type: Boolean, default: true },
     items: {},
     targetRef: {},
     open: { type: Boolean, default: void 0 },
@@ -417,7 +403,6 @@ const _sfc_main$r = /* @__PURE__ */ defineComponent({
     });
     return (_ctx, _cache) => {
       return openBlock(), createElementBlock("div", {
-        "data-glass": __props.glass === false ? "off" : void 0,
         ref_key: "menuRef",
         ref: menuRef,
         class: normalizeClass(["ui-contextmenu", isOpen.value && "is-open"]),
@@ -429,7 +414,7 @@ const _sfc_main$r = /* @__PURE__ */ defineComponent({
           return openBlock(), createElementBlock(Fragment, {
             key: it.key
           }, [
-            it.separator ? (openBlock(), createElementBlock("div", _hoisted_2$o)) : (openBlock(), createElementBlock("div", {
+            it.separator ? (openBlock(), createElementBlock("div", _hoisted_2$j)) : (openBlock(), createElementBlock("div", {
               key: 1,
               class: normalizeClass(["ui-contextmenu-item", it.danger && "is-danger"]),
               role: "menuitem",
@@ -440,36 +425,34 @@ const _sfc_main$r = /* @__PURE__ */ defineComponent({
               }
             }, [
               createElementVNode("span", null, toDisplayString(it.label), 1),
-              it.shortcut != null ? (openBlock(), createElementBlock("span", _hoisted_4$g, toDisplayString(it.shortcut), 1)) : createCommentVNode("", true)
-            ], 10, _hoisted_3$h))
+              it.shortcut != null ? (openBlock(), createElementBlock("span", _hoisted_4$f, toDisplayString(it.shortcut), 1)) : createCommentVNode("", true)
+            ], 10, _hoisted_3$g))
           ], 64);
         }), 128))
       ], 14, _hoisted_1$r);
     };
   }
 });
-const _hoisted_1$q = ["data-glass"];
-const _hoisted_2$n = {
+const _hoisted_1$q = {
   key: 0,
   class: "col-check"
 };
-const _hoisted_3$g = ["checked"];
-const _hoisted_4$f = ["data-key", "data-num", "data-dir", "onClick"];
-const _hoisted_5$a = {
+const _hoisted_2$i = ["checked"];
+const _hoisted_3$f = ["data-key", "data-num", "data-dir", "onClick"];
+const _hoisted_4$e = {
   key: 0,
   class: "arrow"
 };
-const _hoisted_6$7 = ["aria-selected", "onClick"];
-const _hoisted_7$4 = {
+const _hoisted_5$a = ["aria-selected", "onClick"];
+const _hoisted_6$6 = {
   key: 0,
   class: "col-check"
 };
-const _hoisted_8$2 = ["checked", "onChange"];
-const _hoisted_9$2 = ["data-num"];
+const _hoisted_7$4 = ["checked", "onChange"];
+const _hoisted_8$2 = ["data-num"];
 const _sfc_main$q = /* @__PURE__ */ defineComponent({
   __name: "DataTable",
   props: {
-    glass: { type: Boolean, default: true },
     columns: {},
     data: {},
     compact: { type: Boolean, default: false },
@@ -565,7 +548,6 @@ const _sfc_main$q = /* @__PURE__ */ defineComponent({
     }
     return (_ctx, _cache) => {
       return openBlock(), createElementBlock("div", {
-        "data-glass": __props.glass === false ? "off" : void 0,
         class: normalizeClass(["ui-table", [
           __props.compact && "ui-table--compact",
           __props.selectable && "ui-table--selectable"
@@ -574,14 +556,14 @@ const _sfc_main$q = /* @__PURE__ */ defineComponent({
         createElementVNode("table", null, [
           createElementVNode("thead", null, [
             createElementVNode("tr", null, [
-              __props.selectable ? (openBlock(), createElementBlock("th", _hoisted_2$n, [
+              __props.selectable ? (openBlock(), createElementBlock("th", _hoisted_1$q, [
                 createElementVNode("input", {
                   type: "checkbox",
                   class: "row-check-all",
                   "aria-label": "全选",
                   checked: allChecked.value,
                   onChange: onAllCheck
-                }, null, 40, _hoisted_3$g)
+                }, null, 40, _hoisted_2$i)
               ])) : createCommentVNode("", true),
               (openBlock(true), createElementBlock(Fragment, null, renderList(__props.columns, (col) => {
                 return openBlock(), createElementBlock("th", {
@@ -597,8 +579,8 @@ const _sfc_main$q = /* @__PURE__ */ defineComponent({
                   onClick: ($event) => handleSort(col)
                 }, [
                   createTextVNode(toDisplayString(col.title) + " ", 1),
-                  col.sortable ? (openBlock(), createElementBlock("span", _hoisted_5$a, "▾")) : createCommentVNode("", true)
-                ], 10, _hoisted_4$f);
+                  col.sortable ? (openBlock(), createElementBlock("span", _hoisted_4$e, "▾")) : createCommentVNode("", true)
+                ], 10, _hoisted_3$f);
               }), 128))
             ])
           ]),
@@ -610,7 +592,7 @@ const _sfc_main$q = /* @__PURE__ */ defineComponent({
                 "aria-selected": selectedSet.value.has(row[__props.rowKey]) || void 0,
                 onClick: ($event) => onRowClick($event, row[__props.rowKey])
               }, [
-                __props.selectable ? (openBlock(), createElementBlock("td", _hoisted_7$4, [
+                __props.selectable ? (openBlock(), createElementBlock("td", _hoisted_6$6, [
                   createElementVNode("input", {
                     type: "checkbox",
                     class: "row-check",
@@ -619,7 +601,7 @@ const _sfc_main$q = /* @__PURE__ */ defineComponent({
                     onChange: ($event) => onRowCheck($event, row[__props.rowKey]),
                     onClick: _cache[0] || (_cache[0] = withModifiers(() => {
                     }, ["stop"]))
-                  }, null, 40, _hoisted_8$2)
+                  }, null, 40, _hoisted_7$4)
                 ])) : createCommentVNode("", true),
                 (openBlock(true), createElementBlock(Fragment, null, renderList(__props.columns, (col) => {
                   return openBlock(), createElementBlock("td", {
@@ -632,31 +614,30 @@ const _sfc_main$q = /* @__PURE__ */ defineComponent({
                     ], 64)) : (openBlock(), createElementBlock(Fragment, { key: 1 }, [
                       createTextVNode(toDisplayString(row[col.key]), 1)
                     ], 64))
-                  ], 10, _hoisted_9$2);
+                  ], 10, _hoisted_8$2);
                 }), 128))
-              ], 10, _hoisted_6$7);
+              ], 10, _hoisted_5$a);
             }), 128))
           ])
         ])
-      ], 10, _hoisted_1$q);
+      ], 2);
     };
   }
 });
-const _hoisted_1$p = ["data-range", "data-glass"];
-const _hoisted_2$m = ["aria-expanded", "aria-label"];
-const _hoisted_3$f = { class: "ui-icon" };
-const _hoisted_4$e = { class: "dp-text" };
+const _hoisted_1$p = ["data-range"];
+const _hoisted_2$h = ["aria-expanded", "aria-label"];
+const _hoisted_3$e = { class: "ui-icon" };
+const _hoisted_4$d = { class: "dp-text" };
 const _hoisted_5$9 = ["aria-label", "hidden"];
-const _hoisted_6$6 = { class: "dp-head" };
+const _hoisted_6$5 = { class: "dp-head" };
 const _hoisted_7$3 = { class: "ui-icon" };
 const _hoisted_8$1 = { class: "dp-title" };
 const _hoisted_9$1 = { class: "ui-icon" };
-const _hoisted_10$1 = { class: "dp-grid" };
+const _hoisted_10 = { class: "dp-grid" };
 const _hoisted_11 = ["data-disabled", "data-date", "onClick"];
 const _sfc_main$p = /* @__PURE__ */ defineComponent({
   __name: "DatePicker",
   props: {
-    glass: { type: Boolean, default: true },
     range: { type: Boolean, default: false },
     value: {},
     defaultValue: { default: null },
@@ -808,8 +789,7 @@ const _sfc_main$p = /* @__PURE__ */ defineComponent({
         ref_key: "rootRef",
         ref: rootRef,
         class: "ui-datepicker",
-        "data-range": __props.range ? "" : void 0,
-        "data-glass": __props.glass === false ? "off" : void 0
+        "data-range": __props.range ? "" : void 0
       }, [
         createElementVNode("button", {
           type: "button",
@@ -819,18 +799,18 @@ const _sfc_main$p = /* @__PURE__ */ defineComponent({
           "aria-label": triggerAria.value,
           onClick: withModifiers(toggle, ["stop"])
         }, [
-          createElementVNode("span", _hoisted_3$f, [
+          createElementVNode("span", _hoisted_3$e, [
             createVNode(unref(IconCalendar))
           ]),
-          createElementVNode("span", _hoisted_4$e, toDisplayString(triggerText.value), 1)
-        ], 8, _hoisted_2$m),
+          createElementVNode("span", _hoisted_4$d, toDisplayString(triggerText.value), 1)
+        ], 8, _hoisted_2$h),
         createElementVNode("div", {
           class: "ui-datepicker-pop",
           role: "dialog",
           "aria-label": popAria.value,
           hidden: !open.value
         }, [
-          createElementVNode("div", _hoisted_6$6, [
+          createElementVNode("div", _hoisted_6$5, [
             createElementVNode("button", {
               type: "button",
               class: "dp-nav",
@@ -864,7 +844,7 @@ const _sfc_main$p = /* @__PURE__ */ defineComponent({
             createElementVNode("span", null, "六"),
             createElementVNode("span", null, "日")
           ], -1)),
-          createElementVNode("div", _hoisted_10$1, [
+          createElementVNode("div", _hoisted_10, [
             (openBlock(true), createElementBlock(Fragment, null, renderList(cells.value, (c) => {
               return openBlock(), createElementBlock("div", {
                 key: c.key,
@@ -895,9 +875,9 @@ const _sfc_main$p = /* @__PURE__ */ defineComponent({
   }
 });
 const _hoisted_1$o = ["data-glass", "aria-hidden"];
-const _hoisted_2$l = ["aria-label"];
-const _hoisted_3$e = { key: 0 };
-const _hoisted_4$d = {
+const _hoisted_2$g = ["aria-label"];
+const _hoisted_3$d = { key: 0 };
+const _hoisted_4$c = {
   key: 1,
   class: "ui-dialog-actions"
 };
@@ -1007,26 +987,26 @@ const _sfc_main$o = /* @__PURE__ */ defineComponent({
           "aria-modal": "true",
           "aria-label": labelText()
         }, [
-          __props.title != null ? (openBlock(), createElementBlock("h3", _hoisted_3$e, [
+          __props.title != null ? (openBlock(), createElementBlock("h3", _hoisted_3$d, [
             titleIsNode.value ? (openBlock(), createBlock(resolveDynamicComponent(renderTitle), { key: 0 })) : (openBlock(), createElementBlock(Fragment, { key: 1 }, [
               createTextVNode(toDisplayString(__props.title), 1)
             ], 64))
           ])) : createCommentVNode("", true),
           renderSlot(_ctx.$slots, "default"),
-          _ctx.$slots.footer || __props.footer != null ? (openBlock(), createElementBlock("div", _hoisted_4$d, [
+          _ctx.$slots.footer || __props.footer != null ? (openBlock(), createElementBlock("div", _hoisted_4$c, [
             renderSlot(_ctx.$slots, "footer", {}, () => [
               (openBlock(), createBlock(resolveDynamicComponent(renderFooter)))
             ])
           ])) : createCommentVNode("", true)
-        ], 8, _hoisted_2$l)
+        ], 8, _hoisted_2$g)
       ], 42, _hoisted_1$o);
     };
   }
 });
 const _hoisted_1$n = ["data-glass", "aria-hidden"];
-const _hoisted_2$k = ["aria-label"];
-const _hoisted_3$d = { key: 0 };
-const _hoisted_4$c = {
+const _hoisted_2$f = ["aria-label"];
+const _hoisted_3$c = { key: 0 };
+const _hoisted_4$b = {
   key: 0,
   class: "ui-drawer-title"
 };
@@ -1034,7 +1014,7 @@ const _hoisted_5$8 = {
   key: 1,
   class: "ui-label"
 };
-const _hoisted_6$5 = { class: "body" };
+const _hoisted_6$4 = { class: "body" };
 const FOCUSABLE = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
 const _sfc_main$n = /* @__PURE__ */ defineComponent({
   __name: "Drawer",
@@ -1138,9 +1118,9 @@ const _sfc_main$n = /* @__PURE__ */ defineComponent({
           "aria-modal": "true",
           "aria-label": labelText()
         }, [
-          __props.title != null || __props.showClose ? (openBlock(), createElementBlock("header", _hoisted_3$d, [
+          __props.title != null || __props.showClose ? (openBlock(), createElementBlock("header", _hoisted_3$c, [
             createElementVNode("div", null, [
-              __props.title != null ? (openBlock(), createElementBlock("div", _hoisted_4$c, toDisplayString(__props.title), 1)) : createCommentVNode("", true),
+              __props.title != null ? (openBlock(), createElementBlock("div", _hoisted_4$b, toDisplayString(__props.title), 1)) : createCommentVNode("", true),
               __props.subtitle != null ? (openBlock(), createElementBlock("div", _hoisted_5$8, toDisplayString(__props.subtitle), 1)) : createCommentVNode("", true)
             ]),
             __props.showClose ? (openBlock(), createElementBlock("button", {
@@ -1151,24 +1131,22 @@ const _sfc_main$n = /* @__PURE__ */ defineComponent({
               onClick: _cache[0] || (_cache[0] = ($event) => emit("open-change", false))
             }, " ✕ ")) : createCommentVNode("", true)
           ])) : createCommentVNode("", true),
-          createElementVNode("div", _hoisted_6$5, [
+          createElementVNode("div", _hoisted_6$4, [
             renderSlot(_ctx.$slots, "default")
           ])
-        ], 10, _hoisted_2$k)
+        ], 10, _hoisted_2$f)
       ], 42, _hoisted_1$n);
     };
   }
 });
-const _hoisted_1$m = ["data-glass"];
-const _hoisted_2$j = { class: "ico ui-icon" };
-const _hoisted_3$c = {
+const _hoisted_1$m = { class: "ico ui-icon" };
+const _hoisted_2$e = {
   key: 0,
   class: "ui-label"
 };
 const _sfc_main$m = /* @__PURE__ */ defineComponent({
   __name: "Empty",
   props: {
-    glass: { type: Boolean, default: true },
     description: { default: "" },
     icon: { default: void 0 },
     style: {}
@@ -1177,38 +1155,35 @@ const _sfc_main$m = /* @__PURE__ */ defineComponent({
     return (_ctx, _cache) => {
       return openBlock(), createElementBlock("div", {
         class: "ui-empty",
-        style: normalizeStyle(__props.style),
-        "data-glass": __props.glass === false ? "off" : void 0
+        style: normalizeStyle(__props.style)
       }, [
-        createElementVNode("span", _hoisted_2$j, [
+        createElementVNode("span", _hoisted_1$m, [
           __props.icon != null ? (openBlock(), createBlock(resolveDynamicComponent(__props.icon), { key: 0 })) : (openBlock(), createBlock(unref(IconTable), { key: 1 }))
         ]),
-        __props.description ? (openBlock(), createElementBlock("span", _hoisted_3$c, toDisplayString(__props.description), 1)) : createCommentVNode("", true),
+        __props.description ? (openBlock(), createElementBlock("span", _hoisted_2$e, toDisplayString(__props.description), 1)) : createCommentVNode("", true),
         renderSlot(_ctx.$slots, "default")
-      ], 12, _hoisted_1$m);
+      ], 4);
     };
   }
 });
-const _hoisted_1$l = ["data-glass"];
-const _hoisted_2$i = {
+const _hoisted_1$l = {
   key: 0,
   class: "ui-form-grid"
 };
-const _hoisted_3$b = { class: "ui-label" };
-const _hoisted_4$b = ["id", "name", "type", "placeholder", "onUpdate:modelValue"];
-const _hoisted_5$7 = ["data-for"];
-const _hoisted_6$4 = { class: "ui-label" };
-const _hoisted_7$2 = ["id", "name", "type", "placeholder", "onUpdate:modelValue"];
-const _hoisted_8 = ["data-for"];
-const _hoisted_9 = { class: "row" };
-const _hoisted_10 = {
+const _hoisted_2$d = { class: "ui-label" };
+const _hoisted_3$b = ["id", "name", "type", "placeholder", "onUpdate:modelValue"];
+const _hoisted_4$a = ["data-for"];
+const _hoisted_5$7 = { class: "ui-label" };
+const _hoisted_6$3 = ["id", "name", "type", "placeholder", "onUpdate:modelValue"];
+const _hoisted_7$2 = ["data-for"];
+const _hoisted_8 = { class: "row" };
+const _hoisted_9 = {
   type: "submit",
   class: "ui-btn ui-btn--primary"
 };
 const _sfc_main$l = /* @__PURE__ */ defineComponent({
   __name: "Form",
   props: {
-    glass: { type: Boolean, default: true },
     fields: {},
     grid: { type: Boolean, default: true },
     submitText: { default: "提交" },
@@ -1249,16 +1224,15 @@ const _sfc_main$l = /* @__PURE__ */ defineComponent({
         class: normalizeClass(["ui-form", __props.className]),
         style: normalizeStyle(__props.style),
         novalidate: "",
-        onSubmit: withModifiers(handleSubmit, ["prevent"]),
-        "data-glass": __props.glass === false ? "off" : void 0
+        onSubmit: withModifiers(handleSubmit, ["prevent"])
       }, [
-        __props.grid ? (openBlock(), createElementBlock("div", _hoisted_2$i, [
+        __props.grid ? (openBlock(), createElementBlock("div", _hoisted_1$l, [
           (openBlock(true), createElementBlock(Fragment, null, renderList(__props.fields, (f) => {
             return openBlock(), createElementBlock("div", {
               key: f.name,
               class: normalizeClass(["ui-form-row", errors.value[f.name] && "ui-form-item--error"])
             }, [
-              createElementVNode("label", _hoisted_3$b, [
+              createElementVNode("label", _hoisted_2$d, [
                 createTextVNode(toDisplayString(f.label) + " ", 1),
                 withDirectives(createElementVNode("input", {
                   class: normalizeClass(["ui-input", errors.value[f.name] && "ui-input--error"]),
@@ -1267,14 +1241,14 @@ const _sfc_main$l = /* @__PURE__ */ defineComponent({
                   type: f.type ?? "text",
                   placeholder: f.placeholder,
                   "onUpdate:modelValue": ($event) => values[f.name] = $event
-                }, null, 10, _hoisted_4$b), [
+                }, null, 10, _hoisted_3$b), [
                   [vModelDynamic, values[f.name]]
                 ])
               ]),
               createElementVNode("div", {
                 class: "ui-form-error",
                 "data-for": f.name
-              }, toDisplayString(errors.value[f.name]), 9, _hoisted_5$7)
+              }, toDisplayString(errors.value[f.name]), 9, _hoisted_4$a)
             ], 2);
           }), 128))
         ])) : (openBlock(true), createElementBlock(Fragment, { key: 1 }, renderList(__props.fields, (f) => {
@@ -1282,7 +1256,7 @@ const _sfc_main$l = /* @__PURE__ */ defineComponent({
             key: f.name,
             class: normalizeClass(["ui-form-row", errors.value[f.name] && "ui-form-item--error"])
           }, [
-            createElementVNode("label", _hoisted_6$4, [
+            createElementVNode("label", _hoisted_5$7, [
               createTextVNode(toDisplayString(f.label) + " ", 1),
               withDirectives(createElementVNode("input", {
                 class: normalizeClass(["ui-input", errors.value[f.name] && "ui-input--error"]),
@@ -1291,40 +1265,42 @@ const _sfc_main$l = /* @__PURE__ */ defineComponent({
                 type: f.type ?? "text",
                 placeholder: f.placeholder,
                 "onUpdate:modelValue": ($event) => values[f.name] = $event
-              }, null, 10, _hoisted_7$2), [
+              }, null, 10, _hoisted_6$3), [
                 [vModelDynamic, values[f.name]]
               ])
             ]),
             createElementVNode("div", {
               class: "ui-form-error",
               "data-for": f.name
-            }, toDisplayString(errors.value[f.name]), 9, _hoisted_8)
+            }, toDisplayString(errors.value[f.name]), 9, _hoisted_7$2)
           ], 2);
         }), 128)),
-        createElementVNode("div", _hoisted_9, [
-          createElementVNode("button", _hoisted_10, toDisplayString(__props.submitText), 1)
+        createElementVNode("div", _hoisted_8, [
+          createElementVNode("button", _hoisted_9, toDisplayString(__props.submitText), 1)
         ])
-      ], 46, _hoisted_1$l);
+      ], 38);
     };
   }
 });
-const _hoisted_1$k = ["data-glass"];
-const _hoisted_2$h = {
+const _hoisted_1$k = {
+  key: 0,
+  class: "ui-input-wrap"
+};
+const _hoisted_2$c = {
   key: 0,
   class: "ui-icon",
   "aria-hidden": "true"
 };
 const _hoisted_3$a = ["type", "placeholder", "name", "id", "maxlength", "disabled", "aria-invalid", "aria-label"];
-const _hoisted_4$a = {
+const _hoisted_4$9 = {
   key: 1,
   class: "ui-icon",
   "aria-hidden": "true"
 };
-const _hoisted_5$6 = ["data-glass", "type", "placeholder", "name", "id", "maxlength", "disabled", "aria-invalid", "aria-label"];
+const _hoisted_5$6 = ["type", "placeholder", "name", "id", "maxlength", "disabled", "aria-invalid", "aria-label"];
 const _sfc_main$k = /* @__PURE__ */ defineComponent({
   __name: "Input",
   props: {
-    glass: { type: Boolean, default: true },
     value: {},
     defaultValue: {},
     size: { default: "md" },
@@ -1359,12 +1335,8 @@ const _sfc_main$k = /* @__PURE__ */ defineComponent({
       emit("change", target.value, ev);
     }
     return (_ctx, _cache) => {
-      return __props.prefix || __props.suffix ? (openBlock(), createElementBlock("span", {
-        key: 0,
-        class: "ui-input-wrap",
-        "data-glass": __props.glass === false ? "off" : void 0
-      }, [
-        __props.prefix != null ? (openBlock(), createElementBlock("span", _hoisted_2$h, [
+      return __props.prefix || __props.suffix ? (openBlock(), createElementBlock("span", _hoisted_1$k, [
+        __props.prefix != null ? (openBlock(), createElementBlock("span", _hoisted_2$c, [
           (openBlock(), createBlock(resolveDynamicComponent(__props.prefix)))
         ])) : createCommentVNode("", true),
         createElementVNode("input", mergeProps(inputBind.value, {
@@ -1379,11 +1351,10 @@ const _sfc_main$k = /* @__PURE__ */ defineComponent({
           "aria-label": __props.ariaLabel,
           onInput
         }), null, 16, _hoisted_3$a),
-        __props.suffix != null ? (openBlock(), createElementBlock("span", _hoisted_4$a, [
+        __props.suffix != null ? (openBlock(), createElementBlock("span", _hoisted_4$9, [
           (openBlock(), createBlock(resolveDynamicComponent(__props.suffix)))
         ])) : createCommentVNode("", true)
-      ], 8, _hoisted_1$k)) : (openBlock(), createElementBlock("input", mergeProps({ key: 1 }, inputBind.value, {
-        "data-glass": __props.glass === false ? "off" : void 0,
+      ])) : (openBlock(), createElementBlock("input", mergeProps({ key: 1 }, inputBind.value, {
         class: cls.value,
         type: __props.type,
         placeholder: __props.placeholder,
@@ -1398,12 +1369,10 @@ const _sfc_main$k = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _hoisted_1$j = ["data-glass"];
-const _hoisted_2$g = { class: "msg-text" };
+const _hoisted_1$j = { class: "msg-text" };
 const _sfc_main$j = /* @__PURE__ */ defineComponent({
   __name: "Message",
   props: {
-    glass: { type: Boolean, default: true },
     show: { type: Boolean, default: false },
     type: { default: "info" },
     content: { default: "" },
@@ -1415,33 +1384,31 @@ const _sfc_main$j = /* @__PURE__ */ defineComponent({
         class: normalizeClass(["ui-message", [`ui-message--${__props.type}`, { show: __props.show }]]),
         role: "status",
         "aria-live": "polite",
-        style: normalizeStyle(__props.style),
-        "data-glass": __props.glass === false ? "off" : void 0
+        style: normalizeStyle(__props.style)
       }, [
         _cache[0] || (_cache[0] = createElementVNode("span", { class: "dot" }, null, -1)),
-        createElementVNode("span", _hoisted_2$g, [
+        createElementVNode("span", _hoisted_1$j, [
           renderSlot(_ctx.$slots, "default", {}, () => [
             createTextVNode(toDisplayString(__props.content), 1)
           ])
         ])
-      ], 14, _hoisted_1$j);
+      ], 6);
     };
   }
 });
-const _hoisted_1$i = ["data-glass", "data-min", "data-max", "data-step", "data-precision", "data-prefix", "data-suffix"];
-const _hoisted_2$f = {
+const _hoisted_1$i = ["data-min", "data-max", "data-step", "data-precision", "data-prefix", "data-suffix"];
+const _hoisted_2$b = {
   key: 0,
   class: "ui-number-prefix"
 };
 const _hoisted_3$9 = ["aria-label", "value"];
-const _hoisted_4$9 = {
+const _hoisted_4$8 = {
   key: 1,
   class: "ui-number-suffix"
 };
 const _sfc_main$i = /* @__PURE__ */ defineComponent({
   __name: "NumberInput",
   props: {
-    glass: { type: Boolean, default: true },
     min: { default: -Infinity },
     max: { default: Infinity },
     step: { default: 1 },
@@ -1496,7 +1463,6 @@ const _sfc_main$i = /* @__PURE__ */ defineComponent({
     }
     return (_ctx, _cache) => {
       return openBlock(), createElementBlock("div", {
-        "data-glass": __props.glass === false ? "off" : void 0,
         class: "ui-number",
         "data-min": __props.min !== -Infinity ? __props.min : void 0,
         "data-max": __props.max !== Infinity ? __props.max : void 0,
@@ -1505,7 +1471,7 @@ const _sfc_main$i = /* @__PURE__ */ defineComponent({
         "data-prefix": __props.prefix,
         "data-suffix": __props.suffix
       }, [
-        __props.prefix != null ? (openBlock(), createElementBlock("span", _hoisted_2$f, toDisplayString(__props.prefix), 1)) : createCommentVNode("", true),
+        __props.prefix != null ? (openBlock(), createElementBlock("span", _hoisted_2$b, toDisplayString(__props.prefix), 1)) : createCommentVNode("", true),
         createElementVNode("button", {
           type: "button",
           class: "ui-number-step",
@@ -1529,13 +1495,13 @@ const _sfc_main$i = /* @__PURE__ */ defineComponent({
           "aria-label": "增加",
           onClick: _cache[1] || (_cache[1] = ($event) => stepBy(1))
         }, "+"),
-        __props.suffix != null ? (openBlock(), createElementBlock("span", _hoisted_4$9, toDisplayString(__props.suffix), 1)) : createCommentVNode("", true)
+        __props.suffix != null ? (openBlock(), createElementBlock("span", _hoisted_4$8, toDisplayString(__props.suffix), 1)) : createCommentVNode("", true)
       ], 8, _hoisted_1$i);
     };
   }
 });
-const _hoisted_1$h = ["data-glass", "aria-label"];
-const _hoisted_2$e = ["disabled"];
+const _hoisted_1$h = ["aria-label"];
+const _hoisted_2$a = ["disabled"];
 const _hoisted_3$8 = {
   key: 0,
   class: "ui-pagination--ellipsis",
@@ -1543,12 +1509,11 @@ const _hoisted_3$8 = {
   disabled: "",
   "aria-label": "更多页"
 };
-const _hoisted_4$8 = ["aria-current", "onClick"];
+const _hoisted_4$7 = ["aria-current", "onClick"];
 const _hoisted_5$5 = ["disabled"];
 const _sfc_main$h = /* @__PURE__ */ defineComponent({
   __name: "Pagination",
   props: {
-    glass: { type: Boolean, default: true },
     total: {},
     pageSize: { default: 10 },
     page: {},
@@ -1589,7 +1554,6 @@ const _sfc_main$h = /* @__PURE__ */ defineComponent({
     }
     return (_ctx, _cache) => {
       return openBlock(), createElementBlock("nav", {
-        "data-glass": __props.glass === false ? "off" : void 0,
         class: "ui-pagination",
         role: "navigation",
         "aria-label": __props.ariaLabel
@@ -1600,7 +1564,7 @@ const _sfc_main$h = /* @__PURE__ */ defineComponent({
           type: "button",
           disabled: safeCurrent.value <= 1,
           onClick: _cache[0] || (_cache[0] = ($event) => go(safeCurrent.value - 1))
-        }, " ‹ ", 8, _hoisted_2$e),
+        }, " ‹ ", 8, _hoisted_2$a),
         (openBlock(true), createElementBlock(Fragment, null, renderList(items.value, (it, i) => {
           return openBlock(), createElementBlock(Fragment, {
             key: typeof it === "number" ? it : `e-${i}`
@@ -1611,7 +1575,7 @@ const _sfc_main$h = /* @__PURE__ */ defineComponent({
               class: normalizeClass({ "is-active": it === safeCurrent.value }),
               "aria-current": it === safeCurrent.value ? "page" : void 0,
               onClick: ($event) => go(it)
-            }, toDisplayString(it), 11, _hoisted_4$8))
+            }, toDisplayString(it), 11, _hoisted_4$7))
           ], 64);
         }), 128)),
         createElementVNode("button", {
@@ -1625,8 +1589,7 @@ const _sfc_main$h = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _hoisted_1$g = ["data-glass"];
-const _hoisted_2$d = ["id", "aria-label", "hidden"];
+const _hoisted_1$g = ["id", "aria-label", "hidden"];
 let popSeq = 0;
 function nextPopId() {
   return `pop-${++popSeq}`;
@@ -1634,7 +1597,6 @@ function nextPopId() {
 const _sfc_main$g = /* @__PURE__ */ defineComponent({
   __name: "Popover",
   props: {
-    glass: { type: Boolean, default: true },
     open: { type: Boolean, default: void 0 },
     defaultOpen: { type: Boolean, default: false },
     ariaLabel: { default: "Popover" },
@@ -1707,7 +1669,6 @@ const _sfc_main$g = /* @__PURE__ */ defineComponent({
     });
     return (_ctx, _cache) => {
       return openBlock(), createElementBlock("div", {
-        "data-glass": __props.glass === false ? "off" : void 0,
         ref_key: "rootRef",
         ref: rootRef,
         class: "ui-popover",
@@ -1726,16 +1687,15 @@ const _sfc_main$g = /* @__PURE__ */ defineComponent({
           hidden: !open.value
         }, [
           renderSlot(_ctx.$slots, "content")
-        ], 8, _hoisted_2$d)
-      ], 40, _hoisted_1$g);
+        ], 8, _hoisted_1$g)
+      ], 544);
     };
   }
 });
-const _hoisted_1$f = ["data-glass", "aria-valuemax", "aria-valuenow"];
+const _hoisted_1$f = ["aria-valuemax", "aria-valuenow"];
 const _sfc_main$f = /* @__PURE__ */ defineComponent({
   __name: "Progress",
   props: {
-    glass: { type: Boolean, default: true },
     value: { default: 0 },
     max: { default: 100 },
     indeterminate: { type: Boolean, default: false },
@@ -1751,7 +1711,6 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
     );
     return (_ctx, _cache) => {
       return openBlock(), createElementBlock("div", {
-        "data-glass": __props.glass === false ? "off" : void 0,
         class: normalizeClass(["ui-progress", { "ui-progress--indeterminate": __props.indeterminate }]),
         role: "progressbar",
         "aria-valuemin": "0",
@@ -1766,22 +1725,20 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _hoisted_1$e = ["data-glass"];
-const _hoisted_2$c = { class: "ico ui-icon" };
-const _hoisted_3$7 = ["placeholder", "value"];
-const _hoisted_4$7 = {
+const _hoisted_1$e = { class: "ico ui-icon" };
+const _hoisted_2$9 = ["placeholder", "value"];
+const _hoisted_3$7 = {
   class: "ui-search-suggest",
   role: "listbox"
 };
-const _hoisted_5$4 = ["onMousedown"];
-const _hoisted_6$3 = {
+const _hoisted_4$6 = ["onMousedown"];
+const _hoisted_5$4 = {
   key: 0,
   class: "code"
 };
 const _sfc_main$e = /* @__PURE__ */ defineComponent({
   __name: "Search",
   props: {
-    glass: { type: Boolean, default: true },
     options: { default: () => [] },
     value: {},
     defaultValue: {},
@@ -1846,10 +1803,9 @@ const _sfc_main$e = /* @__PURE__ */ defineComponent({
       return openBlock(), createElementBlock("div", {
         ref_key: "rootRef",
         ref: rootRef,
-        class: normalizeClass(["ui-search", open.value && "open"]),
-        "data-glass": __props.glass === false ? "off" : void 0
+        class: normalizeClass(["ui-search", open.value && "open"])
       }, [
-        createElementVNode("span", _hoisted_2$c, [
+        createElementVNode("span", _hoisted_1$e, [
           createVNode(unref(IconSearch))
         ]),
         createElementVNode("input", {
@@ -1864,8 +1820,8 @@ const _sfc_main$e = /* @__PURE__ */ defineComponent({
             active.value = -1;
           }),
           onKeydown: onKeyDown
-        }, null, 40, _hoisted_3$7),
-        createElementVNode("div", _hoisted_4$7, [
+        }, null, 40, _hoisted_2$9),
+        createElementVNode("div", _hoisted_3$7, [
           (openBlock(true), createElementBlock(Fragment, null, renderList(visible.value, (opt, i) => {
             return openBlock(), createElementBlock("div", {
               key: opt.value,
@@ -1880,20 +1836,19 @@ const _sfc_main$e = /* @__PURE__ */ defineComponent({
                   class: normalizeClass(["ui-tag", opt.tag.variant && `ui-tag--${opt.tag.variant}`])
                 }, toDisplayString(opt.tag.text), 3)) : createCommentVNode("", true)
               ]),
-              opt.code ? (openBlock(), createElementBlock("span", _hoisted_6$3, toDisplayString(opt.code), 1)) : createCommentVNode("", true)
-            ], 42, _hoisted_5$4);
+              opt.code ? (openBlock(), createElementBlock("span", _hoisted_5$4, toDisplayString(opt.code), 1)) : createCommentVNode("", true)
+            ], 42, _hoisted_4$6);
           }), 128))
         ])
-      ], 10, _hoisted_1$e);
+      ], 2);
     };
   }
 });
-const _hoisted_1$d = ["data-glass", "aria-label", "aria-disabled"];
-const _hoisted_2$b = ["aria-pressed", "disabled", "onClick"];
+const _hoisted_1$d = ["aria-label", "aria-disabled"];
+const _hoisted_2$8 = ["aria-pressed", "disabled", "onClick"];
 const _sfc_main$d = /* @__PURE__ */ defineComponent({
   __name: "Segmented",
   props: {
-    glass: { type: Boolean, default: true },
     options: {},
     value: {},
     defaultValue: {},
@@ -1945,7 +1900,6 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
     ]);
     return (_ctx, _cache) => {
       return openBlock(), createElementBlock("div", {
-        "data-glass": __props.glass === false ? "off" : void 0,
         ref_key: "rootRef",
         ref: rootRef,
         class: normalizeClass(cls.value),
@@ -1967,16 +1921,16 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
             typeof o.label === "object" && o.label !== null ? (openBlock(), createBlock(resolveDynamicComponent(o.label), { key: 0 })) : (openBlock(), createElementBlock(Fragment, { key: 1 }, [
               createTextVNode(toDisplayString(o.label), 1)
             ], 64))
-          ], 8, _hoisted_2$b);
+          ], 8, _hoisted_2$8);
         }), 128))
       ], 10, _hoisted_1$d);
     };
   }
 });
-const _hoisted_1$c = ["data-glass", "data-multiple"];
-const _hoisted_2$a = ["aria-expanded"];
+const _hoisted_1$c = ["data-multiple"];
+const _hoisted_2$7 = ["aria-expanded"];
 const _hoisted_3$6 = { class: "caret ui-icon" };
-const _hoisted_4$6 = {
+const _hoisted_4$5 = {
   class: "ui-select-menu",
   role: "listbox"
 };
@@ -1988,7 +1942,6 @@ const _hoisted_6$2 = {
 const _sfc_main$c = /* @__PURE__ */ defineComponent({
   __name: "Select",
   props: {
-    glass: { type: Boolean, default: true },
     options: {},
     value: {},
     defaultValue: {},
@@ -2058,7 +2011,6 @@ const _sfc_main$c = /* @__PURE__ */ defineComponent({
     onBeforeUnmount(() => document.removeEventListener("click", onDocClick));
     return (_ctx, _cache) => {
       return openBlock(), createElementBlock("div", {
-        "data-glass": __props.glass === false ? "off" : void 0,
         ref_key: "rootRef",
         ref: rootRef,
         class: normalizeClass(["ui-select", open.value && "open"]),
@@ -2076,8 +2028,8 @@ const _sfc_main$c = /* @__PURE__ */ defineComponent({
           createElementVNode("span", _hoisted_3$6, [
             createVNode(unref(IconCaret))
           ])
-        ], 8, _hoisted_2$a),
-        createElementVNode("div", _hoisted_4$6, [
+        ], 8, _hoisted_2$7),
+        createElementVNode("div", _hoisted_4$5, [
           __props.searchable ? withDirectives((openBlock(), createElementBlock("input", {
             key: 0,
             class: "ui-select-search",
@@ -2108,11 +2060,10 @@ const _sfc_main$c = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _hoisted_1$b = ["data-glass", "data-active"];
+const _hoisted_1$b = ["data-active"];
 const _sfc_main$b = /* @__PURE__ */ defineComponent({
   __name: "Skeleton",
   props: {
-    glass: { type: Boolean, default: true },
     shape: { default: "rect" },
     width: {},
     height: {},
@@ -2145,7 +2096,6 @@ const _sfc_main$b = /* @__PURE__ */ defineComponent({
     });
     return (_ctx, _cache) => {
       return openBlock(), createElementBlock("div", {
-        "data-glass": __props.glass === false ? "off" : void 0,
         class: "ui-skeleton",
         role: "presentation",
         "data-active": __props.active ? "true" : "false",
@@ -2154,17 +2104,16 @@ const _sfc_main$b = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _hoisted_1$a = ["data-glass"];
-const _hoisted_2$9 = { class: "ui-slider" };
+const _hoisted_1$a = { class: "ui-slider-wrap" };
+const _hoisted_2$6 = { class: "ui-slider" };
 const _hoisted_3$5 = ["aria-valuemin", "aria-valuemax", "aria-valuenow", "aria-label"];
-const _hoisted_4$5 = ["aria-valuemin", "aria-valuemax", "aria-valuenow", "aria-label"];
+const _hoisted_4$4 = ["aria-valuemin", "aria-valuemax", "aria-valuenow", "aria-label"];
 const _hoisted_5$2 = { class: "ui-slider-vals" };
 const _hoisted_6$1 = { class: "s-min" };
 const _hoisted_7$1 = { class: "s-max" };
 const _sfc_main$a = /* @__PURE__ */ defineComponent({
   __name: "Slider",
   props: {
-    glass: { type: Boolean, default: true },
     min: { default: 0 },
     max: { default: 100 },
     step: { default: 1 },
@@ -2236,11 +2185,8 @@ const _sfc_main$a = /* @__PURE__ */ defineComponent({
     const pLo = computed(() => pct(lo.value));
     const pHi = computed(() => pct(hi.value));
     return (_ctx, _cache) => {
-      return openBlock(), createElementBlock("div", {
-        class: "ui-slider-wrap",
-        "data-glass": __props.glass === false ? "off" : void 0
-      }, [
-        createElementVNode("div", _hoisted_2$9, [
+      return openBlock(), createElementBlock("div", _hoisted_1$a, [
+        createElementVNode("div", _hoisted_2$6, [
           createElementVNode("div", {
             class: "ui-slider-track",
             ref_key: "trackRef",
@@ -2275,28 +2221,27 @@ const _sfc_main$a = /* @__PURE__ */ defineComponent({
               style: normalizeStyle({ left: pHi.value + "%" }),
               onPointerdown: _cache[2] || (_cache[2] = ($event) => startDrag(1, $event)),
               onKeydown: _cache[3] || (_cache[3] = ($event) => onKey(1, $event))
-            }, null, 44, _hoisted_4$5)
+            }, null, 44, _hoisted_4$4)
           ], 512)
         ]),
         createElementVNode("div", _hoisted_5$2, [
           createElementVNode("span", _hoisted_6$1, toDisplayString(formatVal(lo.value, __props.format)), 1),
           createElementVNode("span", _hoisted_7$1, toDisplayString(formatVal(hi.value, __props.format)), 1)
         ])
-      ], 8, _hoisted_1$a);
+      ]);
     };
   }
 });
-const _hoisted_1$9 = ["data-glass"];
-const _hoisted_2$8 = {
+const _hoisted_1$9 = { class: "ui-stat" };
+const _hoisted_2$5 = {
   key: 0,
   class: "label"
 };
 const _hoisted_3$4 = ["data-num"];
-const _hoisted_4$4 = ["data-num"];
+const _hoisted_4$3 = ["data-num"];
 const _sfc_main$9 = /* @__PURE__ */ defineComponent({
   __name: "Stat",
   props: {
-    glass: { type: Boolean, default: true },
     label: {},
     value: {},
     prefix: {},
@@ -2310,11 +2255,8 @@ const _sfc_main$9 = /* @__PURE__ */ defineComponent({
       () => props.trend == null ? void 0 : `ui-num--${props.trend}`
     );
     return (_ctx, _cache) => {
-      return openBlock(), createElementBlock("div", {
-        class: "ui-stat",
-        "data-glass": __props.glass === false ? "off" : void 0
-      }, [
-        __props.label != null ? (openBlock(), createElementBlock("span", _hoisted_2$8, toDisplayString(__props.label), 1)) : createCommentVNode("", true),
+      return openBlock(), createElementBlock("div", _hoisted_1$9, [
+        __props.label != null ? (openBlock(), createElementBlock("span", _hoisted_2$5, toDisplayString(__props.label), 1)) : createCommentVNode("", true),
         __props.value != null ? (openBlock(), createElementBlock("span", {
           key: 1,
           class: normalizeClass(["value ui-num", trendClass.value]),
@@ -2324,15 +2266,15 @@ const _sfc_main$9 = /* @__PURE__ */ defineComponent({
           key: 2,
           class: normalizeClass(["delta", trendClass.value]),
           "data-num": __props.trend
-        }, toDisplayString(__props.delta), 11, _hoisted_4$4)) : createCommentVNode("", true)
-      ], 8, _hoisted_1$9);
+        }, toDisplayString(__props.delta), 11, _hoisted_4$3)) : createCommentVNode("", true)
+      ]);
     };
   }
 });
-const _hoisted_1$8 = ["data-glass"];
-const _hoisted_2$7 = ["data-step", "onClick"];
+const _hoisted_1$8 = { class: "ui-steps" };
+const _hoisted_2$4 = ["data-step", "onClick"];
 const _hoisted_3$3 = { class: "ui-step-dot" };
-const _hoisted_4$3 = { class: "ui-step-text" };
+const _hoisted_4$2 = { class: "ui-step-text" };
 const _hoisted_5$1 = { class: "ui-step-title" };
 const _hoisted_6 = {
   key: 0,
@@ -2345,7 +2287,6 @@ const _hoisted_7 = {
 const _sfc_main$8 = /* @__PURE__ */ defineComponent({
   __name: "Steps",
   props: {
-    glass: { type: Boolean, default: true },
     steps: {},
     current: { default: void 0 },
     defaultCurrent: { default: 0 },
@@ -2364,10 +2305,7 @@ const _sfc_main$8 = /* @__PURE__ */ defineComponent({
       emit("change", i);
     }
     return (_ctx, _cache) => {
-      return openBlock(), createElementBlock("div", {
-        class: "ui-steps",
-        "data-glass": __props.glass === false ? "off" : void 0
-      }, [
+      return openBlock(), createElementBlock("div", _hoisted_1$8, [
         (openBlock(true), createElementBlock(Fragment, null, renderList(__props.steps, (s, i) => {
           return openBlock(), createElementBlock(Fragment, {
             key: `step-${i}`
@@ -2390,23 +2328,22 @@ const _sfc_main$8 = /* @__PURE__ */ defineComponent({
                   createTextVNode(toDisplayString(i + 1), 1)
                 ], 64))
               ]),
-              createElementVNode("span", _hoisted_4$3, [
+              createElementVNode("span", _hoisted_4$2, [
                 createElementVNode("span", _hoisted_5$1, toDisplayString(s.title), 1),
                 s.desc != null ? (openBlock(), createElementBlock("span", _hoisted_6, toDisplayString(s.desc), 1)) : createCommentVNode("", true)
               ])
-            ], 10, _hoisted_2$7),
+            ], 10, _hoisted_2$4),
             i < __props.steps.length - 1 ? (openBlock(), createElementBlock("span", _hoisted_7)) : createCommentVNode("", true)
           ], 64);
         }), 128))
-      ], 8, _hoisted_1$8);
+      ]);
     };
   }
 });
-const _hoisted_1$7 = ["data-glass", "aria-checked", "aria-label", "disabled"];
+const _hoisted_1$7 = ["aria-checked", "aria-label", "disabled"];
 const _sfc_main$7 = /* @__PURE__ */ defineComponent({
   __name: "Switch",
   props: {
-    glass: { type: Boolean, default: true },
     checked: { type: Boolean, default: void 0 },
     defaultChecked: { type: Boolean, default: false },
     size: { default: "md" },
@@ -2432,7 +2369,6 @@ const _sfc_main$7 = /* @__PURE__ */ defineComponent({
     }
     return (_ctx, _cache) => {
       return openBlock(), createElementBlock("button", {
-        "data-glass": __props.glass === false ? "off" : void 0,
         type: "button",
         role: "switch",
         "aria-checked": on.value,
@@ -2444,14 +2380,12 @@ const _sfc_main$7 = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _hoisted_1$6 = ["data-glass"];
-const _hoisted_2$6 = ["aria-label"];
-const _hoisted_3$2 = ["id", "aria-selected", "aria-controls", "tabindex", "onClick"];
-const _hoisted_4$2 = ["id", "aria-labelledby", "hidden"];
+const _hoisted_1$6 = ["aria-label"];
+const _hoisted_2$3 = ["id", "aria-selected", "aria-controls", "tabindex", "onClick"];
+const _hoisted_3$2 = ["id", "aria-labelledby", "hidden"];
 const _sfc_main$6 = /* @__PURE__ */ defineComponent({
   __name: "Tabs",
   props: {
-    glass: { type: Boolean, default: true },
     items: {},
     value: {},
     defaultValue: {},
@@ -2536,8 +2470,7 @@ const _sfc_main$6 = /* @__PURE__ */ defineComponent({
         createElementVNode("div", {
           class: "ui-tabs-wrap",
           ref_key: "wrapRef",
-          ref: wrapRef,
-          "data-glass": __props.glass === false ? "off" : void 0
+          ref: wrapRef
         }, [
           createElementVNode("button", {
             class: "ui-tabs-arrow ui-tabs-arrow--left",
@@ -2565,9 +2498,9 @@ const _sfc_main$6 = /* @__PURE__ */ defineComponent({
                   "aria-controls": `panel-${it.key}`,
                   tabindex: it.key === selected.value ? 0 : -1,
                   onClick: ($event) => select(it.key)
-                }, toDisplayString(it.label), 9, _hoisted_3$2);
+                }, toDisplayString(it.label), 9, _hoisted_2$3);
               }), 128))
-            ], 40, _hoisted_2$6)
+            ], 40, _hoisted_1$6)
           ], 512),
           createElementVNode("button", {
             class: "ui-tabs-arrow ui-tabs-arrow--right",
@@ -2575,7 +2508,7 @@ const _sfc_main$6 = /* @__PURE__ */ defineComponent({
             type: "button",
             onClick: _cache[1] || (_cache[1] = ($event) => scrollByStep(1))
           })
-        ], 8, _hoisted_1$6),
+        ], 512),
         (openBlock(true), createElementBlock(Fragment, null, renderList(__props.items, (it) => {
           return openBlock(), createElementBlock("div", {
             key: it.key,
@@ -2584,21 +2517,19 @@ const _sfc_main$6 = /* @__PURE__ */ defineComponent({
             role: "tabpanel",
             "aria-labelledby": `tab-${it.key}`,
             hidden: it.key !== selected.value
-          }, toDisplayString(it.content), 9, _hoisted_4$2);
+          }, toDisplayString(it.content), 9, _hoisted_3$2);
         }), 128))
       ], 64);
     };
   }
 });
-const _hoisted_1$5 = ["data-glass"];
-const _hoisted_2$5 = {
+const _hoisted_1$5 = {
   key: 0,
   class: "ui-icon"
 };
 const _sfc_main$5 = /* @__PURE__ */ defineComponent({
   __name: "Tag",
   props: {
-    glass: { type: Boolean, default: true },
     type: { default: "default" },
     closable: { type: Boolean, default: false },
     color: { default: "" },
@@ -2621,11 +2552,10 @@ const _sfc_main$5 = /* @__PURE__ */ defineComponent({
     };
     return (_ctx, _cache) => {
       return openBlock(), createElementBlock("span", {
-        "data-glass": __props.glass === false ? "off" : void 0,
         class: normalizeClass(["ui-tag", [__props.type !== "default" && `ui-tag--${__props.type}`, __props.closable && "ui-tag--closable"]]),
         style: normalizeStyle(__props.color ? { color: __props.color, borderColor: __props.color } : void 0)
       }, [
-        __props.icon != null ? (openBlock(), createElementBlock("span", _hoisted_2$5, [
+        __props.icon != null ? (openBlock(), createElementBlock("span", _hoisted_1$5, [
           (openBlock(), createBlock(resolveDynamicComponent(__props.icon)))
         ])) : createCommentVNode("", true),
         renderSlot(_ctx.$slots, "default"),
@@ -2639,19 +2569,17 @@ const _sfc_main$5 = /* @__PURE__ */ defineComponent({
         }, [..._cache[1] || (_cache[1] = [
           createElementVNode("span", { "aria-hidden": "true" }, "×", -1)
         ])])) : createCommentVNode("", true)
-      ], 14, _hoisted_1$5);
+      ], 6);
     };
   }
 });
-const _hoisted_1$4 = ["data-glass"];
-const _hoisted_2$4 = {
+const _hoisted_1$4 = {
   key: 0,
   class: "ui-icon"
 };
 const _sfc_main$4 = /* @__PURE__ */ defineComponent({
   __name: "Toast",
   props: {
-    glass: { type: Boolean, default: true },
     show: { type: Boolean, default: false },
     content: { default: "" },
     icon: { default: void 0 },
@@ -2663,21 +2591,19 @@ const _sfc_main$4 = /* @__PURE__ */ defineComponent({
         class: normalizeClass(["ui-toast ui-glass", { show: __props.show }]),
         role: "status",
         "aria-live": "polite",
-        style: normalizeStyle(__props.style),
-        "data-glass": __props.glass === false ? "off" : void 0
+        style: normalizeStyle(__props.style)
       }, [
-        __props.icon != null ? (openBlock(), createElementBlock("span", _hoisted_2$4, [
+        __props.icon != null ? (openBlock(), createElementBlock("span", _hoisted_1$4, [
           (openBlock(), createBlock(resolveDynamicComponent(__props.icon)))
         ])) : createCommentVNode("", true),
         renderSlot(_ctx.$slots, "default", {}, () => [
           createTextVNode(toDisplayString(__props.content), 1)
         ])
-      ], 14, _hoisted_1$4);
+      ], 6);
     };
   }
 });
-const _hoisted_1$3 = ["data-glass"];
-const _hoisted_2$3 = ["id", "aria-hidden"];
+const _hoisted_1$3 = ["id", "aria-hidden"];
 let tipSeq = 0;
 function nextTipId() {
   return `tip-${++tipSeq}`;
@@ -2685,7 +2611,6 @@ function nextTipId() {
 const _sfc_main$3 = /* @__PURE__ */ defineComponent({
   __name: "Tooltip",
   props: {
-    glass: { type: Boolean, default: true },
     content: {},
     variant: { default: "surface" },
     placement: { default: "top" },
@@ -2760,7 +2685,6 @@ const _sfc_main$3 = /* @__PURE__ */ defineComponent({
     const renderContent = () => props.content;
     return (_ctx, _cache) => {
       return openBlock(), createElementBlock("span", {
-        "data-glass": __props.glass === false ? "off" : void 0,
         class: normalizeClass(["ui-tip", [
           __props.variant === "surface" && "ui-tip--surface",
           __props.placement !== "top" && `ui-tip--${__props.placement}`,
@@ -2784,8 +2708,8 @@ const _sfc_main$3 = /* @__PURE__ */ defineComponent({
               createTextVNode(toDisplayString(__props.content), 1)
             ], 64)) : createCommentVNode("", true)
           ])
-        ], 8, _hoisted_2$3)
-      ], 42, _hoisted_1$3);
+        ], 8, _hoisted_1$3)
+      ], 34);
     };
   }
 });
@@ -2881,12 +2805,11 @@ const _sfc_main$2 = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _hoisted_1$1 = ["aria-label", "data-glass"];
+const _hoisted_1$1 = ["aria-label"];
 const _hoisted_2$1 = { class: "ui-tree-children" };
 const _sfc_main$1 = /* @__PURE__ */ defineComponent({
   __name: "Tree",
   props: {
-    glass: { type: Boolean, default: true },
     data: {},
     checkable: { type: Boolean, default: true },
     defaultExpandedKeys: {},
@@ -2950,8 +2873,7 @@ const _sfc_main$1 = /* @__PURE__ */ defineComponent({
       return openBlock(), createElementBlock("div", {
         class: "ui-tree",
         role: "tree",
-        "aria-label": ariaLabel.value,
-        "data-glass": __props.glass === false ? "off" : void 0
+        "aria-label": ariaLabel.value
       }, [
         createElementVNode("ul", _hoisted_2$1, [
           (openBlock(true), createElementBlock(Fragment, null, renderList(__props.data, (node) => {
@@ -2970,14 +2892,13 @@ const _sfc_main$1 = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _hoisted_1 = ["data-glass", "aria-label"];
+const _hoisted_1 = ["aria-label"];
 const _hoisted_2 = ["data-num"];
 const _hoisted_3 = ["data-num"];
 const _hoisted_4 = { class: "ui-vtable-meta" };
 const _sfc_main = /* @__PURE__ */ defineComponent({
   __name: "VirtualTable",
   props: {
-    glass: { type: Boolean, default: true },
     rows: {},
     columns: {},
     rowHeight: { default: 33 },
@@ -3021,7 +2942,6 @@ const _sfc_main = /* @__PURE__ */ defineComponent({
     return (_ctx, _cache) => {
       return openBlock(), createElementBlock(Fragment, null, [
         createElementVNode("div", {
-          "data-glass": __props.glass === false ? "off" : void 0,
           ref_key: "scrollRef",
           ref: scrollRef,
           class: "ui-vtable",
@@ -3073,8 +2993,7 @@ const _sfc_main = /* @__PURE__ */ defineComponent({
 const state$1 = reactive({
   show: false,
   content: "",
-  icon: void 0,
-  glass: void 0
+  icon: void 0
 });
 let mountEl$1 = null;
 let timer$1 = null;
@@ -3086,8 +3005,7 @@ function ensureMount$1() {
     render: () => h(_sfc_main$4, {
       show: state$1.show,
       content: state$1.content,
-      icon: state$1.icon,
-      glass: state$1.glass
+      icon: state$1.icon
     })
   });
   app.mount(mountEl$1);
@@ -3096,7 +3014,6 @@ function toast(content, options) {
   const duration = (options == null ? void 0 : options.duration) ?? 2400;
   state$1.content = content;
   state$1.icon = options == null ? void 0 : options.icon;
-  state$1.glass = options == null ? void 0 : options.glass;
   ensureMount$1();
   state$1.show = true;
   if (timer$1) clearTimeout(timer$1);
@@ -3109,8 +3026,7 @@ function toast(content, options) {
 const state = reactive({
   show: false,
   content: "",
-  type: "info",
-  glass: void 0
+  type: "info"
 });
 let mountEl = null;
 let timer = null;
@@ -3122,16 +3038,14 @@ function ensureMount() {
     render: () => h(_sfc_main$j, {
       show: state.show,
       type: state.type,
-      content: state.content,
-      glass: state.glass
+      content: state.content
     })
   });
   app.mount(mountEl);
 }
-function showMessage(content, type = "info", duration = 2600, glass) {
+function showMessage(content, type = "info", duration = 2600) {
   state.content = content;
   state.type = type;
-  state.glass = glass;
   ensureMount();
   state.show = true;
   if (timer) clearTimeout(timer);

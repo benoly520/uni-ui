@@ -10,8 +10,6 @@ export interface TreeData {
     children?: TreeData[];
 }
 export interface TreeProps {
-    /** 玻璃材质开关：false 时根节点输出 data-glass="off"，由 theme.css 回退为不透明实心面；默认 true 保持既有磨砂观感 */
-    glass?: boolean;
     /** 层级数据 */
     data: TreeData[];
     /** 是否显示勾选框（金融筛选=筛入板块），默认 true */

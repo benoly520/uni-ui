@@ -22,8 +22,6 @@ export interface VTableColumn {
 }
 
 export interface VirtualTableProps {
-  /** 玻璃材质开关：false 时根节点输出 data-glass="off"，由 theme.css 回退为不透明实心面；默认 true 保持既有磨砂观感 */
-  glass?: boolean;
   rows: Record<string, any>[];
   columns: VTableColumn[];
   /** 固定行高（px），默认 33 对齐 theme.css */
@@ -59,7 +57,6 @@ function computeRange(
 export const VirtualTable = forwardRef<HTMLDivElement, VirtualTableProps>(
   function VirtualTable(
     {
-      glass,
       rows,
       columns,
       rowHeight = 33,
@@ -144,7 +141,6 @@ export const VirtualTable = forwardRef<HTMLDivElement, VirtualTableProps>(
     return (
       <>
         <div
-          data-glass={glass === false ? 'off' : undefined}
           ref={setRef}
           className={cx('ui-vtable', className)}
           style={style}

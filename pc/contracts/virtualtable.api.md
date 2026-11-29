@@ -16,7 +16,6 @@
 | `buffer` | `number` | `6` | 上下缓冲行 | 防白屏 |
 | `ariaLabel` | `string` | — | `.ui-vtable[aria-label]` | a11y |
 | `className` / `style` | — | — | — | — |
-| `glass` | `boolean` | `true` | 仅 `false` 时输出 `data-glass="off"` | 蒙板层磨砂开关，`false` 移除遮罩模糊（见 token.md §蒙板层磨砂开关） |
 
 ### VTableColumn
 | 字段 | 类型 | 说明 |
@@ -39,8 +38,3 @@
 - 列数/列宽由 `columns` 经内联 `grid-template-columns` 驱动（覆盖 theme.css 默认 6 列网格）。
 - 渲染计数写 `.ui-vtable-meta`：`渲染 N 行 / 共 M 行`。
 
-## 玻璃开关（glass）
-- `glass?: boolean`，默认 `true`：不输出任何属性，渲染结果与引入开关前完全一致。
-- 传 `false` 时根节点输出 `data-glass="off"`，theme.css §4.1 移除蒙板层的 `backdrop-filter`；组件默认实心面，遮罩保留半透明黑。
-- 本组件受影响部位：`.ui-vtable-row:hover` 底色（容器与表头本就不透明）。
-- 全站关闭用 `<html data-glass="off">`；任意祖先元素加该属性即对其子树生效（逃生阀）。

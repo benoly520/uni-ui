@@ -1,7 +1,5 @@
 import React, { type CSSProperties, type ReactNode } from 'react';
 export interface EmptyProps {
-    /** 玻璃材质开关：false 时根节点输出 data-glass="off"，由 theme.css 回退为不透明实心面；默认 true 保持既有磨砂观感 */
-    glass?: boolean;
     /** 空状态描述文案 */
     description?: ReactNode;
     /** 图标插槽（24×24 + currentColor）；默认内置 table 图标，可覆盖 */

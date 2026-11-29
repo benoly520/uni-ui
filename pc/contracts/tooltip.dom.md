@@ -17,8 +17,7 @@
 3. `.bubble` 固定 `role="tooltip"` + `id`；触发元素注入 `aria-describedby` 指向该 `id`。
 4. 关闭态在 `.bubble` 写 `aria-hidden="true"`；显示态去掉该属性。
 5. 禁止 scoped / 运行时 CSS-in-JS / CSS Modules 自动 hash（§16.5），class 手写稳定字符串。
-6. 颜色零硬编码：默认 surface 走 token 玻璃链；`variant="invert"` 用 `var(--ui-text)` / `var(--ui-bg)`。
-7. `glass={false}` 时根节点额外输出 `data-glass="off"`（默认省略，DOM 与既有快照一致）。
+6. 颜色零硬编码：默认 surface 走主题表面 token；`variant="invert"` 用 `var(--ui-text)` / `var(--ui-bg)`。
 
 ## 基准用例（对齐预览页）
 

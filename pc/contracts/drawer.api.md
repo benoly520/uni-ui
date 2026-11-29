@@ -33,7 +33,7 @@
 ## 玻璃开关（glass）
 - `glass?: boolean`，默认 `true`：不输出任何属性，渲染结果与引入开关前完全一致。
 - 传 `false` 时根节点输出 `data-glass="off"`，theme.css §4.1 移除蒙板层的 `backdrop-filter`；组件默认实心面，遮罩保留半透明黑。
-- 本组件受影响部位：`.ui-drawer-overlay` 遮罩背景模糊 + `.ui-drawer` 抽屉面（`.ui-glass`）。
+- 本组件受影响部位：`.ui-drawer-overlay` 遮罩背景模糊（抽屉面默认实心）。
 - 全站关闭用 `<html data-glass="off">`；任意祖先元素加该属性即对其子树生效（逃生阀）。
 
 ## 命名纪律

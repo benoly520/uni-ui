@@ -1,8 +1,6 @@
 type ButtonVariant = 'primary' | 'default' | 'ghost' | 'outline' | 'danger';
 type ButtonSize = 'lg' | 'md' | 'xs' | 'sm';
 type __VLS_Props = {
-    /** 玻璃材质开关：false 时根节点输出 data-glass="off"，由 theme.css 回退为不透明实心面；默认 true 保持既有磨砂观感 */
-    glass?: boolean;
     /** 语义变体（颜色语义） */
     variant?: ButtonVariant;
     /** 尺寸 Scale（全局修饰，md 默认无类） */
@@ -27,7 +25,6 @@ declare const __VLS_component: import("vue").DefineComponent<__VLS_Props, {}, {}
 }, string, import("vue").PublicProps, Readonly<__VLS_Props> & Readonly<{
     onClick?: ((ev: MouseEvent) => any) | undefined;
 }>, {
-    glass: boolean;
     type: "button" | "submit" | "reset";
     size: ButtonSize;
     disabled: boolean;

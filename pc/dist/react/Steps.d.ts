@@ -6,8 +6,6 @@ export interface StepItem {
     desc?: ReactNode;
 }
 export interface StepsProps {
-    /** 玻璃材质开关：false 时根节点输出 data-glass="off"，由 theme.css 回退为不透明实心面；默认 true 保持既有磨砂观感 */
-    glass?: boolean;
     /** 流程步骤 */
     steps: StepItem[];
     /** 受控当前步索引（高亮 + 描边） */

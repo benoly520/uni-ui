@@ -64,7 +64,7 @@ const AccordionItemView = ({
   ] });
 };
 const Accordion = forwardRef(
-  function Accordion2({ glass, items, activeKeys, defaultActiveKeys, onChange, className, style }, ref) {
+  function Accordion2({ items, activeKeys, defaultActiveKeys, onChange, className, style }, ref) {
     const isControlled = activeKeys != null;
     const [inner, setInner] = useState(defaultActiveKeys ?? []);
     const keys = isControlled ? activeKeys : inner;
@@ -77,7 +77,7 @@ const Accordion = forwardRef(
       },
       [set, keys, isControlled, onChange]
     );
-    return /* @__PURE__ */ jsx("div", { className: cx("ui-accordion", className), style, ref, "data-glass": glass === false ? "off" : void 0, children: items.map((item) => /* @__PURE__ */ jsx(
+    return /* @__PURE__ */ jsx("div", { className: cx("ui-accordion", className), style, ref, children: items.map((item) => /* @__PURE__ */ jsx(
       AccordionItemView,
       {
         item,
@@ -99,7 +99,6 @@ function pxOf(size) {
   return SIZE_PX[size] ?? 32;
 }
 const Avatar = forwardRef(function Avatar2({
-  glass,
   src,
   alt,
   text,
@@ -120,7 +119,7 @@ const Avatar = forwardRef(function Avatar2({
     ...style
   };
   if (src) {
-    return /* @__PURE__ */ jsx("span", { ref, className: cx("ui-avatar", className), style: rootStyle, "aria-label": ariaLabel, "data-glass": glass === false ? "off" : void 0, children: /* @__PURE__ */ jsx(
+    return /* @__PURE__ */ jsx("span", { ref, className: cx("ui-avatar", className), style: rootStyle, "aria-label": ariaLabel, children: /* @__PURE__ */ jsx(
       "img",
       {
         className: "ui-avatar-img",
@@ -136,7 +135,6 @@ const Avatar = forwardRef(function Avatar2({
   ] });
 });
 const Badge = forwardRef(function Badge2({
-  glass,
   tone = "brand",
   dot = false,
   count,
@@ -155,7 +153,6 @@ const Badge = forwardRef(function Badge2({
   return /* @__PURE__ */ jsxs(
     "span",
     {
-      "data-glass": glass === false ? "off" : void 0,
       ref,
       className: cx("ui-badge", className),
       style: { ...toneStyle, ...style },
@@ -179,7 +176,7 @@ const Badge = forwardRef(function Badge2({
   );
 });
 const Breadcrumb = forwardRef(
-  function Breadcrumb2({ glass, items, separator = "/", "aria-label": ariaLabel = "路径导航", className, style }, ref) {
+  function Breadcrumb2({ items, separator = "/", "aria-label": ariaLabel = "路径导航", className, style }, ref) {
     const nodes = [];
     items.forEach((it, i) => {
       const isLast = i === items.length - 1;
@@ -196,11 +193,10 @@ const Breadcrumb = forwardRef(
         );
       }
     });
-    return /* @__PURE__ */ jsx("nav", { className: cx("ui-breadcrumb", className), style, "aria-label": ariaLabel, ref, "data-glass": glass === false ? "off" : void 0, children: nodes });
+    return /* @__PURE__ */ jsx("nav", { className: cx("ui-breadcrumb", className), style, "aria-label": ariaLabel, ref, children: nodes });
   }
 );
 const Button = forwardRef(function Button2({
-  glass,
   variant = "default",
   size = "md",
   pill = false,
@@ -220,7 +216,6 @@ const Button = forwardRef(function Button2({
     {
       ref,
       type,
-      "data-glass": glass === false ? "off" : void 0,
       className: cx(
         "ui-btn",
         `ui-btn--${variant}`,
@@ -243,7 +238,6 @@ const Button = forwardRef(function Button2({
 });
 const ContextMenu = forwardRef(
   function ContextMenu2({
-    glass,
     items,
     targetRef,
     open,
@@ -310,7 +304,6 @@ const ContextMenu = forwardRef(
     return /* @__PURE__ */ jsx(
       "div",
       {
-        "data-glass": glass === false ? "off" : void 0,
         ref: (node) => {
           menuRef.current = node;
           if (typeof ref === "function") ref(node);
@@ -364,7 +357,6 @@ function sortRows(rows, key, dir, numeric) {
 }
 const DataTable = forwardRef(
   function DataTable2({
-    glass,
     columns,
     data,
     compact = false,
@@ -431,7 +423,6 @@ const DataTable = forwardRef(
     return /* @__PURE__ */ jsx(
       "div",
       {
-        "data-glass": glass === false ? "off" : void 0,
         ref,
         className: cx(
           "ui-table",
@@ -532,7 +523,6 @@ const parse = (s) => {
 const same = (a, b) => !!a && !!b && a.getTime() === b.getTime();
 const DatePicker = forwardRef(
   function DatePicker2({
-    glass,
     range = false,
     value,
     defaultValue,
@@ -669,7 +659,6 @@ const DatePicker = forwardRef(
     return /* @__PURE__ */ jsxs(
       "div",
       {
-        "data-glass": glass === false ? "off" : void 0,
         className: cx("ui-datepicker", className),
         style,
         ref: (node) => {
@@ -1004,8 +993,8 @@ const Drawer = forwardRef(function Drawer2({
     }
   );
 });
-const Empty = forwardRef(function Empty2({ glass, description, icon, children, className, style }, ref) {
-  return /* @__PURE__ */ jsxs("div", { ref, className: cx("ui-empty", className), style, "data-glass": glass === false ? "off" : void 0, children: [
+const Empty = forwardRef(function Empty2({ description, icon, children, className, style }, ref) {
+  return /* @__PURE__ */ jsxs("div", { ref, className: cx("ui-empty", className), style, children: [
     /* @__PURE__ */ jsx("span", { className: "ico ui-icon", children: icon ?? /* @__PURE__ */ jsx(IconTable, {}) }),
     description != null && /* @__PURE__ */ jsx("span", { className: "ui-label", children: description }),
     children
@@ -1023,7 +1012,6 @@ function validateField(field, value) {
   return "";
 }
 const Form = forwardRef(function Form2({
-  glass,
   fields,
   grid = true,
   submitText = "提交",
@@ -1078,7 +1066,6 @@ const Form = forwardRef(function Form2({
   return /* @__PURE__ */ jsxs(
     "form",
     {
-      "data-glass": glass === false ? "off" : void 0,
       ref,
       className: cx("ui-form", className),
       style,
@@ -1092,7 +1079,6 @@ const Form = forwardRef(function Form2({
   );
 });
 const Input = forwardRef(function Input2({
-  glass,
   value,
   defaultValue,
   onChange,
@@ -1118,7 +1104,6 @@ const Input = forwardRef(function Input2({
   const inputEl = /* @__PURE__ */ jsx(
     "input",
     {
-      "data-glass": glass === false ? "off" : void 0,
       ref,
       className: cx("ui-input", size !== "md" && `ui-size-${size}`, error && "ui-input--error", className),
       type,
@@ -1143,11 +1128,10 @@ const Input = forwardRef(function Input2({
     suffix != null && /* @__PURE__ */ jsx("span", { className: "ui-icon", "aria-hidden": "true", children: suffix })
   ] });
 });
-const Message = forwardRef(function Message2({ glass, show = false, type = "info", content, children, className, style }, ref) {
+const Message = forwardRef(function Message2({ show = false, type = "info", content, children, className, style }, ref) {
   return /* @__PURE__ */ jsxs(
     "div",
     {
-      "data-glass": glass === false ? "off" : void 0,
       ref,
       className: cx("ui-message", `ui-message--${type}`, show && "show", className),
       role: "status",
@@ -1163,7 +1147,6 @@ const Message = forwardRef(function Message2({ glass, show = false, type = "info
 const toNum = (v, d) => v == null ? d : v;
 const NumberInput = forwardRef(
   function NumberInput2({
-    glass,
     min = -Infinity,
     max = Infinity,
     step = 1,
@@ -1219,7 +1202,6 @@ const NumberInput = forwardRef(
     return /* @__PURE__ */ jsxs(
       "div",
       {
-        "data-glass": glass === false ? "off" : void 0,
         ref,
         className: cx("ui-number", className),
         style,
@@ -1288,7 +1270,6 @@ function getPages(current, totalPages, sibling) {
   return pages;
 }
 const Pagination = forwardRef(function Pagination2({
-  glass,
   total,
   pageSize = 10,
   page,
@@ -1313,7 +1294,6 @@ const Pagination = forwardRef(function Pagination2({
   return /* @__PURE__ */ jsxs(
     "nav",
     {
-      "data-glass": glass === false ? "off" : void 0,
       ref,
       className: cx("ui-pagination", className),
       style,
@@ -1370,7 +1350,6 @@ const Pagination = forwardRef(function Pagination2({
   );
 });
 const Popover = forwardRef(function Popover2({
-  glass,
   content,
   open: openProp,
   defaultOpen = false,
@@ -1438,7 +1417,6 @@ const Popover = forwardRef(function Popover2({
   return /* @__PURE__ */ jsxs(
     "div",
     {
-      "data-glass": glass === false ? "off" : void 0,
       ref,
       className: cx("ui-popover", className),
       style,
@@ -1464,12 +1442,11 @@ const Popover = forwardRef(function Popover2({
     }
   );
 });
-const Progress = forwardRef(function Progress2({ glass, value = 0, max = 100, indeterminate = false, className, style }, ref) {
+const Progress = forwardRef(function Progress2({ value = 0, max = 100, indeterminate = false, className, style }, ref) {
   const pct = indeterminate ? 0 : Math.min(100, Math.max(0, value / (max || 1) * 100));
   return /* @__PURE__ */ jsx(
     "div",
     {
-      "data-glass": glass === false ? "off" : void 0,
       ref,
       className: cx("ui-progress", indeterminate && "ui-progress--indeterminate", className),
       role: "progressbar",
@@ -1482,7 +1459,6 @@ const Progress = forwardRef(function Progress2({ glass, value = 0, max = 100, in
   );
 });
 const Search = forwardRef(function Search2({
-  glass,
   options = [],
   value,
   defaultValue,
@@ -1560,7 +1536,6 @@ const Search = forwardRef(function Search2({
   return /* @__PURE__ */ jsxs(
     "div",
     {
-      "data-glass": glass === false ? "off" : void 0,
       ref: setRef,
       className: cx("ui-search", open && "open", className),
       style,
@@ -1615,7 +1590,6 @@ const Search = forwardRef(function Search2({
   );
 });
 const Segmented = forwardRef(function Segmented2({
-  glass,
   options,
   value,
   defaultValue,
@@ -1661,7 +1635,6 @@ const Segmented = forwardRef(function Segmented2({
   return /* @__PURE__ */ jsxs(
     "div",
     {
-      "data-glass": glass === false ? "off" : void 0,
       ref: (node) => {
         rootRef.current = node;
         if (typeof ref === "function") ref(node);
@@ -1695,7 +1668,6 @@ const Segmented = forwardRef(function Segmented2({
   );
 });
 const Select = forwardRef(function Select2({
-  glass,
   options,
   value,
   defaultValue,
@@ -1782,7 +1754,6 @@ const Select = forwardRef(function Select2({
   return /* @__PURE__ */ jsxs(
     "div",
     {
-      "data-glass": glass === false ? "off" : void 0,
       ref: setRef,
       className: cx("ui-select", open && "open", className),
       "data-multiple": multiple || void 0,
@@ -1841,7 +1812,7 @@ function toSize(v) {
   if (v == null) return void 0;
   return typeof v === "number" ? `${v}px` : v;
 }
-const Skeleton = forwardRef(function Skeleton2({ glass, shape = "rect", width, height, active = true, className, style }, ref) {
+const Skeleton = forwardRef(function Skeleton2({ shape = "rect", width, height, active = true, className, style }, ref) {
   const shapeStyle = {};
   if (shape === "circle") {
     const size = toSize(width ?? height ?? 40);
@@ -1859,7 +1830,6 @@ const Skeleton = forwardRef(function Skeleton2({ glass, shape = "rect", width, h
   return /* @__PURE__ */ jsx(
     "div",
     {
-      "data-glass": glass === false ? "off" : void 0,
       ref,
       className: cx("ui-skeleton", className),
       role: "presentation",
@@ -1887,7 +1857,6 @@ function clampStep(v, min, max, step) {
   return Math.min(max, Math.max(min, val));
 }
 const Slider = forwardRef(function Slider2({
-  glass,
   min = 0,
   max = 100,
   step = 1,
@@ -1959,7 +1928,7 @@ const Slider = forwardRef(function Slider2({
   };
   const pLo = pct(lo);
   const pHi = pct(hi);
-  return /* @__PURE__ */ jsxs("div", { className: cx("ui-slider-wrap", className), style, ref, "data-glass": glass === false ? "off" : void 0, children: [
+  return /* @__PURE__ */ jsxs("div", { className: cx("ui-slider-wrap", className), style, ref, children: [
     /* @__PURE__ */ jsx("div", { className: "ui-slider", children: /* @__PURE__ */ jsxs("div", { className: "ui-slider-track", ref: trackRef, children: [
       /* @__PURE__ */ jsx(
         "div",
@@ -2008,8 +1977,8 @@ const Slider = forwardRef(function Slider2({
   ] });
 });
 const trendClass = (t) => t == null ? void 0 : `ui-num--${t}`;
-const Stat = forwardRef(function Stat2({ glass, label, value, prefix, suffix, delta, trend, className, style }, ref) {
-  return /* @__PURE__ */ jsxs("div", { ref, className: cx("ui-stat", className), style, "data-glass": glass === false ? "off" : void 0, children: [
+const Stat = forwardRef(function Stat2({ label, value, prefix, suffix, delta, trend, className, style }, ref) {
+  return /* @__PURE__ */ jsxs("div", { ref, className: cx("ui-stat", className), style, children: [
     label != null && /* @__PURE__ */ jsx("span", { className: "label", children: label }),
     value != null && /* @__PURE__ */ jsxs(
       "span",
@@ -2027,7 +1996,6 @@ const Stat = forwardRef(function Stat2({ glass, label, value, prefix, suffix, de
   ] });
 });
 const Steps = forwardRef(function Steps2({
-  glass,
   steps,
   current,
   defaultCurrent = 0,
@@ -2075,10 +2043,9 @@ const Steps = forwardRef(function Steps2({
       nodes.push(/* @__PURE__ */ jsx("span", { className: "ui-step-line" }, `line-${i}`));
     }
   });
-  return /* @__PURE__ */ jsx("div", { className: cx("ui-steps", className), style, ref, "data-glass": glass === false ? "off" : void 0, children: nodes });
+  return /* @__PURE__ */ jsx("div", { className: cx("ui-steps", className), style, ref, children: nodes });
 });
 const Switch = forwardRef(function Switch2({
-  glass,
   checked,
   defaultChecked = false,
   onChange,
@@ -2100,7 +2067,6 @@ const Switch = forwardRef(function Switch2({
   return /* @__PURE__ */ jsx(
     "button",
     {
-      "data-glass": glass === false ? "off" : void 0,
       ref,
       type: "button",
       role: "switch",
@@ -2114,7 +2080,6 @@ const Switch = forwardRef(function Switch2({
   );
 });
 const Tabs = forwardRef(function Tabs2({
-  glass,
   items,
   value,
   defaultValue,
@@ -2200,7 +2165,6 @@ const Tabs = forwardRef(function Tabs2({
       {
         className: cx("ui-tabs-wrap", className),
         style,
-        "data-glass": glass === false ? "off" : void 0,
         ref: (node) => {
           wrapRef.current = node;
           if (typeof ref === "function") ref(node);
@@ -2273,12 +2237,11 @@ const CLOSE_STYLE = {
   fontSize: "inherit",
   lineHeight: 1
 };
-const Tag = forwardRef(function Tag2({ glass, type = "default", closable = false, color, icon, onClose, className, style, children }, ref) {
+const Tag = forwardRef(function Tag2({ type = "default", closable = false, color, icon, onClose, className, style, children }, ref) {
   const customStyle = color ? { color, borderColor: color } : void 0;
   return /* @__PURE__ */ jsxs(
     "span",
     {
-      "data-glass": glass === false ? "off" : void 0,
       ref,
       className: cx(
         "ui-tag",
@@ -2295,11 +2258,10 @@ const Tag = forwardRef(function Tag2({ glass, type = "default", closable = false
     }
   );
 });
-const Toast = forwardRef(function Toast2({ glass, show = false, content, icon, children, className, style }, ref) {
+const Toast = forwardRef(function Toast2({ show = false, content, icon, children, className, style }, ref) {
   return /* @__PURE__ */ jsxs(
     "div",
     {
-      "data-glass": glass === false ? "off" : void 0,
       ref,
       className: cx("ui-toast", "ui-glass", show && "show", className),
       role: "status",
@@ -2313,7 +2275,6 @@ const Toast = forwardRef(function Toast2({ glass, show = false, content, icon, c
   );
 });
 const Tooltip = forwardRef(function Tooltip2({
-  glass,
   content,
   variant = "surface",
   placement = "top",
@@ -2386,7 +2347,6 @@ const Tooltip = forwardRef(function Tooltip2({
   return /* @__PURE__ */ jsxs(
     "span",
     {
-      "data-glass": glass === false ? "off" : void 0,
       ref,
       className: cx(
         "ui-tip",
@@ -2428,7 +2388,6 @@ function parentKeys(nodes, acc = []) {
   return acc;
 }
 const Tree = forwardRef(function Tree2({
-  glass,
   data,
   checkable = true,
   defaultExpandedKeys,
@@ -2529,7 +2488,7 @@ const Tree = forwardRef(function Tree2({
       node.key
     );
   };
-  return /* @__PURE__ */ jsx("div", { className: cx("ui-tree", className), style, ref, role: "tree", "aria-label": ariaLabel, "data-glass": glass === false ? "off" : void 0, children: /* @__PURE__ */ jsx("ul", { className: "ui-tree-children", children: data.map(renderNode) }) });
+  return /* @__PURE__ */ jsx("div", { className: cx("ui-tree", className), style, ref, role: "tree", "aria-label": ariaLabel, children: /* @__PURE__ */ jsx("ul", { className: "ui-tree-children", children: data.map(renderNode) }) });
 });
 function computeRange(scrollTop, clientHeight, total, rowHeight, buffer) {
   const ch = clientHeight || 320;
@@ -2541,7 +2500,6 @@ function computeRange(scrollTop, clientHeight, total, rowHeight, buffer) {
 }
 const VirtualTable = forwardRef(
   function VirtualTable2({
-    glass,
     rows,
     columns,
     rowHeight = 33,
@@ -2620,7 +2578,6 @@ const VirtualTable = forwardRef(
       /* @__PURE__ */ jsxs(
         "div",
         {
-          "data-glass": glass === false ? "off" : void 0,
           ref: setRef,
           className: cx("ui-vtable", className),
           style,
@@ -2677,17 +2634,17 @@ function ensureMount$1() {
   }
   return root$1;
 }
-function render$1(show, content, icon, glass) {
+function render$1(show, content, icon) {
   ensureMount$1().render(
-    createElement(Toast, { show, content, icon, glass })
+    createElement(Toast, { show, content, icon })
   );
 }
 function toast(content, options) {
   const duration = (options == null ? void 0 : options.duration) ?? 2400;
-  render$1(true, content, options == null ? void 0 : options.icon, options == null ? void 0 : options.glass);
+  render$1(true, content, options == null ? void 0 : options.icon);
   if (timer$1) clearTimeout(timer$1);
   if (duration > 0) {
-    timer$1 = setTimeout(() => render$1(false, content, options == null ? void 0 : options.icon, options == null ? void 0 : options.glass), duration);
+    timer$1 = setTimeout(() => render$1(false, content, options == null ? void 0 : options.icon), duration);
   }
 }
 let container = null;
@@ -2701,14 +2658,14 @@ function ensureMount() {
   }
   return root;
 }
-function render(show, text, type, glass) {
-  ensureMount().render(createElement(Message, { show, type, content: text, glass }));
+function render(show, text, type) {
+  ensureMount().render(createElement(Message, { show, type, content: text }));
 }
-function showMessage(text, type = "info", duration = 2600, glass) {
-  render(true, text, type, glass);
+function showMessage(text, type = "info", duration = 2600) {
+  render(true, text, type);
   if (timer) clearTimeout(timer);
   if (duration > 0) {
-    timer = setTimeout(() => render(false, text, type, glass), duration);
+    timer = setTimeout(() => render(false, text, type), duration);
   }
 }
 const EMPTY = { brand: "", up: "", down: "", text: "", grid: "", bg: "" };

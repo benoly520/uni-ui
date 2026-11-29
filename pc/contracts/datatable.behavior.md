@@ -8,7 +8,7 @@
 |---|---|---|
 | 表头 hover | 表头文字转 `--ui-text` | 指针悬停可排序列 |
 | 已排序 | 表头加 `is-sorted`，`.arrow` 三角显 + 品牌色 | 点可排序列 |
-| 行 hover | 行底纹 `glass-tint/0.40` | 指针悬停 |
+| 行 hover | 行底纹 `--ui-bg` | 指针悬停 |
 | 行选中 | 行加 `is-selected`（品牌柔色） | 勾选 checkbox 或点行（非 `.col-check` 内） |
 | 紧凑 | `ui-table--compact` 缩小 cell padding | `compact` |
 

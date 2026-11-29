@@ -7,8 +7,6 @@ interface DataTableColumn {
     render?: (row: Record<string, any>, rowIndex: number) => any;
 }
 interface DataTableProps {
-    /** 玻璃材质开关：false 时根节点输出 data-glass="off"，由 theme.css 回退为不透明实心面；默认 true 保持既有磨砂观感 */
-    glass?: boolean;
     columns: DataTableColumn[];
     data: Record<string, any>[];
     compact?: boolean;
@@ -27,7 +25,6 @@ declare const _default: import("vue").DefineComponent<DataTableProps, {}, {}, {}
     onSort?: ((key: string, dir: "asc" | "desc") => any) | undefined;
     onSelect?: ((keys: string[]) => any) | undefined;
 }>, {
-    glass: boolean;
     compact: boolean;
     selectable: boolean;
     rowKey: string;

@@ -6,7 +6,7 @@
 
 | 状态 | 表现 | 触发 |
 |---|---|---|
-| 默认 | label 灰、input 玻璃面、错误区空 | 初始 |
+| 默认 | label 灰、input 实心面、错误区空 | 初始 |
 | 字段错误 | 行加 `.ui-form-item--error`、input 加 `.ui-input--error`（红边柔光）、`.ui-form-error` 显红字 | 提交校验未过 |
 | 校验通过 | 清除所有错误、调用 `onSubmit` | 提交且全部通过 |
 

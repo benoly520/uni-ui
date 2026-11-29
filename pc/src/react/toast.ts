@@ -7,8 +7,6 @@ export interface ToastOptions {
   icon?: ReactNode;
   /** 自动关闭时长 ms；0 = 不自动关闭 */
   duration?: number;
-  /** 玻璃材质开关：false 时回退为不透明实心面（默认 true） */
-  glass?: boolean;
 }
 
 let container: HTMLDivElement | null = null;
@@ -24,9 +22,9 @@ function ensureMount(): Root {
   return root!;
 }
 
-function render(show: boolean, content: ReactNode, icon?: ReactNode, glass?: boolean) {
+function render(show: boolean, content: ReactNode, icon?: ReactNode) {
   ensureMount().render(
-    createElement(Toast, { show, content, icon, glass }),
+    createElement(Toast, { show, content, icon }),
   );
 }
 
@@ -38,9 +36,9 @@ function render(show: boolean, content: ReactNode, icon?: ReactNode, glass?: boo
  */
 export function toast(content: ReactNode, options?: ToastOptions): void {
   const duration = options?.duration ?? 2400;
-  render(true, content, options?.icon, options?.glass);
+  render(true, content, options?.icon);
   if (timer) clearTimeout(timer);
   if (duration > 0) {
-    timer = setTimeout(() => render(false, content, options?.icon, options?.glass), duration);
+    timer = setTimeout(() => render(false, content, options?.icon), duration);
   }
 }

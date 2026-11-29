@@ -4,8 +4,6 @@ export interface ToastOptions {
     icon?: VNode | (() => VNode);
     /** 自动关闭时长 ms；0 = 不自动关闭 */
     duration?: number;
-    /** 玻璃材质开关：false 时回退为不透明实心面（默认 true） */
-    glass?: boolean;
 }
 /**
  * toast · 命令式轻提示（Vue）

@@ -187,14 +187,6 @@ export const vueDocs: Record<string, DemoCase[]> = {
       ),
     },
     {
-      code: `<Button variant="default">默认：磨砂</Button>\n<Button variant="default" :glass="false">关闭：实心</Button>`,
-      Comp: S(() => () =>
-        h('div', { class: 'demo-row' }, [
-          h(Button, { variant: 'default' }, '默认：磨砂'),
-          h(Button, { variant: 'default', glass: false }, '关闭：实心'),
-        ]),
-      ),
-    },
     {
       code: `<Button type="submit" variant="primary">type=submit</Button>\n<Button type="button" variant="outline">type=button</Button>\n<Button type="reset" variant="ghost">type=reset</Button>`,
       Comp: defineComponent({
@@ -334,14 +326,6 @@ export const vueDocs: Record<string, DemoCase[]> = {
       ),
     },
     {
-      code: `<Input placeholder="默认：磨砂" />\n<Input placeholder="关闭：实心" :glass="false" />`,
-      Comp: S(() => () =>
-        h('div', { class: 'demo-row' }, [
-          h(Input, { placeholder: '默认：磨砂' }),
-          h(Input, { placeholder: '关闭：实心', glass: false }),
-        ]),
-      ),
-    },
     {
       code: `<Input size="lg" placeholder="size=lg" />\n<Input size="sm" placeholder="size=sm" />\n<Input type="password" default-value="secret" />\n<Input :max-length="6" default-value="600519" placeholder="maxLength=6" />`,
       Comp: defineComponent({
@@ -417,27 +401,6 @@ export const vueDocs: Record<string, DemoCase[]> = {
       ),
     },
     {
-      code: `<Select :options="options" placeholder="默认：磨砂" />\n<Select :options="options" placeholder="关闭：实心" :glass="false" />`,
-      Comp: S(() => () =>
-        h('div', { class: 'demo-row' }, [
-          h(Select, {
-            options: [
-              { label: '贵州茅台', value: '600519' },
-              { label: '宁德时代', value: '300750' },
-            ],
-            placeholder: '默认：磨砂',
-          }),
-          h(Select, {
-            glass: false,
-            options: [
-              { label: '贵州茅台', value: '600519' },
-              { label: '宁德时代', value: '300750' },
-            ],
-            placeholder: '关闭：实心',
-          }),
-        ]),
-      ),
-    },
     {
       code: `<script setup>\nconst v = ref('600519');\n</script>\n<Select :options="options" :value="v" @change="v = $event" />\n<p>当前值：{{ v }}</p>`,
       Comp: defineComponent({
@@ -527,11 +490,10 @@ export const vueDocs: Record<string, DemoCase[]> = {
       ),
     },
     {
-      code: `<DatePicker default-value="2026-01-01" />\n<DatePicker default-value="2026-01-01" :glass="false" />`,
+      code: `<DatePicker default-value="2026-01-01" />`,
       Comp: S(() => () =>
         h('div', { class: 'demo-row' }, [
           h(DatePicker, { defaultValue: '2026-01-01' }),
-          h(DatePicker, { defaultValue: '2026-01-01', glass: false }),
         ]),
       ),
     },
@@ -614,27 +576,6 @@ export const vueDocs: Record<string, DemoCase[]> = {
       ),
     },
     {
-      code: `<Search :options="options" placeholder="默认：磨砂" />\n<Search :options="options" placeholder="关闭：实心" :glass="false" />`,
-      Comp: S(() => () =>
-        h('div', { class: 'demo-row' }, [
-          h(Search, {
-            options: [
-              { label: '贵州茅台', value: '600519', code: 'SH' },
-              { label: '宁德时代', value: '300750', code: 'SZ' },
-            ],
-            placeholder: '默认：磨砂',
-          }),
-          h(Search, {
-            glass: false,
-            options: [
-              { label: '贵州茅台', value: '600519', code: 'SH' },
-              { label: '宁德时代', value: '300750', code: 'SZ' },
-            ],
-            placeholder: '关闭：实心',
-          }),
-        ]),
-      ),
-    },
     {
       code: `<script setup>\nconst q = ref('茅台');\nconst picked = ref('未选择');\n</script>\n<Search v-model:value=\"q\" :options=\"options\" @select=\"(o) => (picked = o.label)\" />\n<Search default-value=\"茅台\" :options=\"options\" />\n<p>当前输入：{{ q }} · 已选：{{ picked }}</p>`,
       Comp: defineComponent({
@@ -766,7 +707,7 @@ export const vueDocs: Record<string, DemoCase[]> = {
       ),
     },
     {
-      code: `<Tabs :items="items" default-value="on-a" />\n<Tabs :items="items" default-value="on-a" :glass="false" />`,
+      code: `<Tabs :items="items" default-value="on-a" />`,
       Comp: S(() => () =>
         h('div', { class: 'demo-row' }, [
           h(Tabs, {
@@ -777,7 +718,6 @@ export const vueDocs: Record<string, DemoCase[]> = {
             ],
           }),
           h(Tabs, {
-            glass: false,
             defaultValue: 'off-a',
             items: [
               { key: 'off-a', label: '概况', content: h('p', '关闭玻璃：实心。') },
@@ -887,11 +827,10 @@ export const vueDocs: Record<string, DemoCase[]> = {
       Comp: S(() => () => h(Pagination, { total: 240, pageSize: 10, defaultPage: 3 })),
     },
     {
-      code: `<Pagination :total="240" :page-size="10" :default-page="3" />\n<Pagination :total="240" :page-size="10" :default-page="3" :glass="false" />`,
+      code: `<Pagination :total="240" :page-size="10" :default-page="3" />`,
       Comp: S(() => () =>
         h('div', { class: 'demo-row' }, [
           h(Pagination, { total: 240, pageSize: 10, defaultPage: 3 }),
-          h(Pagination, { total: 240, pageSize: 10, defaultPage: 3, glass: false }),
         ]),
       ),
     },
@@ -921,18 +860,6 @@ export const vueDocs: Record<string, DemoCase[]> = {
       ),
     },
     {
-      code: `<Tooltip content="默认：磨砂气泡"><Button>悬停：磨砂</Button></Tooltip>\n<Tooltip content="关闭：实心气泡" variant="surface" :glass="false"><Button variant="outline">悬停：实心</Button></Tooltip>`,
-      Comp: S(() => () =>
-        h('div', { class: 'demo-row' }, [
-          h(Tooltip, { content: '默认：磨砂气泡' }, {
-            default: () => h(Button, null, '悬停：磨砂'),
-          }),
-          h(Tooltip, { content: '关闭：实心气泡', variant: 'surface', glass: false }, {
-            default: () => h(Button, { variant: 'outline' }, '悬停：实心'),
-          }),
-        ]),
-      ),
-    },
     {
       code: `<Tooltip content="上方" placement="top"><Button>top</Button></Tooltip>\n<Tooltip content="延迟 600ms" :delay="600"><Button>delay</Button></Tooltip>\n<Tooltip content="不会出现" disabled><Button>disabled</Button></Tooltip>`,
       Comp: defineComponent({
@@ -1047,25 +974,6 @@ export const vueDocs: Record<string, DemoCase[]> = {
       }),
     },
     {
-      code: `<script setup>\nconst a = ref(false);\nconst b = ref(false);\n</script>\n<Button @click="a = true">默认：磨砂</Button>\n<Button variant="outline" @click="b = true">关闭：实心</Button>\n<Dialog :open="a" title="磨砂面板" @open-change="a = $event">面板走 backdrop-filter。</Dialog>\n<Dialog :open="b" title="实心面板" :glass="false" @open-change="b = $event">背景不透明，无模糊。</Dialog>`,
-      Comp: defineComponent({
-        setup() {
-        const a = ref(false);
-        const b = ref(false);
-        return () =>
-          h('div', { class: 'demo-row' }, [
-            h(Button, { onClick: () => (a.value = true) }, '默认：磨砂'),
-            h(Button, { variant: 'outline', onClick: () => (b.value = true) }, '关闭：实心'),
-            h(Dialog, { open: a.value, onOpenChange: (v: boolean) => (a.value = v), title: '磨砂面板' }, {
-              default: () => h('p', '面板背景走 backdrop-filter 毛玻璃。'),
-            }),
-            h(Dialog, { open: b.value, onOpenChange: (v: boolean) => (b.value = v), title: '实心面板', glass: false }, {
-              default: () => h('p', '背景为不透明实心面，无 backdrop-filter。'),
-            }),
-          ]);
-        },
-      }),
-    },
     {
       code: `<script setup>\nconst open = ref(false);\n</script>\n<Button @click="open = true">打开（点遮罩不关闭）</Button>\n<Dialog :open="open" title="填写中" :close-on-overlay="false" @open-change="open = $event">\n  点击背景不会关闭，需点按钮或按 Esc。\n</Dialog>`,
       Comp: defineComponent({
@@ -1114,25 +1022,6 @@ export const vueDocs: Record<string, DemoCase[]> = {
       }),
     },
     {
-      code: `<script setup>\nconst a = ref(false);\nconst b = ref(false);\n</script>\n<Button @click="a = true">默认：磨砂</Button>\n<Button variant="outline" @click="b = true">关闭：实心</Button>\n<Drawer :open="a" title="磨砂抽屉" @open-change="a = $event">面板走 backdrop-filter。</Drawer>\n<Drawer :open="b" title="实心抽屉" :glass="false" @open-change="b = $event">背景不透明。</Drawer>`,
-      Comp: defineComponent({
-        setup() {
-        const a = ref(false);
-        const b = ref(false);
-        return () =>
-          h('div', { class: 'demo-row' }, [
-            h(Button, { onClick: () => (a.value = true) }, '默认：磨砂'),
-            h(Button, { variant: 'outline', onClick: () => (b.value = true) }, '关闭：实心'),
-            h(Drawer, { open: a.value, onOpenChange: (v: boolean) => (a.value = v), title: '磨砂抽屉' }, {
-              default: () => h('p', '抽屉面板背景走 backdrop-filter 毛玻璃。'),
-            }),
-            h(Drawer, { open: b.value, onOpenChange: (v: boolean) => (b.value = v), title: '实心抽屉', glass: false }, {
-              default: () => h('p', '背景为不透明实心面，无 backdrop-filter。'),
-            }),
-          ]);
-        },
-      }),
-    },
     {
       code: `<script setup>\nconst a = ref(false);\nconst b = ref(false);\n</script>\n<Button @click="a = true">底部 + 无关闭按钮</Button>\n<Button variant="outline" @click="b = true">左侧 + 点遮罩不关闭</Button>\n<Drawer :open="a" title="底部抽屉" side="bottom" :show-close="false" @open-change="a = $event">\n  bottom 方向 + 隐藏关闭按钮。\n</Drawer>\n<Drawer :open="b" title="左侧抽屉" side="left" :close-on-overlay="false" @open-change="b = $event">\n  左侧滑出，点遮罩不关闭。\n</Drawer>`,
       Comp: defineComponent({
@@ -1289,11 +1178,10 @@ export const vueDocs: Record<string, DemoCase[]> = {
       Comp: S(() => () => h(DataTable, { columns: tableColumns, data: tableData, compact: true, selectable: true, rowKey: 'code' })),
     },
     {
-      code: `<DataTable :columns="columns" :data="data" compact />\n<DataTable :columns="columns" :data="data" compact :glass="false" />`,
+      code: `<DataTable :columns="columns" :data="data" compact />`,
       Comp: S(() => () =>
         h('div', { class: 'demo-row' }, [
           h(DataTable, { columns: tableColumns, data: tableData, compact: true }),
-          h(DataTable, { columns: tableColumns, data: tableData, compact: true, glass: false }),
         ]),
       ),
     },
@@ -1380,15 +1268,6 @@ export const vueDocs: Record<string, DemoCase[]> = {
         ]),
       ),
     },
-    {
-      code: `toast('默认：磨砂');\ntoast('关闭：实心', { glass: false });`,
-      Comp: S(() => () =>
-        h('div', { class: 'demo-row' }, [
-          h(Button, { onClick: () => toast('默认：磨砂') }, '默认 Toast'),
-          h(Button, { variant: 'outline', onClick: () => toast('关闭：实心', { glass: false }) }, '关闭玻璃 Toast'),
-        ]),
-      ),
-    },
   ],
 
   Message: [
@@ -1400,15 +1279,6 @@ export const vueDocs: Record<string, DemoCase[]> = {
           h(Button, { variant: 'outline', onClick: () => showMessage('请求失败', 'danger') }, 'danger'),
           h(Button, { variant: 'outline', onClick: () => showMessage('部分字段已忽略', 'warning') }, 'warning'),
           h(Button, { variant: 'ghost', onClick: () => showMessage('已切换到研究视图', 'info') }, 'info'),
-        ]),
-      ),
-    },
-    {
-      code: `showMessage('默认：磨砂', 'success');\nshowMessage('关闭：实心', 'success', 2600, false);`,
-      Comp: S(() => () =>
-        h('div', { class: 'demo-row' }, [
-          h(Button, { onClick: () => showMessage('默认：磨砂', 'success') }, '默认 Message'),
-          h(Button, { variant: 'outline', onClick: () => showMessage('关闭：实心', 'success', 2600, false) }, '关闭玻璃 Message'),
         ]),
       ),
     },
@@ -1446,11 +1316,10 @@ export const vueDocs: Record<string, DemoCase[]> = {
       ),
     },
     {
-      code: `<Form :fields="fields" id-prefix="glass-on" />\n<Form :fields="fields" id-prefix="glass-off" :glass="false" />`,
+      code: `<Form :fields="fields" id-prefix="glass-on" />`,
       Comp: S(() => () =>
         h('div', { class: 'demo-row' }, [
           h(Form, { fields: formFields, idPrefix: 'glass-on' }),
-          h(Form, { fields: formFields, idPrefix: 'glass-off', glass: false }),
         ]),
       ),
     },
@@ -1508,11 +1377,10 @@ export const vueDocs: Record<string, DemoCase[]> = {
       ),
     },
     {
-      code: `<VirtualTable :rows="rows" :columns="columns" />\n<VirtualTable :rows="rows" :columns="columns" :glass="false" />`,
+      code: `<VirtualTable :rows="rows" :columns="columns" />`,
       Comp: S(() => () =>
         h('div', { class: 'demo-row' }, [
           h(VirtualTable, { rows: vtableRows, columns: vtableColumns }),
-          h(VirtualTable, { rows: vtableRows, columns: vtableColumns, glass: false }),
         ]),
       ),
     },

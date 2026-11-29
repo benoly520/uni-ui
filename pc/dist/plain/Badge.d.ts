@@ -1,7 +1,5 @@
 export type BadgeTone = 'brand' | 'danger' | 'success' | 'warning' | 'info';
 export interface BadgeProps {
-    /** 玻璃材质开关：false 时根节点输出 data-glass="off"，由 theme.css 回退为不透明实心面；默认 true 保持既有磨砂观感 */
-    glass?: boolean;
     tone?: BadgeTone;
     dot?: boolean;
     count?: number;

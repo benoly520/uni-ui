@@ -6,15 +6,12 @@ export interface ToastOptions {
   icon?: any;
   /** 自动关闭时长 ms；0 = 不自动关闭 */
   duration?: number;
-  /** 玻璃材质开关：false 时回退为不透明实心面（默认 true） */
-  glass?: boolean;
 }
 
 let container: HTMLElement | null = null;
 const showS = signal(false);
 const contentS = signal<any>('');
 const iconS = signal<any>(undefined);
-const glassS = signal(true);
 let timer: ReturnType<typeof setTimeout> | null = null;
 
 function ensureMount(): void {
@@ -26,7 +23,6 @@ function ensureMount(): void {
       get show() { return showS(); },
       get content() { return contentS(); },
       get icon() { return iconS(); },
-      get glass() { return glassS(); },
     }),
   );
 }
@@ -41,7 +37,6 @@ export function toast(content: any, options?: ToastOptions): void {
   const duration = options?.duration ?? 2400;
   contentS.set(content);
   iconS.set(options?.icon);
-  glassS.set(options?.glass ?? true);
   ensureMount();
   showS.set(true);
   if (timer) clearTimeout(timer);

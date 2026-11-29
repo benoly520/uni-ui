@@ -16,11 +16,8 @@ export type TooltipVariant = 'invert' | 'surface';
 export type TooltipPlacement = 'top' | 'bottom' | 'left' | 'right';
 
 export interface TooltipProps {
-  /** 玻璃材质开关：false 时根节点输出 data-glass="off"，由 theme.css 回退为不透明实心面；默认 true 保持既有磨砂观感 */
-  glass?: boolean;
   /** 气泡内容（文本或任意节点） */
   content: ReactNode;
-  /** surface=跟随主题表面 + 毛玻璃（默认）；invert=反转色（macOS 浮层惯例） */
   variant?: TooltipVariant;
   /** 气泡方位（仅 top 已有 CSS，其余见交付报告） */
   placement?: TooltipPlacement;
@@ -44,14 +41,12 @@ export interface TooltipProps {
 
 /**
  * Tooltip · 悬浮提示（浮层导航组）
- * - 默认 surface 跟随主题表面 + 毛玻璃（--ui-tooltip-glass-*）；`variant="invert"` 切回反转色
  * - hover / focus 显示；Esc 关闭并归还焦点；外部点击关闭
  * - ARIA：气泡 role=tooltip + id；触发元素 aria-describedby 指向该 id
  * - 受控 / 非受控双模式；不携带任何样式，全部走 theme.css
  */
 export const Tooltip = forwardRef<HTMLSpanElement, TooltipProps>(function Tooltip(
   {
-    glass,
     content,
     variant = 'surface',
     placement = 'top',
@@ -137,7 +132,6 @@ export const Tooltip = forwardRef<HTMLSpanElement, TooltipProps>(function Toolti
 
   return (
     <span
-      data-glass={glass === false ? 'off' : undefined}
       ref={ref}
       className={cx(
         'ui-tip',

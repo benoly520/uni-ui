@@ -9,8 +9,6 @@ export interface SelectOption {
 }
 
 export interface SelectProps {
-  /** 玻璃材质开关：false 时根节点输出 data-glass="off"，由 theme.css 回退为不透明实心面；默认 true 保持既有磨砂观感 */
-  glass?: boolean;
   options: SelectOption[];
   value?: string | string[];
   defaultValue?: string | string[];
@@ -107,7 +105,6 @@ export function Select(props: SelectProps) {
 
   return (
     <div
-      data-glass={props.glass === false ? 'off' : undefined}
       id={props.id}
       ref={refRoot}
       class={cx('ui-select', open() && 'open', props.className)}

@@ -3,8 +3,6 @@ import { cx, boolAttr } from './_shared';
 import type { Renderable } from './_shared';
 
 export interface PopoverProps {
-  /** 玻璃材质开关：false 时根节点输出 data-glass="off"，由 theme.css 回退为不透明实心面；默认 true 保持既有磨砂观感 */
-  glass?: boolean;
   /** 面板内容（可含可交互元素，如按钮） */
   content: Renderable;
   /** 受控显示 */
@@ -93,7 +91,6 @@ export function Popover(props: PopoverProps) {
 
   return (
     <div
-      data-glass={props.glass === false ? 'off' : undefined}
       class={cx('ui-popover', props.className)}
       style={props.style}
       onMouseEnter={show}

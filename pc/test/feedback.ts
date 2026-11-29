@@ -187,6 +187,14 @@ export function feedbackContract(framework: string, components: any) {
     }
 
     for (const name of ['Dialog', 'Drawer']) {
+      it(`${name} glass=false 在蒙板输出 data-glass=off，默认不输出`, async () => {
+        const view = await mount(framework, components[name], { open: true, glass: false });
+        const overlay = view.host.querySelector('.ui-overlay, .ui-drawer-overlay')!;
+        expect(overlay.getAttribute('data-glass')).toBe('off');
+        await view.update({ glass: true });
+        expect(overlay.hasAttribute('data-glass')).toBe(false);
+      });
+
       it(`${name} 跳过禁用项并循环焦点，关闭恢复触发器`, async () => {
         const trigger = document.createElement('button');
         document.body.append(trigger);
@@ -286,6 +294,18 @@ export function feedbackContract(framework: string, components: any) {
         expect(node.classList.contains('show')).toBe(false);
       });
     }
+
+    it('非蒙板组件不接受 glass 属性，不输出 data-glass', async () => {
+      for (const [name, props] of [
+        ['Button', {}],
+        ['Input', { value: '' }],
+      ] as const) {
+        // React 把未知 prop 透传到 DOM，传字符串避免 non-boolean attribute 警告
+        const view = await mount(framework, components[name], { ...props, glass: 'off' });
+        expect(view.host.querySelector('[data-glass]')).toBeNull();
+        view.unmount();
+      }
+    });
 
     it('Form 必填校验阻止无效提交', async () => {
       const onSubmit = vi.fn();

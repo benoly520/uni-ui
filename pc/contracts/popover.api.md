@@ -17,7 +17,6 @@
 | `ariaLabel` | `string` | `'Popover'` | `.ui-popover-panel` 的 `aria-label` | 面板无障碍标签 |
 | `id` | `string` | 自动生成 | 面板 `id` | 用于 trigger `aria-controls` |
 | `className` / `style` | — | — | 透传到根 | — |
-| `glass` | `boolean` | `true` | 仅 `false` 时输出 `data-glass="off"` | 蒙板层磨砂开关，`false` 移除遮罩模糊（见 token.md §蒙板层磨砂开关） |
 
 ## 插槽
 - **默认插槽**：触发元素（如 `<button>`），组件注入 `aria-expanded` + `aria-controls`。
@@ -30,11 +29,6 @@
 - Popover 面板**可交互**（按钮可点）；Tooltip 为纯标签展示、不可交互。
 - 因此 Popover 用 `role="dialog"`（Tooltip 用 `role="tooltip"`），且不因移动到气泡而关闭。
 
-## 玻璃开关（glass）
-- `glass?: boolean`，默认 `true`：不输出任何属性，渲染结果与引入开关前完全一致。
-- 传 `false` 时根节点输出 `data-glass="off"`，theme.css §4.1 移除蒙板层的 `backdrop-filter`；组件默认实心面，遮罩保留半透明黑。
-- 本组件不含磨砂面（不消耗 `--ui-glass-tint` / `backdrop-filter`），为三端 API 一致性保留，传 `false` 无视觉变化；内部组合的玻璃组件由其自身 `glass` 控制。
-- 全站关闭用 `<html data-glass="off">`；任意祖先元素加该属性即对其子树生效（逃生阀）。
 
 ## 命名纪律
 - 根 `ui-popover` 必首位；面板 `ui-popover-panel` 紧随触发元素。

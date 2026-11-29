@@ -3,7 +3,7 @@
 > 落地参照：`uni-ui-design-preview.html` 的 `.ui-table`（§17.23 数据表 + §17.30 增强：吸顶/冻结/多选）。React / Vue 两侧 props 命名与类型必须一致。
 
 ## 组件标识
-- 根 class：`ui-table`（必首位），容器 `overflow-x:auto` + 玻璃面
+- 根 class：`ui-table`（必首位），容器 `overflow-x:auto`
 - 内部标准 `<table>`：`<thead>` / `<tbody>` / `<tr>` / `<th>` / `<td>`
 
 ## Props / 属性
@@ -23,7 +23,6 @@
 | `onSort` | `(key, dir) => void` | — | 排序变化 | — |
 | `onSelect` | `(keys: string[]) => void` | — | 选择变化 | — |
 | `className` / `style` | — | — | — | — |
-| `glass` | `boolean` | `true` | 仅 `false` 时输出 `data-glass="off"` | 蒙板层磨砂开关，`false` 移除遮罩模糊（见 token.md §蒙板层磨砂开关） |
 
 ### DataTableColumn
 | 字段 | 类型 | 说明 |
@@ -45,11 +44,6 @@
 - 数值列（`numeric`）用 `parseFloat(text.replace(/[+,%\s]/g,''))`；否则字符串比较；`asc` 升序。
 - React/Vue 两侧算法必须一致（对 `data` 拷贝排序，不改原数组）。
 
-## 玻璃开关（glass）
-- `glass?: boolean`，默认 `true`：不输出任何属性，渲染结果与引入开关前完全一致。
-- 传 `false` 时根节点输出 `data-glass="off"`，theme.css §4.1 移除蒙板层的 `backdrop-filter`；组件默认实心面，遮罩保留半透明黑。
-- 本组件受影响部位：`.ui-table` 容器 + `.ui-table thead th` 吸顶表头 + `tbody tr:hover` 底色。
-- 全站关闭用 `<html data-glass="off">`；任意祖先元素加该属性即对其子树生效（逃生阀）。
 
 ## 命名纪律
 - 排序态写表头 `is-sorted` 类 + `data-dir` 属性；`.arrow` 三角由 theme.css `.is-sorted .arrow` 显隐。

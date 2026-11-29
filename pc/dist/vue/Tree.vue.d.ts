@@ -1,7 +1,5 @@
 import type { TreeData } from './tree-types';
 type __VLS_Props = {
-    /** 玻璃材质开关：false 时根节点输出 data-glass="off"，由 theme.css 回退为不透明实心面；默认 true 保持既有磨砂观感 */
-    glass?: boolean;
     data: TreeData[];
     /** 是否显示勾选框（金融筛选=筛入板块），默认 true */
     checkable?: boolean;
@@ -36,7 +34,6 @@ declare const _default: import("vue").DefineComponent<__VLS_Props, {
         checked: boolean;
     }) => any) | undefined;
 }>, {
-    glass: boolean;
     'aria-label': string;
     checkable: boolean;
     defaultCheckedKeys: string[];

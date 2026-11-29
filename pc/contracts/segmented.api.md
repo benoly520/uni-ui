@@ -18,7 +18,7 @@
 | `size` | `'lg' \| 'md' \| 'xs' \| 'sm'` | `'md'` | `ui-size-lg` / 无 / `ui-size-xs` / `ui-size-sm` | 尺寸 Scale（全局修饰，md 默认无类） |
 | `disabled` | `boolean` | `false` | 根 `aria-disabled` + 各 `button[disabled]` | 整体禁用 |
 | `aria-label` | `string` | — | 根 `aria-label` | 无障碍分组标签 |
-| `glass` | `boolean` | `true` | 仅 `false` 时输出 `data-glass="off"` | 玻璃材质开关，`false` 回退为不透明实心面（见 token.md §玻璃开关） |
+| `glass` | `boolean` | `true` | 仅 `false` 时输出 `data-glass="off"` | 蒙板层磨砂开关，`false` 移除遮罩模糊（见 token.md §蒙板层磨砂开关） |
 
 ## 插槽
 - **选项 label**：`SegmentedOption.label` 可为文本或任意节点（如带图标）。
@@ -32,7 +32,7 @@
 
 ## 玻璃开关（glass）
 - `glass?: boolean`，默认 `true`：不输出任何属性，渲染结果与引入开关前完全一致。
-- 传 `false` 时根节点输出 `data-glass="off"`，theme.css §4.1 把受影响的玻璃面回退为不透明 `--ui-glass-off-surface`（默认 `--ui-bg-elevated`）并移除 `backdrop-filter`。
+- 传 `false` 时根节点输出 `data-glass="off"`，theme.css §4.1 移除蒙板层的 `backdrop-filter`；组件默认实心面，遮罩保留半透明黑。
 - 本组件不含磨砂面（不消耗 `--ui-glass-tint` / `backdrop-filter`），为三端 API 一致性保留，传 `false` 无视觉变化；内部组合的玻璃组件由其自身 `glass` 控制。
 - 全站关闭用 `<html data-glass="off">`；任意祖先元素加该属性即对其子树生效（逃生阀）。
 

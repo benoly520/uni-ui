@@ -1,6 +1,6 @@
 # uni-ui 使用指南（Playground + 使用说明）
 
-`uni-ui` 是同时支持 **React 18** / **Vue 3** / **Plain** 三端的 PC 端 Web 组件库，设计语言为 macOS 毛玻璃、紧凑密度、七色品牌色、rem 单位（默认亮色，可切暗色）。本指南说明如何安装、引入、主题化，以及如何运行内置的**三端 Playground**（React / Vue / Plain 逐端渲染同一用例）。
+`uni-ui` 是同时支持 **React 18** / **Vue 3** / **Plain** 三端的 PC 端 Web 组件库，设计语言为 macOS 风格实心面（仅蒙板层保留毛玻璃）、紧凑密度、七色品牌色、rem 单位（默认亮色，可切暗色）。本指南说明如何安装、引入、主题化，以及如何运行内置的**三端 Playground**（React / Vue / Plain 逐端渲染同一用例）。
 
 ---
 
@@ -59,7 +59,7 @@ Plain 端同构：`import { Button } from 'uni-ui/plain'`，配合 `plain/vite` 
 
 ## 3. 主题、暗色与换肤
 
-所有颜色走 CSS 变量（`--ui-*`），应用侧覆盖变量即可换肤，无需改组件。默认是**亮色**（`:root` 为暖近白 + Mac 系统蓝）；切暗色只需在宿主根元素加属性，毛玻璃材质会同步换成深底：
+所有颜色走 CSS 变量（`--ui-*`），应用侧覆盖变量即可换肤，无需改组件。默认是**亮色**（`:root` 为暖近白 + Mac 系统蓝）；切暗色只需在宿主根元素加属性，语义表面会同步换成深色：
 
 ```html
 <html data-theme="dark">
@@ -114,13 +114,14 @@ Plain 端同构：`import { Button } from 'uni-ui/plain'`，配合 `plain/vite` 
 }
 ```
 
-### 3.2 关闭 / 调整毛玻璃（glass）
+### 3.2 蒙板层磨砂开关（glass）
 
-每个组件都有 `glass` 属性（默认 `true`）——默认不输出任何 DOM 属性，渲染结果与未引入该开关时完全一致；传 `false` 时组件根节点输出 `data-glass="off"`，`theme.css` §4.1 把该子树的半透明面回退为不透明实心面，并真移除 `backdrop-filter`（不是把透明度压到 100% 那种「视觉看不见但合成层还在」的假关闭）。
+组件默认使用**实心面**，保证数据密集场景的可读性与性能；仅 Dialog / Drawer 的**蒙板层**保留 `blur(6px)`，用于模态弹出时收拢视觉焦点。
+
+`glass` 属性默认 `true`——不输出任何 DOM 属性；传 `false` 时组件根节点输出 `data-glass="off"`，`theme.css` §4.1 会真移除蒙板层的 `backdrop-filter`（不是把透明度压到 100% 那种「视觉看不见但合成层还在」的假关闭）。
 
 ```tsx
 <Dialog glass={false} open={open}>…</Dialog>       // React / Plain
-<Button variant="default" glass={false}>按钮</Button>
 ```
 
 ```vue
@@ -131,22 +132,13 @@ Plain 端同构：`import { Button } from 'uni-ui/plain'`，配合 `plain/vite` 
 
 | 粒度 | 写法 | 说明 |
 |---|---|---|
-| 单组件 | `glass={false}` | 只影响该组件及其内部浮层（如 Select 的下拉、Table 的吸顶表头） |
-| 全站 | `<html data-glass="off">` | 一次关闭全站磨砂（命令式 `toast()` / `showMessage()` 同样生效） |
+| 单组件 | `glass={false}` | 只关闭该组件蒙板层的模糊 |
+| 全站 | `<html data-glass="off">` | 一次关闭全站蒙板层模糊（命令式 `toast()` / `showMessage()` 同样生效） |
 | 局部子树 | 任意祖先元素加 `data-glass="off"` | 脱离组件 API 的逃生舱，样式层即可控制 |
 
 命令式 API 也可单独指定：`toast('已保存', { glass: false })`、`showMessage('已更新', 'success', 2600, false)`。
 
-回退面可换成任意不透明色，不必是默认的抬升面：
-
-```css
-:root {
-  --ui-glass-off-surface: #ffffff;        /* 关闭磨砂后的实心面，默认 --ui-bg-elevated */
-  --ui-glass-off-surface-active: #f0f0f2; /* 实心面上的 hover 反馈，默认 --ui-bg */
-}
-```
-
-只想调而不想关时，仍用原有组件级旋钮（`--ui-dialog-glass-opacity`、`--ui-dialog-glass-blur`、`--ui-input-glass-opacity` 等），两边互不干扰。各组件受影响的具体部位见对应 `contracts/*.api.md` 的「玻璃开关」节。
+`--ui-glass-*` 系列 token 保留为扩展点：组件默认不消费，如需为某组件恢复玻璃效果，可用组件级旋钮（`--ui-dialog-glass-opacity` 等）自行覆盖。
 
 ## 4. 按需引入（可选）
 
@@ -170,9 +162,9 @@ import { Button } from 'uni-ui/plain/Button';      // Plain 按组件直引
 import { toast, showMessage } from 'uni-ui/react'; // 或 uni-ui/vue、uni-ui/plain
 
 toast('操作成功', { duration: 2400 });                 // 轻提示，duration=0 常驻
-toast('已保存', { glass: false });                     // 关掉该条提示的磨砂
+toast('已保存', { glass: false });                     // 关闭该条提示对应蒙板层的模糊
 showMessage('数据已更新', 'success');                  // 顶部通知，type: info|success|warning|error
-showMessage('已更新', 'success', 2600, false);         // 第 4 个参数：glass=false 回退实心面
+showMessage('已更新', 'success', 2600, false);         // 第 4 个参数：glass=false 关闭蒙板层模糊
 ```
 
 ## 6. 运行 Playground（三端对比）

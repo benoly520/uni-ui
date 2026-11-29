@@ -61,7 +61,7 @@ export const docs: ComponentDoc[] = [
       { name: 'disabled', type: 'boolean', default: 'false', desc: '原生禁用' },
       { name: 'type', type: "'button' | 'submit' | 'reset'", default: "'button'", desc: '原生 type：表单内 submit 触发表单提交' },
       { name: 'onClick', type: '(e: MouseEvent) => void', default: '—', desc: '点击事件（React）/ @click（Vue）' },
-      { name: 'glass', type: 'boolean', default: 'true', desc: '玻璃材质开关：false 时根节点输出 data-glass="off"，default 变体的半透明底回退为不透明面（默认 true）' },
+      { name: 'glass', type: 'boolean', default: 'true', desc: '蒙板层磨砂开关：false 时移除遮罩 backdrop-filter（默认 true）' },
     ],
   },
   {
@@ -75,7 +75,7 @@ export const docs: ComponentDoc[] = [
       { name: 'color', type: 'string', default: '—', desc: '自定义色，覆盖 type' },
       { name: 'icon', type: 'ReactNode', default: '—', desc: '前置图标' },
       { name: 'onClose', type: '() => void', default: '—', desc: '关闭时回调（React）/ @close（Vue）' },
-      { name: 'glass', type: 'boolean', default: 'true', desc: '玻璃材质开关：false 时根节点输出 data-glass="off"，theme.css §4.1 回退为不透明实心面；本组件不含磨砂面，为三端 API 一致性保留（默认 true）' },
+      { name: 'glass', type: 'boolean', default: 'true', desc: '蒙板层磨砂开关：false 时移除遮罩 backdrop-filter（默认 true）' },
     ],
   },
   {
@@ -89,7 +89,7 @@ export const docs: ComponentDoc[] = [
       { name: 'max', type: 'number', default: '99', desc: '计数截断阈值' },
       { name: 'dot', type: 'boolean', default: 'false', desc: '前置状态圆点' },
       { name: 'showZero', type: 'boolean', default: 'false', desc: 'count 为 0 时是否仍渲染' },
-      { name: 'glass', type: 'boolean', default: 'true', desc: '玻璃材质开关：false 时根节点输出 data-glass="off"，theme.css §4.1 回退为不透明实心面；本组件不含磨砂面，为三端 API 一致性保留（默认 true）' },
+      { name: 'glass', type: 'boolean', default: 'true', desc: '蒙板层磨砂开关：false 时移除遮罩 backdrop-filter（默认 true）' },
     ],
   },
   {
@@ -104,7 +104,7 @@ export const docs: ComponentDoc[] = [
       { name: 'icon', type: 'ReactNode', default: '—', desc: '图标头像' },
       { name: 'size', type: "'xs' | 'sm' | 'md' | 'lg' | number", default: "'md'", desc: '预设档 24/28/32/40px 或自定义像素' },
       { name: 'tone', type: "'brand' | 'danger' | 'success' | 'warning' | 'info'", default: "'brand'", desc: '文字/图标底色' },
-      { name: 'glass', type: 'boolean', default: 'true', desc: '玻璃材质开关：false 时根节点输出 data-glass="off"，theme.css §4.1 回退为不透明实心面；本组件不含磨砂面，为三端 API 一致性保留（默认 true）' },
+      { name: 'glass', type: 'boolean', default: 'true', desc: '蒙板层磨砂开关：false 时移除遮罩 backdrop-filter（默认 true）' },
     ],
   },
   {
@@ -121,7 +121,7 @@ export const docs: ComponentDoc[] = [
       { name: 'disabled', type: 'boolean', default: 'false', desc: '禁用' },
       { name: 'prefix / suffix', type: 'ReactNode', default: '—', desc: '前导/后导装饰图标' },
       { name: 'onChange', type: '(value: string, e) => void', default: '—', desc: '输入变更（React）/ @change（Vue）' },
-      { name: 'glass', type: 'boolean', default: 'true', desc: '玻璃材质开关：false 时根节点输出 data-glass="off"，输入框半透明底回退为不透明面（默认 true）' },
+      { name: 'glass', type: 'boolean', default: 'true', desc: '蒙板层磨砂开关：false 时移除遮罩 backdrop-filter（默认 true）' },
     ],
   },
   {
@@ -136,7 +136,7 @@ export const docs: ComponentDoc[] = [
       { name: 'disabled', type: 'boolean', default: 'false', desc: '禁用' },
       { name: 'label', type: 'string', default: '—', desc: '无障碍标签（role=switch）' },
       { name: 'onChange', type: '(checked: boolean) => void', default: '—', desc: '状态变更（React）/ @change（Vue）' },
-      { name: 'glass', type: 'boolean', default: 'true', desc: '玻璃材质开关：false 时根节点输出 data-glass="off"，theme.css §4.1 回退为不透明实心面；本组件不含磨砂面，为三端 API 一致性保留（默认 true）' },
+      { name: 'glass', type: 'boolean', default: 'true', desc: '蒙板层磨砂开关：false 时移除遮罩 backdrop-filter（默认 true）' },
     ],
   },
   {
@@ -152,7 +152,7 @@ export const docs: ComponentDoc[] = [
       { name: 'searchable', type: 'boolean', default: 'false', desc: '搜索过滤' },
       { name: 'placeholder', type: 'string', default: "'请选择'", desc: '占位文案' },
       { name: 'onChange', type: '(value, option) => void', default: '—', desc: '选中变更（React）/ @change（Vue）' },
-      { name: 'glass', type: 'boolean', default: 'true', desc: '玻璃材质开关：false 时根节点输出 data-glass="off"，触发器与下拉面板的半透明底回退为不透明面（默认 true）' },
+      { name: 'glass', type: 'boolean', default: 'true', desc: '蒙板层磨砂开关：false 时移除遮罩 backdrop-filter（默认 true）' },
     ],
   },
   {
@@ -169,7 +169,7 @@ export const docs: ComponentDoc[] = [
       { name: 'value', type: 'number | null', default: 'null', desc: '受控值' },
       { name: "'aria-label'", type: 'string', default: '—', desc: '录入框无障碍名（加减按钮自带文案）' },
       { name: 'onChange', type: '(value: number) => void', default: '—', desc: '数值变更（React）/ @change（Vue）' },
-      { name: 'glass', type: 'boolean', default: 'true', desc: '玻璃材质开关：false 时根节点输出 data-glass="off"，theme.css §4.1 回退为不透明实心面；本组件不含磨砂面，为三端 API 一致性保留（默认 true）' },
+      { name: 'glass', type: 'boolean', default: 'true', desc: '蒙板层磨砂开关：false 时移除遮罩 backdrop-filter（默认 true）' },
     ],
   },
   {
@@ -184,7 +184,7 @@ export const docs: ComponentDoc[] = [
       { name: 'placeholder', type: 'string', default: "单日'选择日期'/范围'选择日期区间'", desc: '占位文案' },
       { name: "'aria-label'", type: 'string', default: '—', desc: '触发器/弹层无障碍名，缺省取当前值' },
       { name: 'onChange', type: '(value) => void', default: '—', desc: '选中变更（React）/ @change（Vue）' },
-      { name: 'glass', type: 'boolean', default: 'true', desc: '玻璃材质开关：false 时根节点输出 data-glass="off"，输入框与日历弹层的半透明底回退为不透明面（默认 true）' },
+      { name: 'glass', type: 'boolean', default: 'true', desc: '蒙板层磨砂开关：false 时移除遮罩 backdrop-filter（默认 true）' },
     ],
   },
   {
@@ -200,7 +200,7 @@ export const docs: ComponentDoc[] = [
       { name: 'disabled', type: 'boolean', default: 'false', desc: '整组禁用' },
       { name: "'aria-label'", type: 'string', default: '—', desc: '整组无障碍名（role=group）' },
       { name: 'onChange', type: '(value) => void', default: '—', desc: '选中变更（React）/ @change（Vue）' },
-      { name: 'glass', type: 'boolean', default: 'true', desc: '玻璃材质开关：false 时根节点输出 data-glass="off"，theme.css §4.1 回退为不透明实心面；本组件不含磨砂面，为三端 API 一致性保留（默认 true）' },
+      { name: 'glass', type: 'boolean', default: 'true', desc: '蒙板层磨砂开关：false 时移除遮罩 backdrop-filter（默认 true）' },
     ],
   },
   {
@@ -215,7 +215,7 @@ export const docs: ComponentDoc[] = [
       { name: 'placeholder', type: 'string', default: "'搜索…'", desc: '占位文案' },
       { name: 'onChange', type: '(value: string) => void', default: '—', desc: '输入变更（React）/ @change（Vue）' },
       { name: 'onSelect', type: '(option) => void', default: '—', desc: '选中联想项（React）/ @select（Vue）' },
-      { name: 'glass', type: 'boolean', default: 'true', desc: '玻璃材质开关：false 时根节点输出 data-glass="off"，搜索框与联想面板的半透明底回退为不透明面（默认 true）' },
+      { name: 'glass', type: 'boolean', default: 'true', desc: '蒙板层磨砂开关：false 时移除遮罩 backdrop-filter（默认 true）' },
     ],
   },
   {
@@ -230,7 +230,7 @@ export const docs: ComponentDoc[] = [
       { name: 'idPrefix', type: 'string', default: '—', desc: '字段 id 命名空间前缀，同页多表单需传唯一值' },
       { name: 'rules', type: 'FormRule[]', default: '—', desc: '{ required?, pattern?, min?, message? }，命中首条规则即报错' },
       { name: 'onSubmit', type: '(values: Record<string, string>) => void', default: '—', desc: '校验通过回调（React）/ @submit（Vue）' },
-      { name: 'glass', type: 'boolean', default: 'true', desc: '玻璃材质开关：false 时根节点输出 data-glass="off"，表单内输入类的半透明底随子树一并回退（默认 true）' },
+      { name: 'glass', type: 'boolean', default: 'true', desc: '蒙板层磨砂开关：false 时移除遮罩 backdrop-filter（默认 true）' },
     ],
   },
   {
@@ -244,7 +244,7 @@ export const docs: ComponentDoc[] = [
       { name: 'prefix / suffix', type: 'string', default: '—', desc: '前后缀（如 ¥ / 亿）' },
       { name: 'delta', type: 'string', default: '—', desc: '涨跌文案' },
       { name: 'trend', type: "'up' | 'down' | 'muted'", default: '—', desc: '涨跌着色（muted 为灰）' },
-      { name: 'glass', type: 'boolean', default: 'true', desc: '玻璃材质开关：false 时根节点输出 data-glass="off"，theme.css §4.1 回退为不透明实心面；本组件不含磨砂面，为三端 API 一致性保留（默认 true）' },
+      { name: 'glass', type: 'boolean', default: 'true', desc: '蒙板层磨砂开关：false 时移除遮罩 backdrop-filter（默认 true）' },
     ],
   },
   {
@@ -256,7 +256,7 @@ export const docs: ComponentDoc[] = [
       { name: 'value', type: 'number', default: '0', desc: '当前进度' },
       { name: 'max', type: 'number', default: '100', desc: '满值' },
       { name: 'indeterminate', type: 'boolean', default: 'false', desc: '不确定态（无具体进度）' },
-      { name: 'glass', type: 'boolean', default: 'true', desc: '玻璃材质开关：false 时根节点输出 data-glass="off"，theme.css §4.1 回退为不透明实心面；本组件不含磨砂面，为三端 API 一致性保留（默认 true）' },
+      { name: 'glass', type: 'boolean', default: 'true', desc: '蒙板层磨砂开关：false 时移除遮罩 backdrop-filter（默认 true）' },
     ],
   },
   {
@@ -268,7 +268,7 @@ export const docs: ComponentDoc[] = [
       { name: 'shape', type: "'text' | 'circle' | 'rect'", default: "'rect'", desc: '占位形状' },
       { name: 'width / height', type: 'string | number', default: '—', desc: '尺寸（数字转 px）' },
       { name: 'active', type: 'boolean', default: 'true', desc: '是否显示微光动画' },
-      { name: 'glass', type: 'boolean', default: 'true', desc: '玻璃材质开关：false 时根节点输出 data-glass="off"，theme.css §4.1 回退为不透明实心面；本组件不含磨砂面，为三端 API 一致性保留（默认 true）' },
+      { name: 'glass', type: 'boolean', default: 'true', desc: '蒙板层磨砂开关：false 时移除遮罩 backdrop-filter（默认 true）' },
     ],
   },
   {
@@ -280,7 +280,7 @@ export const docs: ComponentDoc[] = [
       { name: 'description', type: 'ReactNode / string', default: '—', desc: '空状态描述文案' },
       { name: 'icon', type: 'ReactNode', default: '内置 table', desc: '图标插槽（默认内置 table 内联 SVG，可覆盖）' },
       { name: 'children / 默认插槽', type: '—', default: '—', desc: '操作区插槽' },
-      { name: 'glass', type: 'boolean', default: 'true', desc: '玻璃材质开关：false 时根节点输出 data-glass="off"，theme.css §4.1 回退为不透明实心面；本组件不含磨砂面，为三端 API 一致性保留（默认 true）' },
+      { name: 'glass', type: 'boolean', default: 'true', desc: '蒙板层磨砂开关：false 时移除遮罩 backdrop-filter（默认 true）' },
     ],
   },
   {
@@ -293,7 +293,7 @@ export const docs: ComponentDoc[] = [
       { name: 'activeKeys', type: 'string[]', default: '—', desc: '受控展开的 key 列表' },
       { name: 'defaultActiveKeys', type: 'string[]', default: '[]', desc: '非受控初始展开' },
       { name: 'onChange', type: '(keys: string[]) => void', default: '—', desc: '展开集合变化（React）/ @change（Vue）' },
-      { name: 'glass', type: 'boolean', default: 'true', desc: '玻璃材质开关：false 时根节点输出 data-glass="off"，theme.css §4.1 回退为不透明实心面；本组件不含磨砂面，为三端 API 一致性保留（默认 true）' },
+      { name: 'glass', type: 'boolean', default: 'true', desc: '蒙板层磨砂开关：false 时移除遮罩 backdrop-filter（默认 true）' },
     ],
   },
   {
@@ -307,7 +307,7 @@ export const docs: ComponentDoc[] = [
       { name: 'defaultValue', type: 'string', default: '首项 key', desc: '非受控初始' },
       { name: 'ariaLabel', type: 'string', default: "'标签页'", desc: 'tablist 无障碍标签' },
       { name: 'onChange', type: '(key: string) => void', default: '—', desc: '切换回调（React）/ @change（Vue）' },
-      { name: 'glass', type: 'boolean', default: 'true', desc: '玻璃材质开关：false 时根节点输出 data-glass="off"，滚动箭头的半透明底回退为不透明面（默认 true）' },
+      { name: 'glass', type: 'boolean', default: 'true', desc: '蒙板层磨砂开关：false 时移除遮罩 backdrop-filter（默认 true）' },
     ],
   },
   {
@@ -319,7 +319,7 @@ export const docs: ComponentDoc[] = [
       { name: 'items', type: 'BreadcrumbItem[]', default: '—', desc: '{ label, href? }' },
       { name: 'separator', type: 'ReactNode / string', default: "'/'", desc: '分隔符' },
       { name: 'ariaLabel', type: 'string', default: "'路径导航'", desc: '根 nav 标签' },
-      { name: 'glass', type: 'boolean', default: 'true', desc: '玻璃材质开关：false 时根节点输出 data-glass="off"，theme.css §4.1 回退为不透明实心面；本组件不含磨砂面，为三端 API 一致性保留（默认 true）' },
+      { name: 'glass', type: 'boolean', default: 'true', desc: '蒙板层磨砂开关：false 时移除遮罩 backdrop-filter（默认 true）' },
     ],
   },
   {
@@ -333,7 +333,7 @@ export const docs: ComponentDoc[] = [
       { name: 'defaultCurrent', type: 'number', default: '0', desc: '非受控初始' },
       { name: 'clickable', type: 'boolean', default: 'true', desc: '点击步骤重算并回调' },
       { name: 'onChange', type: '(index: number) => void', default: '—', desc: '步骤变更（React）/ @change（Vue）' },
-      { name: 'glass', type: 'boolean', default: 'true', desc: '玻璃材质开关：false 时根节点输出 data-glass="off"，theme.css §4.1 回退为不透明实心面；本组件不含磨砂面，为三端 API 一致性保留（默认 true）' },
+      { name: 'glass', type: 'boolean', default: 'true', desc: '蒙板层磨砂开关：false 时移除遮罩 backdrop-filter（默认 true）' },
     ],
   },
   {
@@ -349,7 +349,7 @@ export const docs: ComponentDoc[] = [
       { name: 'siblingCount', type: 'number', default: '1', desc: '当前页两侧保留页码数' },
       { name: 'ariaLabel', type: 'string', default: "'分页'", desc: '根 nav 无障碍名' },
       { name: 'onChange', type: '(page: number) => void', default: '—', desc: '翻页回调（React）/ @change（Vue）' },
-      { name: 'glass', type: 'boolean', default: 'true', desc: '玻璃材质开关：false 时根节点输出 data-glass="off"，页码按钮的半透明底回退为不透明面（默认 true）' },
+      { name: 'glass', type: 'boolean', default: 'true', desc: '蒙板层磨砂开关：false 时移除遮罩 backdrop-filter（默认 true）' },
     ],
   },
   {
@@ -365,7 +365,7 @@ export const docs: ComponentDoc[] = [
       { name: 'disabled', type: 'boolean', default: 'false', desc: '禁用提示' },
       { name: 'open / defaultOpen', type: 'boolean', default: '— / false', desc: '受控 / 非受控初始显隐' },
       { name: 'onOpenChange', type: '(open) => void', default: '—', desc: '显隐变更（React）/ @open-change（Vue）' },
-      { name: 'glass', type: 'boolean', default: 'true', desc: '玻璃材质开关：false 时根节点输出 data-glass="off"，surface 变体的气泡失去模糊、回退为不透明面（默认 true）' },
+      { name: 'glass', type: 'boolean', default: 'true', desc: '蒙板层磨砂开关：false 时移除遮罩 backdrop-filter（默认 true）' },
     ],
   },
   {
@@ -379,7 +379,7 @@ export const docs: ComponentDoc[] = [
       { name: 'defaultOpen', type: 'boolean', default: 'false', desc: '非受控初始' },
       { name: 'ariaLabel', type: 'string', default: "'Popover'", desc: '面板无障碍标签' },
       { name: 'onOpenChange', type: '(open) => void', default: '—', desc: '显隐变更（React）/ @open-change（Vue）' },
-      { name: 'glass', type: 'boolean', default: 'true', desc: '玻璃材质开关：false 时根节点输出 data-glass="off"，theme.css §4.1 回退为不透明实心面；本组件不含磨砂面，为三端 API 一致性保留（默认 true）' },
+      { name: 'glass', type: 'boolean', default: 'true', desc: '蒙板层磨砂开关：false 时移除遮罩 backdrop-filter（默认 true）' },
     ],
   },
   {
@@ -394,7 +394,7 @@ export const docs: ComponentDoc[] = [
       { name: 'closeOnOverlay', type: 'boolean', default: 'true', desc: '点击遮罩是否关闭' },
       { name: 'onOpenChange', type: '(open) => void', default: '—', desc: '显隐变更（React）/ @open-change（Vue）' },
       { name: 'ariaLabel', type: 'string', default: 'title 文本 / 对话框', desc: '面板无障碍名，缺省取 title' },
-      { name: 'glass', type: 'boolean', default: 'true', desc: '玻璃材质开关：false 时根节点输出 data-glass="off"，对话框面板与遮罩失去模糊、回退为不透明面（默认 true）' },
+      { name: 'glass', type: 'boolean', default: 'true', desc: '蒙板层磨砂开关：false 时移除遮罩 backdrop-filter（默认 true）' },
     ],
   },
   {
@@ -410,7 +410,7 @@ export const docs: ComponentDoc[] = [
       { name: 'closeOnOverlay', type: 'boolean', default: 'true', desc: '点击遮罩是否关闭' },
       { name: 'onOpenChange', type: '(open) => void', default: '—', desc: '显隐变更（React）/ @open-change（Vue）' },
       { name: 'ariaLabel', type: 'string', default: 'title 文本 / 抽屉', desc: '面板无障碍名，缺省取 title' },
-      { name: 'glass', type: 'boolean', default: 'true', desc: '玻璃材质开关：false 时根节点输出 data-glass="off"，抽屉面板与遮罩失去模糊、回退为不透明面（默认 true）' },
+      { name: 'glass', type: 'boolean', default: 'true', desc: '蒙板层磨砂开关：false 时移除遮罩 backdrop-filter（默认 true）' },
     ],
   },
   {
@@ -425,7 +425,7 @@ export const docs: ComponentDoc[] = [
       { name: 'defaultOpen', type: 'boolean', default: 'false', desc: '非受控初始' },
       { name: 'onSelect', type: '(key: string) => void', default: '—', desc: '菜单项选中（React）/ @select（Vue）' },
       { name: 'onOpenChange', type: '(open) => void', default: '—', desc: '显隐变更（React）/ @open-change（Vue）' },
-      { name: 'glass', type: 'boolean', default: 'true', desc: '玻璃材质开关：false 时根节点输出 data-glass="off"，theme.css §4.1 回退为不透明实心面；本组件不含磨砂面，为三端 API 一致性保留（默认 true）' },
+      { name: 'glass', type: 'boolean', default: 'true', desc: '蒙板层磨砂开关：false 时移除遮罩 backdrop-filter（默认 true）' },
     ],
   },
   {
@@ -441,7 +441,7 @@ export const docs: ComponentDoc[] = [
       { name: 'expandedKeys / checkedKeys', type: 'string[]', default: '—', desc: '受控展开 / 勾选集合' },
       { name: 'onExpand', type: '(keys, info) => void', default: '—', desc: '展开变更（React）/ @expand（Vue）' },
       { name: 'onCheck', type: '(keys, info) => void', default: '—', desc: '勾选变更（React）/ @check（Vue）' },
-      { name: 'glass', type: 'boolean', default: 'true', desc: '玻璃材质开关：false 时根节点输出 data-glass="off"，theme.css §4.1 回退为不透明实心面；本组件不含磨砂面，为三端 API 一致性保留（默认 true）' },
+      { name: 'glass', type: 'boolean', default: 'true', desc: '蒙板层磨砂开关：false 时移除遮罩 backdrop-filter（默认 true）' },
     ],
   },
   {
@@ -457,7 +457,7 @@ export const docs: ComponentDoc[] = [
       { name: 'format', type: "'pct' | 'num' | (v) => string", default: "'num'", desc: '显示格式' },
       { name: 'minLabel / maxLabel', type: 'string', default: "'最小值' / '最大值'", desc: '两端文字标签' },
       { name: 'onChange', type: '(value) => void', default: '—', desc: '值变更（React）/ @change（Vue）' },
-      { name: 'glass', type: 'boolean', default: 'true', desc: '玻璃材质开关：false 时根节点输出 data-glass="off"，theme.css §4.1 回退为不透明实心面；本组件不含磨砂面，为三端 API 一致性保留（默认 true）' },
+      { name: 'glass', type: 'boolean', default: 'true', desc: '蒙板层磨砂开关：false 时移除遮罩 backdrop-filter（默认 true）' },
     ],
   },
   {
@@ -476,7 +476,7 @@ export const docs: ComponentDoc[] = [
       { name: 'selectedKeys', type: 'string[]', default: '—', desc: '受控选中行 key' },
       { name: 'onSort', type: '(key, dir) => void', default: '—', desc: '排序回调（React）/ @sort（Vue）' },
       { name: 'onSelect', type: '(keys) => void', default: '—', desc: '选中回调（React）/ @select（Vue）' },
-      { name: 'glass', type: 'boolean', default: 'true', desc: '玻璃材质开关：false 时根节点输出 data-glass="off"，表体与吸顶表头的半透明底回退为不透明面（默认 true）' },
+      { name: 'glass', type: 'boolean', default: 'true', desc: '蒙板层磨砂开关：false 时移除遮罩 backdrop-filter（默认 true）' },
     ],
   },
   {
@@ -490,7 +490,7 @@ export const docs: ComponentDoc[] = [
       { name: 'rowHeight', type: 'number', default: '33', desc: '固定行高（px），窗口化基准' },
       { name: 'buffer', type: 'number', default: '6', desc: '上下缓冲行数，防白屏' },
       { name: 'ariaLabel', type: 'string', default: '—', desc: '滚动容器无障碍标签' },
-      { name: 'glass', type: 'boolean', default: 'true', desc: '玻璃材质开关：false 时根节点输出 data-glass="off"，表体与悬停行的半透明底回退为不透明面（默认 true）' },
+      { name: 'glass', type: 'boolean', default: 'true', desc: '蒙板层磨砂开关：false 时移除遮罩 backdrop-filter（默认 true）' },
     ],
   },
   {
@@ -502,7 +502,7 @@ export const docs: ComponentDoc[] = [
       { name: "toast(content, options?)", type: '(content, options?) => void', default: '—', desc: '命令式入口' },
       { name: 'options.icon', type: 'ReactNode', default: '—', desc: '前置图标' },
       { name: 'options.duration', type: 'number', default: '2400', desc: '自动关闭时长（0=常驻）' },
-      { name: 'options.glass', type: 'boolean', default: 'true', desc: '玻璃材质开关：false 时根节点输出 data-glass="off"，回退为不透明实心面（默认 true）' },
+      { name: 'glass', type: 'boolean', default: 'true', desc: '蒙板层磨砂开关：false 时移除遮罩 backdrop-filter（默认 true）' },
     ],
   },
   {
@@ -514,7 +514,7 @@ export const docs: ComponentDoc[] = [
       { name: 'showMessage(text, type?, duration?, glass?)', type: '(text, type?, duration?, glass?) => void', default: '—', desc: '命令式入口' },
       { name: 'type', type: "'success' | 'warning' | 'info' | 'danger'", default: "'info'", desc: '语义类型' },
       { name: 'duration', type: 'number', default: '2600', desc: '自动关闭时长（0=常驻）' },
-      { name: 'glass（第 4 参数）', type: 'boolean', default: 'true', desc: '玻璃材质开关：showMessage(text, type, duration, false) 回退为不透明实心面（默认 true）' },
+      { name: 'glass（第 4 参数）', type: 'boolean', default: 'true', desc: '蒙板层磨砂开关：showMessage(text, type, duration, false) 移除遮罩模糊（默认 true）' },
     ],
   },
   {

@@ -542,7 +542,7 @@ const DatePicker = forwardRef(
     style,
     "aria-label": ariaLabel
   }, ref) {
-    const isControlled = value != null;
+    const isControlled = value !== void 0;
     const rootRef = useRef(null);
     const popRef = useRef(null);
     const today = useMemo(() => {
@@ -573,12 +573,13 @@ const DatePicker = forwardRef(
       setView(r.view);
     }, [isControlled, value]);
     const triggerText = (() => {
+      const committed = isControlled ? initFrom(value ?? null) : { start, end };
       if (range) {
-        if (start && end) return `${fmt(start)} ~ ${fmt(end)}`;
-        if (start) return fmt(start);
+        if (committed.start && committed.end) return `${fmt(committed.start)} ~ ${fmt(committed.end)}`;
+        if (committed.start) return fmt(committed.start);
         return placeholder ?? "选择日期区间";
       }
-      return start ? fmt(start) : placeholder ?? "选择日期";
+      return committed.start ? fmt(committed.start) : placeholder ?? "选择日期";
     })();
     const popAria = range ? "选择日期区间" : "选择日期";
     const triggerAria = ariaLabel ?? popAria;
@@ -819,8 +820,9 @@ const Dialog = forwardRef(function Dialog2({
       overlay.removeAttribute("inert");
       overlay.setAttribute("aria-hidden", "false");
       const id = requestAnimationFrame(() => {
+        var _a2;
         const f = focusables();
-        (f[0] ?? overlay).focus();
+        (_a2 = f[0] ?? overlay.querySelector('[role="dialog"]')) == null ? void 0 : _a2.focus();
       });
       return () => cancelAnimationFrame(id);
     } else {
@@ -874,6 +876,7 @@ const Dialog = forwardRef(function Dialog2({
           className: cx("ui-dialog", "ui-glass", className),
           style,
           role: "dialog",
+          tabIndex: -1,
           "aria-modal": "true",
           "aria-label": ariaLabel ?? (typeof title === "string" ? title : "对话框"),
           children: [
@@ -918,8 +921,9 @@ const Drawer = forwardRef(function Drawer2({
       overlay.removeAttribute("inert");
       overlay.setAttribute("aria-hidden", "false");
       const id = requestAnimationFrame(() => {
+        var _a2;
         const f = focusables();
-        (f[0] ?? overlay).focus();
+        (_a2 = f[0] ?? overlay.querySelector('[role="dialog"]')) == null ? void 0 : _a2.focus();
       });
       return () => cancelAnimationFrame(id);
     } else {
@@ -973,6 +977,7 @@ const Drawer = forwardRef(function Drawer2({
           className: cx("ui-drawer", "ui-glass", side !== "right" && `ui-drawer--${side}`, className),
           style,
           role: "dialog",
+          tabIndex: -1,
           "aria-modal": "true",
           "aria-label": ariaLabel ?? (typeof title === "string" ? title : "抽屉"),
           children: [
@@ -1383,6 +1388,7 @@ const Popover = forwardRef(function Popover2({
   const popId = id ?? autoId;
   useRef(null);
   const hideTimer = useRef(void 0);
+  useEffect(() => () => window.clearTimeout(hideTimer.current), []);
   const setOpen = useCallback(
     (next) => {
       if (!isControlled) setInnerOpen(next);
@@ -1750,7 +1756,10 @@ const Select = forwardRef(function Select2({
     return () => document.removeEventListener("click", onDocClick);
   }, [open]);
   const onRootKey = (e) => {
-    if (e.key === "Escape") setOpen(false);
+    var _a, _b;
+    if (e.key !== "Escape" || !open) return;
+    setOpen(false);
+    (_b = (_a = rootRef.current) == null ? void 0 : _a.querySelector(".ui-select-trigger")) == null ? void 0 : _b.focus();
   };
   const onOptionClick = (opt) => {
     if (opt.disabled) return;
@@ -2325,6 +2334,10 @@ const Tooltip = forwardRef(function Tooltip2({
   const tipId = id ?? autoId;
   const hideTimer = useRef(void 0);
   const showTimer = useRef(void 0);
+  useEffect(() => () => {
+    window.clearTimeout(hideTimer.current);
+    window.clearTimeout(showTimer.current);
+  }, []);
   const setOpen = useCallback(
     (next) => {
       if (!isControlled) setInnerOpen(next);

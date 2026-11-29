@@ -29,7 +29,7 @@ export const homeSections = /* html */ `
         <div style="flex: 1 1 200px;"><span class="ui-label">受众</span><p style="margin-top:6px;">面向 C 端 / B 端产品界面，非数据密集后台。</p></div>
         <div style="flex: 1 1 200px;"><span class="ui-label">调性</span><p style="margin-top:6px;">苹果 macOS 大气简约 + 毛玻璃半透明 + 紧凑利落。</p></div>
         <div style="flex: 1 1 200px;"><span class="ui-label">展示字 / 正文</span><p style="margin-top:6px;">Cabinet Grotesk / Satoshi，等宽 JetBrains Mono 用于 token。</p></div>
-        <div style="flex: 1 1 200px;"><span class="ui-label">记忆点</span><p style="margin-top:6px;">毛玻璃材质 + 电光靛品牌色，换肤只动一个变量。</p></div>
+        <div style="flex: 1 1 200px;"><span class="ui-label">记忆点</span><p style="margin-top:6px;">实心面 + 蒙板层毛玻璃 + 电光靛品牌色，换肤只动一个变量。</p></div>
       </div>
     </div>
   </section>
@@ -88,93 +88,10 @@ export const homeSections = /* html */ `
           <span class="ui-label" style="margin-left:var(--ui-space-3);">七色光谱 · 绯红 / 丹橙 / 流金 / 翡翠 / 晴空（默认）/ 绀青 / 紫菀；点击切换品牌色，全站按钮 / 焦点环 / 开关 / 分段选中实时跟随。</span>
         </div>
       </div>
-      <div class="cell cell-12 ui-glass reveal">
-        <h3>毛玻璃材质 — 透明度(%) 与 模糊半径(px) 实时可调</h3>
-        <div class="row" style="align-items:center; gap:var(--ui-space-5); flex-wrap:wrap;">
-          <label class="ui-label" style="display:flex; align-items:center; gap:var(--ui-space-2);">
-            透明度 <output id="glassOpVal" style="font-family:var(--ui-font-mono); min-width:3ch;">45%</output>
-            <input type="range" id="glassOp" min="0" max="100" value="45" style="accent-color:var(--ui-color-brand);" />
-          </label>
-          <label class="ui-label" style="display:flex; align-items:center; gap:var(--ui-space-2);">
-            模糊半径 <output id="glassBlurVal" style="font-family:var(--ui-font-mono); min-width:4ch;">20px</output>
-            <input type="range" id="glassBlur" min="0" max="40" value="20" style="accent-color:var(--ui-color-brand);" />
-          </label>
-          <span class="ui-label">上方滑块改“全局默认”（常规面：卡片 / 对话框 / Toast）。顶栏 / 按钮 / 输入框属“强面”，走各自独立旋钮——见下方「逐组件独立控制」。</span>
-        </div>
-        <div class="row" style="gap:var(--ui-space-4); flex-wrap:wrap; margin-top:var(--ui-space-4);">
-          <div class="ui-glass" style="flex:1; min-width:150px; padding:var(--ui-space-4); text-align:center;">
-            <div class="ui-label">全局默认</div>
-            <div style="font-size:var(--ui-fs-sm); margin-top:var(--ui-space-2); opacity:.8;">跟随上方全局滑块</div>
-          </div>
-          <div class="ui-glass" style="--ui-glass-opacity:85%; --ui-glass-blur:4px; flex:1; min-width:150px; padding:var(--ui-space-4); text-align:center;">
-            <div class="ui-label">实例覆盖 A</div>
-            <div style="font-size:var(--ui-fs-sm); margin-top:var(--ui-space-2); opacity:.8;">透明度 15% · blur 4px（不随全局变）</div>
-          </div>
-          <div class="ui-glass" style="--ui-glass-opacity:30%; --ui-glass-blur:32px; flex:1; min-width:150px; padding:var(--ui-space-4); text-align:center;">
-            <div class="ui-label">实例覆盖 B</div>
-            <div style="font-size:var(--ui-fs-sm); margin-top:var(--ui-space-2); opacity:.8;">透明度 70% · blur 32px（不随全局变）</div>
-          </div>
-        </div>
-      </div>
 
-      <!-- 逐组件独立玻璃控制：每个组件有自己的旋钮，互不干扰 -->
       <div class="cell cell-12 ui-glass reveal">
-        <h3>逐组件独立玻璃控制 — 透明度 / 模糊各自可调，互不干扰</h3>
-        <p class="ui-label">每个玻璃组件都有独立旋钮（<code style="font-family:var(--ui-font-mono);">--ui-{comp}-glass-opacity</code> / <code style="font-family:var(--ui-font-mono);">--ui-{comp}-glass-blur</code>），未设时回退全局默认。透明度与模糊是两条独立通道；改任一组件不影响其它。</p>
-        <div class="row" style="gap:var(--ui-space-4); flex-wrap:wrap; margin-top:var(--ui-space-4); align-items:stretch;">
-          <!-- 实时场景 -->
-          <div style="flex:1; min-width:280px; position:relative; height:240px; border-radius:var(--ui-radius-lg); overflow:hidden; border:1px solid var(--ui-border); background:linear-gradient(135deg, rgba(82,70,229,.25), rgba(0,184,212,.18) 50%, rgba(229,72,77,.15));">
-            <div style="position:absolute; top:0; left:0; right:0; padding:10px 14px; display:flex; justify-content:space-between; align-items:center;
-                        background: rgb(var(--ui-glass-tint) / var(--ui-nav-glass-opacity, var(--ui-glass-opacity-strong)));
-                        backdrop-filter: blur(var(--ui-nav-glass-blur, var(--ui-glass-blur))) saturate(var(--ui-glass-saturate));
-                        -webkit-backdrop-filter: blur(var(--ui-nav-glass-blur, var(--ui-glass-blur))) saturate(var(--ui-glass-saturate));
-                        border-bottom:1px solid var(--ui-border);">
-              <span class="ui-label">顶栏 Nav</span>
-              <button class="ui-btn ui-btn--primary ui-size-sm">按钮</button>
-            </div>
-            <div class="ui-glass" style="position:absolute; top:56px; left:14px; right:14px; padding:var(--ui-space-4);">
-              <div class="ui-label">卡片 Card</div>
-              <input class="ui-input" style="margin-top:8px; min-width:0; width:100%;" placeholder="输入框 Input" />
-            </div>
-            <div class="ui-toast ui-glass" style="position:absolute; right:14px; bottom:14px; transform:none; opacity:1;">
-              <span class="ui-avatar" style="width:24px;height:24px;font-size:11px;">✓</span><span>Toast</span>
-            </div>
-            <span class="ui-tip ui-tip--surface ui-tip--demo" style="position:absolute; left:14px; bottom:52px;">
-              <button class="ui-btn ui-btn--ghost ui-size-sm">Tooltip</button>
-              <span class="bubble">跟随表面 · 可独立调透明度 / 模糊</span>
-            </span>
-          </div>
-          <!-- 控制面板 -->
-          <div style="flex:1; min-width:280px; display:flex; flex-direction:column; gap:var(--ui-space-3);">
-            <div class="ui-label" style="font-weight:700;">独立旋钮（拖动只改对应组件）</div>
-            <label class="ui-label" style="display:flex; align-items:center; gap:var(--ui-space-2);">
-              <span style="min-width:3ch;">顶栏</span>
-              透 <input type="range" data-comp="nav" data-prop="opacity" data-tier="strong" min="0" max="100" value="28" style="flex:1; accent-color:var(--ui-color-brand);" />
-              糊 <input type="range" data-comp="nav" data-prop="blur" min="0" max="40" value="20" style="flex:1; accent-color:var(--ui-color-brand);" />
-            </label>
-            <label class="ui-label" style="display:flex; align-items:center; gap:var(--ui-space-2);">
-              <span style="min-width:3ch;">卡片</span>
-              透 <input type="range" data-comp="card" data-prop="opacity" data-tier="base" min="0" max="100" value="45" style="flex:1; accent-color:var(--ui-color-brand);" />
-              糊 <input type="range" data-comp="card" data-prop="blur" min="0" max="40" value="20" style="flex:1; accent-color:var(--ui-color-brand);" />
-            </label>
-            <label class="ui-label" style="display:flex; align-items:center; gap:var(--ui-space-2);">
-              <span style="min-width:3ch;">输入</span>
-              透 <input type="range" data-comp="input" data-prop="opacity" data-tier="strong" min="0" max="100" value="28" style="flex:1; accent-color:var(--ui-color-brand);" />
-              糊 <input type="range" data-comp="input" data-prop="blur" min="0" max="40" value="20" style="flex:1; accent-color:var(--ui-color-brand);" />
-            </label>
-            <label class="ui-label" style="display:flex; align-items:center; gap:var(--ui-space-2);">
-              <span style="min-width:3ch;">Toast</span>
-              透 <input type="range" data-comp="toast" data-prop="opacity" data-tier="base" min="0" max="100" value="45" style="flex:1; accent-color:var(--ui-color-brand);" />
-              糊 <input type="range" data-comp="toast" data-prop="blur" min="0" max="40" value="20" style="flex:1; accent-color:var(--ui-color-brand);" />
-            </label>
-            <label class="ui-label" style="display:flex; align-items:center; gap:var(--ui-space-2);">
-              <span style="min-width:3ch;">提示</span>
-              透 <input type="range" data-comp="tooltip" data-prop="opacity" data-tier="base" min="0" max="100" value="45" style="flex:1; accent-color:var(--ui-color-brand);" />
-              糊 <input type="range" data-comp="tooltip" data-prop="blur" min="0" max="40" value="20" style="flex:1; accent-color:var(--ui-color-brand);" />
-            </label>
-            <p class="ui-label" style="margin-top:var(--ui-space-2);">旋钮写在 <code style="font-family:var(--ui-font-mono);">:root</code> 即改该类型全部实例；写在单个元素 style 上只改那一个实例。两条通道（透明度 / 模糊）互不影响。</p>
-          </div>
-        </div>
+        <h3>材质策略 — 实心面为主，蒙板层保留毛玻璃</h3>
+        <p class="ui-label">组件默认使用实心面，保证数据密集场景的可读性与性能；仅 Dialog / Drawer 的蒙板层保留 <code style="font-family:var(--ui-font-mono);">blur(6px)</code>，用于模态弹出时收拢视觉焦点。如需关闭蒙板层模糊，传 <code style="font-family:var(--ui-font-mono);">glass={false}</code> 或在祖先元素加 <code style="font-family:var(--ui-font-mono);">data-glass="off"</code>。</p>
       </div>
     </div>
   </section>
@@ -186,7 +103,7 @@ export const homeSections = /* html */ `
 `;
 
 /**
- * 首页交互绑定（每次渲染首页后调用）：换肤色板、毛玻璃全局旋钮、逐组件独立玻璃旋钮。
+ * 首页交互绑定（每次渲染首页后调用）：换肤色板。
  * 仅在传入作用域内查询元素，避免重复绑定。
  */
 export function initHome(scope: HTMLElement): void {
@@ -218,49 +135,4 @@ export function initHome(scope: HTMLElement): void {
       );
   }
 
-  // 毛玻璃全局旋钮：滑块显示“透明度”，写入时反转为 CSS 不透明度
-  const glassOp = scope.querySelector<HTMLInputElement>('#glassOp');
-  const glassBlur = scope.querySelector<HTMLInputElement>('#glassBlur');
-  glassOp?.addEventListener('input', () => {
-    const transparency = Number(glassOp.value);
-    html.style.setProperty('--ui-glass-opacity', 100 - transparency + '%');
-    const out = scope.querySelector('#glassOpVal');
-    if (out) out.textContent = transparency + '%';
-  });
-  glassBlur?.addEventListener('input', () => {
-    html.style.setProperty('--ui-glass-blur', glassBlur.value + 'px');
-    const out = scope.querySelector('#glassBlurVal');
-    if (out) out.textContent = glassBlur.value + 'px';
-  });
-
-  // 逐组件独立玻璃控制：透明度滑块显示“透明度”，写入时反转为不透明度
-  const setCompGlass = (comp: string, prop: string, val: number) => {
-    if (prop === 'opacity') {
-      html.style.setProperty(`--ui-${comp}-glass-opacity`, 100 - val + '%');
-    } else {
-      html.style.setProperty(`--ui-${comp}-glass-blur`, val + 'px');
-    }
-  };
-  scope.querySelectorAll<HTMLInputElement>('[data-comp]').forEach((slider) => {
-    const comp = slider.dataset.comp!;
-    const prop = slider.dataset.prop!;
-    const tier = slider.dataset.tier!;
-    let init: number;
-    if (prop === 'opacity') {
-      const op = parseFloat(
-        getComputedStyle(html).getPropertyValue(
-          tier === 'strong' ? '--ui-glass-opacity-strong' : '--ui-glass-opacity',
-        ),
-      );
-      init = Math.round(100 - op);
-    } else {
-      init = parseFloat(
-        getComputedStyle(html).getPropertyValue('--ui-glass-blur'),
-      );
-    }
-    slider.value = String(init);
-    slider.addEventListener('input', () =>
-      setCompGlass(comp, prop, Number(slider.value)),
-    );
-  });
 }

@@ -1,5 +1,5 @@
 /* Playground 外壳样式（仅 pg- / site- / nav- 前缀，不与组件库的 ui-* 冲突）。
-   组件的视觉全部来自 uni-ui/theme.css（macOS 毛玻璃设计系统），这里只负责站点框架。 */
+   组件的视觉全部来自 uni-ui/theme.css（macOS 风格实心面设计系统），这里只负责站点框架。 */
 
 /* 明暗主题跟随 data-theme，控制原生控件（滚动条等）配色 */
 [data-theme='dark'] { color-scheme: dark; }
@@ -113,9 +113,7 @@ html::-webkit-scrollbar-thumb:hover { background: rgb(var(--ui-glass-tint) / 0.4
   overflow-y: auto;
   padding: 12px 10px;
   border-right: 1px solid var(--ui-border);
-  background: rgb(var(--ui-glass-tint) / 0.30);
-  backdrop-filter: blur(var(--ui-glass-blur)) saturate(var(--ui-glass-saturate));
-  -webkit-backdrop-filter: blur(var(--ui-glass-blur)) saturate(var(--ui-glass-saturate));
+  background: var(--ui-bg-elevated);
 }
 .pg-group { margin-bottom: 14px; }
 .pg-group-title {
@@ -169,9 +167,7 @@ html::-webkit-scrollbar-thumb:hover { background: rgb(var(--ui-glass-tint) / 0.4
   border: 1px solid var(--ui-border);
   border-radius: var(--ui-radius-lg);
   padding: 16px;
-  background: rgb(var(--ui-glass-tint) / 0.10);
-  backdrop-filter: blur(var(--ui-glass-blur)) saturate(var(--ui-glass-saturate));
-  -webkit-backdrop-filter: blur(var(--ui-glass-blur)) saturate(var(--ui-glass-saturate));
+  background: var(--ui-bg-elevated);
 }
 .pg-stage { min-height: 80px; display: flex; flex-direction: column; gap: 12px; }
 .pg-stage .demo-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
@@ -241,9 +237,7 @@ html::-webkit-scrollbar-thumb:hover { background: rgb(var(--ui-glass-tint) / 0.4
   gap: 4px;
   padding: 4px;
   border-radius: 999px;
-  background: rgb(var(--ui-glass-tint) / 0.72);
-  backdrop-filter: blur(var(--ui-glass-blur)) saturate(var(--ui-glass-saturate));
-  -webkit-backdrop-filter: blur(var(--ui-glass-blur)) saturate(var(--ui-glass-saturate));
+  background: var(--ui-bg-elevated);
   border: 1px solid var(--ui-border);
   box-shadow: 0 6px 20px rgb(0 0 0 / 0.10);
 }

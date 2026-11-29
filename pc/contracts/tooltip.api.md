@@ -21,7 +21,7 @@
 | `disabled` | `boolean` | `false` | — | 禁用提示（不绑定事件、无气泡） |
 | `id` | `string` | 自动生成 | `.bubble` 的 `id` | 用于 trigger 的 `aria-describedby` |
 | `className` / `style` | — | — | 透传到根 `span` | — |
-| `glass` | `boolean` | `true` | 仅 `false` 时输出 `data-glass="off"` | 玻璃材质开关，`false` 回退为不透明实心面（见 token.md §玻璃开关） |
+| `glass` | `boolean` | `true` | 仅 `false` 时输出 `data-glass="off"` | 蒙板层磨砂开关，`false` 移除遮罩模糊（见 token.md §蒙板层磨砂开关） |
 
 ## 插槽
 - **默认插槽**：触发元素（建议为 `<button>`/可聚焦节点），组件会注入 `aria-describedby` 指向气泡 `id`。
@@ -36,7 +36,7 @@
 
 ## 玻璃开关（glass）
 - `glass?: boolean`，默认 `true`：不输出任何属性，渲染结果与引入开关前完全一致。
-- 传 `false` 时根节点输出 `data-glass="off"`，theme.css §4.1 把受影响的玻璃面回退为不透明 `--ui-glass-off-surface`（默认 `--ui-bg-elevated`）并移除 `backdrop-filter`。
+- 传 `false` 时根节点输出 `data-glass="off"`，theme.css §4.1 移除蒙板层的 `backdrop-filter`；组件默认实心面，遮罩保留半透明黑。
 - 本组件受影响部位：默认（`surface`）的 `.bubble`；`variant="invert"` 为不透明反转色，不受影响。
 - 全站关闭用 `<html data-glass="off">`；任意祖先元素加该属性即对其子树生效（逃生阀）。
 

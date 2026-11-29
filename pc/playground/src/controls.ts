@@ -1,5 +1,5 @@
 /**
- * 全局控件：主题明暗、毛玻璃材质、涨跌色约定、信息密度、多品牌换肤。
+ * 全局控件：主题明暗、涨跌色约定、信息密度、多品牌换肤。
  * 这些状态写入 documentElement，跨路由持久生效。
  */
 
@@ -7,22 +7,28 @@
 export function initGlobalControls(): void {
   const html = document.documentElement;
 
-  // 主题明暗：覆盖 data-theme，仅语义令牌变化，组件代码不变
+  // 主题明暗：覆盖 data-theme，仅语义令牌变化，组件代码不变；持久化到 localStorage
+  const THEME_KEY = 'uni-ui:playground-theme';
+  try {
+    const saved = localStorage.getItem(THEME_KEY);
+    if (saved === 'dark' || saved === 'light') {
+      html.dataset.theme = saved;
+      html.style.colorScheme = saved;
+    }
+  } catch {
+    // localStorage 不可用时回退 HTML 默认主题，不影响其余功能
+  }
+
   const themeBtn = document.getElementById('themeBtn');
   themeBtn?.addEventListener('click', () => {
     const next = html.dataset.theme === 'dark' ? 'light' : 'dark';
     html.dataset.theme = next;
     html.style.colorScheme = next;
-  });
-
-  // 毛玻璃材质：data-glass="off" 时 theme.css 把全站半透明面回退为不透明实心面
-  // （同时真正移除 backdrop-filter，不是把 opacity 压到 100%）
-  const glassBtn = document.getElementById('glassBtn');
-  glassBtn?.addEventListener('click', () => {
-    const off = html.dataset.glass !== 'off';
-    if (off) html.dataset.glass = 'off';
-    else delete html.dataset.glass;
-    glassBtn.textContent = '玻璃：' + (off ? '关' : '开');
+    try {
+      localStorage.setItem(THEME_KEY, next);
+    } catch {
+      // 忽略持久化失败，不影响当前会话的切换体验
+    }
   });
 
   // 涨跌色约定：data-mkt=cn(红涨绿跌) / intl(绿涨红跌)

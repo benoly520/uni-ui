@@ -24,7 +24,7 @@ html { font-size: 16px; }
   --ui-text: #1d1d1f;
   --ui-text-muted: #6e6e73;
   --ui-border: rgba(0, 0, 0, 0.08);
-  /* — 毛玻璃材质参数：透明度(%) + 模糊半径(px) 可调 — */
+  /* — 玻璃材质参数（扩展点）：组件默认实心面，仅蒙板层保留模糊 — */
   --ui-glass-tint: 255 255 255;            /* 毛玻璃底色 RGB（亮色浅） */
   --ui-glass-blur: 20px;                   /* 模糊半径 px */
   --ui-glass-saturate: 180%;               /* 饱和度 */
@@ -167,15 +167,12 @@ a { color: var(--ui-color-brand); text-decoration: none; }
 .section-title { font-size: var(--ui-fs-2xl); margin-bottom: var(--ui-space-2); }
 .section-sub { color: var(--ui-text-muted); font-size: var(--ui-fs-lg); max-width: 56ch; }
 
-/* 顶栏：毛玻璃 */
+/* 顶栏：实心面 */
 .nav {
   position: sticky; top: 0; z-index: 50;
   display: flex; align-items: center; justify-content: space-between;
   padding: var(--ui-space-3) var(--ui-space-5);
-  /* 顶栏玻璃：默认走“强面”不透明度；可被 --ui-nav-glass-opacity / --ui-nav-glass-blur 独立覆盖 */
-  background: rgb(var(--ui-glass-tint) / var(--ui-nav-glass-opacity, var(--ui-glass-opacity-strong)));
-  backdrop-filter: blur(var(--ui-nav-glass-blur, var(--ui-glass-blur))) saturate(var(--ui-glass-saturate));
-  -webkit-backdrop-filter: blur(var(--ui-nav-glass-blur, var(--ui-glass-blur))) saturate(var(--ui-glass-saturate));
+  background: var(--ui-bg-elevated);
   border-bottom: 1px solid var(--ui-border);
 }
 .brand { font-family: var(--ui-font-display); font-weight: 800; font-size: var(--ui-fs-lg); letter-spacing: -0.03em; }
@@ -183,26 +180,14 @@ a { color: var(--ui-color-brand); text-decoration: none; }
 .nav-controls { display: flex; gap: var(--ui-space-2); align-items: center; }
 
 /* ============================================================
-   4. 毛玻璃面（ui-glass）— macOS 材质核心
+   4. 卡片面（ui-glass）— 实心表面
    ============================================================ */
 .ui-glass {
-  /* 卡片旋钮：未设 --ui-card-glass-* 时回退全局默认；对话框 / Toast 在下方用自身旋钮覆盖 */
-  --ui-glass-opacity: var(--ui-card-glass-opacity, var(--ui-glass-opacity-default));
-  --ui-glass-blur: var(--ui-card-glass-blur, var(--ui-glass-blur-default));
-  background: rgb(var(--ui-glass-tint) / var(--ui-glass-opacity));
-  backdrop-filter: blur(var(--ui-glass-blur)) saturate(var(--ui-glass-saturate));
-  -webkit-backdrop-filter: blur(var(--ui-glass-blur)) saturate(var(--ui-glass-saturate));
+  background: var(--ui-bg-elevated);
   border: 1px solid var(--ui-border);
   border-radius: var(--ui-radius-lg);
   box-shadow: var(--ui-shadow-2);
 }
-/* 逐组件独立玻璃旋钮：组件在自身作用域把 --ui-glass-opacity/blur 重定义为
-   “组件旋钮 → 全局默认”的回退链。Dialog / Toast 既能跟随全局，又能被
-   --ui-dialog-glass-opacity 之类独立覆盖，且互不干扰。 */
-.ui-dialog { --ui-glass-opacity: var(--ui-dialog-glass-opacity, var(--ui-glass-opacity-default));
-             --ui-glass-blur: var(--ui-dialog-glass-blur, var(--ui-glass-blur-default)); }
-.ui-toast   { --ui-glass-opacity: var(--ui-toast-glass-opacity, var(--ui-glass-opacity-default));
-             --ui-glass-blur: var(--ui-toast-glass-blur, var(--ui-glass-blur-default)); }
 
 /* ============================================================
    5. 组件：Button（ui-btn）
@@ -220,7 +205,7 @@ a { color: var(--ui-color-brand); text-decoration: none; }
 }
 .ui-btn--primary { background: var(--ui-color-brand); color: #fff; box-shadow: var(--ui-shadow-1); }
 .ui-btn--primary:hover { background: var(--ui-color-brand-hover); transform: translateY(-1px); }
-.ui-btn--default { background: rgb(var(--ui-glass-tint) / var(--ui-btn-glass-opacity, var(--ui-glass-opacity-strong))); color: var(--ui-text); border-color: var(--ui-border); }
+.ui-btn--default { background: var(--ui-bg-elevated); color: var(--ui-text); border-color: var(--ui-border); }
 .ui-btn--default:hover { background: var(--ui-bg-elevated); transform: translateY(-1px); }
 .ui-btn--ghost { background: transparent; color: var(--ui-text); }
 .ui-btn--ghost:hover { background: var(--ui-color-brand-soft); }
@@ -254,7 +239,7 @@ a { color: var(--ui-color-brand); text-decoration: none; }
 .ui-input {
   font-family: var(--ui-font-body); font-size: var(--ui-fs-control); color: var(--ui-text);
   height: var(--ui-control-h); padding: 0 var(--ui-pad-x);
-  background: rgb(var(--ui-glass-tint) / var(--ui-input-glass-opacity, var(--ui-glass-opacity-strong))); border: 1px solid var(--ui-border);
+  background: var(--ui-bg-elevated); border: 1px solid var(--ui-border);
   border-radius: var(--ui-radius-md); min-width: 240px;
   transition: border-color var(--ui-dur-fast) ease, box-shadow var(--ui-dur-fast) ease;
 }
@@ -262,7 +247,7 @@ a { color: var(--ui-color-brand); text-decoration: none; }
 .ui-input::placeholder { color: var(--ui-text-muted); }
 .ui-input--error { border-color: var(--ui-color-danger); box-shadow: 0 0 0 3px rgba(229,72,77,0.14); }
 
-/* Switch — macOS 毛玻璃 toggle（尺寸跟随 scale：track 高=控件高，宽=1.7×高，thumb=高−6，位移=0.7×高） */
+/* Switch — macOS 风格 toggle（尺寸跟随 scale：track 高=控件高，宽=1.7×高，thumb=高−6，位移=0.7×高） */
 .ui-switch { position: relative; width: calc(var(--ui-control-h) * 1.7); height: var(--ui-control-h); border-radius: var(--ui-radius-pill);
   background: var(--ui-border); border: none; cursor: pointer; transition: background var(--ui-dur-fast) var(--ui-ease); }
 .ui-switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: calc(var(--ui-control-h) - 6px); height: calc(var(--ui-control-h) - 6px);
@@ -294,9 +279,7 @@ a { color: var(--ui-color-brand); text-decoration: none; }
 .ui-tabs-scroll::-webkit-scrollbar { display: none; }
 .ui-tabs-arrow { position: absolute; top: 0; bottom: 0; width: 34px; display: none; align-items: center;
   border: none; cursor: pointer; z-index: 2; color: var(--ui-text); padding: 0;
-  background: rgb(var(--ui-glass-tint) / 0.82);
-  backdrop-filter: blur(10px) saturate(var(--ui-glass-saturate));
-  -webkit-backdrop-filter: blur(10px) saturate(var(--ui-glass-saturate)); }
+  background: var(--ui-bg-elevated); }
 .ui-tabs-arrow.is-visible { display: flex; }
 .ui-tabs-arrow:hover { color: var(--ui-color-brand); }
 .ui-tabs-arrow::before { content: ""; width: 9px; height: 9px; border-right: 2px solid currentColor; border-top: 2px solid currentColor; }
@@ -312,7 +295,7 @@ a { color: var(--ui-color-brand); text-decoration: none; }
 .ui-tabpanel { margin-top: var(--ui-space-3); padding: var(--ui-space-4); border: 1px solid var(--ui-border); border-radius: var(--ui-radius-md); color: var(--ui-text-muted); font-size: var(--ui-fs-sm); }
 .ui-tabpanel[hidden] { display: none; }
 
-/* Tooltip — 默认跟随主题表面（.ui-tip--surface，毛玻璃）；variant="invert" 时不写该类，走下方反转色 */
+/* Tooltip — 默认跟随主题表面（.ui-tip--surface，实心）；variant="invert" 时不写该类，走下方反转色 */
 .ui-tip { position: relative; display: inline-flex; }
 .ui-tip .bubble { position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%) translateY(4px);
   /* 反转色（仅 variant="invert"）：用「文字色 / 背景色」对调 —— 浅色黑底白字、暗色白底黑字 */
@@ -322,14 +305,11 @@ a { color: var(--ui-color-brand); text-decoration: none; }
   z-index: 120;
   transition: opacity var(--ui-dur-fast) ease, transform var(--ui-dur-fast) var(--ui-ease); }
 .ui-tip:hover .bubble { opacity: 1; transform: translateX(-50%) translateY(0); }
-/* 默认态（跟随表面 + 毛玻璃）：纳入逐组件玻璃旋钮 --ui-tooltip-glass-opacity / --ui-tooltip-glass-blur；
-   回退到全局默认 --ui-glass-opacity / --ui-glass-blur（不同名，无自引用循环）。 */
+/* 默认态（跟随表面）：实心面 */
 .ui-tip.ui-tip--surface .bubble {
-  background: rgb(var(--ui-glass-tint) / var(--ui-tooltip-glass-opacity, var(--ui-glass-opacity)));
-  color: var(--ui-text); border: 1px solid var(--ui-border);
-  backdrop-filter: blur(var(--ui-tooltip-glass-blur, var(--ui-glass-blur))) saturate(var(--ui-glass-saturate));
-  -webkit-backdrop-filter: blur(var(--ui-tooltip-glass-blur, var(--ui-glass-blur))) saturate(var(--ui-glass-saturate)); }
-/* 演示用：强制气泡常显，便于实时观察透明度 / 模糊旋钮（不影响真实 hover 行为） */
+  background: var(--ui-bg-elevated);
+  color: var(--ui-text); border: 1px solid var(--ui-border); }
+/* 演示用：强制气泡常显（不影响真实 hover 行为） */
 .ui-tip.ui-tip--demo .bubble { opacity: 1; transform: translateX(-50%) translateY(0); }
 /* 受控/键盘显示（a11y：is-open 由 JS 切换，focus-within 覆盖键盘聚焦） */
 .ui-tip.is-open .bubble,
@@ -364,19 +344,19 @@ a { color: var(--ui-color-brand); text-decoration: none; }
 .ui-stat .delta.ui-num--up::before { border-bottom: 6px solid var(--ui-color-up); }
 .ui-stat .delta.ui-num--down::before { border-top: 6px solid var(--ui-color-down); }
 
-/* Data Table — 毛玻璃容器 + 横向滚动；紧凑密度（金融默认） */
+/* Data Table — 实心容器 + 横向滚动；紧凑密度（金融默认） */
 .ui-table { overflow-x: auto; border: 1px solid var(--ui-border); border-radius: var(--ui-radius-md);
-  background: rgb(var(--ui-glass-tint) / var(--ui-glass-opacity-strong)); }
+  background: var(--ui-bg-elevated); }
 .ui-table table { width: 100%; border-collapse: collapse; font-size: var(--ui-fs-sm); }
 .ui-table th, .ui-table td { padding: var(--ui-space-3); text-align: left; border-bottom: 1px solid var(--ui-border); white-space: nowrap; }
 .ui-table thead th { position: sticky; top: 0;
-  background: rgb(var(--ui-glass-tint) / 0.92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  background: var(--ui-bg-elevated);
   color: var(--ui-text-muted); font-weight: 600; cursor: pointer; user-select: none; }
 .ui-table thead th:hover { color: var(--ui-text); }
 .ui-table thead th .arrow { opacity: 0; margin-left: 4px; font-size: 0.7em; }
 .ui-table thead th.is-sorted .arrow { opacity: 1; color: var(--ui-color-brand); }
 .ui-table tbody tr:last-child td { border-bottom: none; }
-.ui-table tbody tr:hover { background: rgb(var(--ui-glass-tint) / 0.40); }
+.ui-table tbody tr:hover { background: var(--ui-bg); }
 .ui-table th[data-num], .ui-table td[data-num] { text-align: right; font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
 .ui-table--compact th, .ui-table--compact td { padding: 5px 12px; }   /* 紧凑密度：投研信息密度 */
 .ui-table--comfortable th, .ui-table--comfortable td { padding: var(--ui-space-4); }
@@ -412,8 +392,7 @@ a { color: var(--ui-color-brand); text-decoration: none; }
   backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); opacity: 0; pointer-events: none; transition: opacity var(--ui-dur-base) var(--ui-ease); }
 .ui-drawer-overlay.show { opacity: 1; pointer-events: auto; }
 .ui-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(420px, 92vw); z-index: 96;
-  background: rgb(var(--ui-glass-tint) / var(--ui-glass-opacity-strong));
-  backdrop-filter: blur(var(--ui-glass-blur)) saturate(var(--ui-glass-saturate)); -webkit-backdrop-filter: blur(var(--ui-glass-blur)) saturate(var(--ui-glass-saturate));
+  background: var(--ui-bg-elevated);
   border-left: 1px solid var(--ui-border); box-shadow: var(--ui-shadow-3);
   transform: translateX(100%); transition: transform var(--ui-dur-base) var(--ui-ease); display: flex; flex-direction: column; }
 .ui-drawer-overlay.show .ui-drawer { transform: translateX(0); }
@@ -429,14 +408,14 @@ a { color: var(--ui-color-brand); text-decoration: none; }
 .ui-select { position: relative; min-width: 200px; }
 .ui-select-trigger { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--ui-space-2); min-width: 0;
   height: var(--ui-control-h); padding: 0 var(--ui-pad-x); font-family: var(--ui-font-body); font-size: var(--ui-fs-control); color: var(--ui-text);
-  background: rgb(var(--ui-glass-tint) / var(--ui-input-glass-opacity, var(--ui-glass-opacity-strong))); border: 1px solid var(--ui-border);
+  background: var(--ui-bg-elevated); border: 1px solid var(--ui-border);
   border-radius: var(--ui-radius-md); cursor: pointer; text-align: left; }
 .ui-select-trigger[aria-expanded="true"] { border-color: var(--ui-color-brand); box-shadow: 0 0 0 3px var(--ui-color-brand-soft); }
 .ui-select-trigger .caret { transition: transform var(--ui-dur-fast) var(--ui-ease); color: var(--ui-text-muted); }
 .ui-select.open .ui-select-trigger .caret { transform: rotate(180deg); }
 .ui-select-menu { position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 20; display: none; max-height: 260px; overflow-y: auto;
-  padding: var(--ui-space-2); background: rgb(var(--ui-glass-tint) / 0.96); border: 1px solid var(--ui-border); border-radius: var(--ui-radius-md);
-  box-shadow: var(--ui-shadow-3); backdrop-filter: blur(18px) saturate(var(--ui-glass-saturate)); -webkit-backdrop-filter: blur(18px) saturate(var(--ui-glass-saturate)); }
+  padding: var(--ui-space-2); background: var(--ui-bg-elevated); border: 1px solid var(--ui-border); border-radius: var(--ui-radius-md);
+  box-shadow: var(--ui-shadow-3); }
 .ui-select.open { z-index: 30; }
 .ui-select.open .ui-select-menu { display: block; }
 /* 选中值超长省略：value 包一层 span（flex 容器上 text-overflow 不生效） */
@@ -456,12 +435,11 @@ a { color: var(--ui-color-brand); text-decoration: none; }
 /* Search — 全局搜（带联想下拉），搜股票/基金/研报（P1） */
 .ui-search { position: relative; min-width: 240px; }
 .ui-search-input { width: 100%; height: var(--ui-control-h); padding: 0 var(--ui-pad-x) 0 calc(var(--ui-pad-x) + 22px); font-size: var(--ui-fs-control); color: var(--ui-text);
-  background: rgb(var(--ui-glass-tint) / var(--ui-input-glass-opacity, var(--ui-glass-opacity-strong))); border: 1px solid var(--ui-border); border-radius: var(--ui-radius-pill); }
+  background: var(--ui-bg-elevated); border: 1px solid var(--ui-border); border-radius: var(--ui-radius-pill); }
 .ui-search-input:focus { outline: none; border-color: var(--ui-color-brand); box-shadow: 0 0 0 3px var(--ui-color-brand-soft); }
 .ui-search .ico { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: var(--ui-text-muted); pointer-events: none; }
 .ui-search-suggest { position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 20; display: none; padding: var(--ui-space-2);
-  background: rgb(var(--ui-glass-tint) / 0.96); border: 1px solid var(--ui-border); border-radius: var(--ui-radius-md); box-shadow: var(--ui-shadow-3);
-  backdrop-filter: blur(18px) saturate(var(--ui-glass-saturate)); -webkit-backdrop-filter: blur(18px) saturate(var(--ui-glass-saturate)); }
+  background: var(--ui-bg-elevated); border: 1px solid var(--ui-border); border-radius: var(--ui-radius-md); box-shadow: var(--ui-shadow-3); }
 .ui-search.open .ui-search-suggest { display: block; }
 .ui-search-suggest .opt { display: flex; justify-content: space-between; gap: var(--ui-space-2); padding: 6px var(--ui-space-3); border-radius: var(--ui-radius-sm); cursor: pointer; font-size: var(--ui-fs-control); }
 .ui-search-suggest .opt:hover, .ui-search-suggest .opt.active { background: var(--ui-color-brand-soft); }
@@ -480,7 +458,7 @@ a { color: var(--ui-color-brand); text-decoration: none; }
 /* Pagination — 翻页（P1） */
 .ui-pagination { display: inline-flex; align-items: center; gap: 4px; }
 .ui-pagination button { min-width: 32px; height: var(--ui-control-h-sm); padding: 0 var(--ui-space-2); border-radius: var(--ui-radius-sm); font-size: var(--ui-fs-control);
-  border: 1px solid var(--ui-border); background: rgb(var(--ui-glass-tint) / var(--ui-glass-opacity-strong)); color: var(--ui-text); cursor: pointer; }
+  border: 1px solid var(--ui-border); background: var(--ui-bg-elevated); color: var(--ui-text); cursor: pointer; }
 .ui-pagination button.is-active { background: var(--ui-color-brand); color: #fff; border-color: var(--ui-color-brand); }
 .ui-pagination button:disabled { opacity: 0.4; cursor: not-allowed; }
 
@@ -495,7 +473,7 @@ a { color: var(--ui-color-brand); text-decoration: none; }
 .ui-message { position: fixed; top: var(--ui-space-4); left: 50%; transform: translate(-50%, -140%); z-index: 110; opacity: 0;
   display: flex; gap: var(--ui-space-3); align-items: center; min-width: 240px; max-width: 90vw; padding: var(--ui-space-3) var(--ui-space-4); font-size: var(--ui-fs-sm);
   border-radius: var(--ui-radius-md); border: 1px solid var(--ui-border); box-shadow: var(--ui-shadow-3);
-  background: rgb(var(--ui-glass-tint) / var(--ui-glass-opacity-strong)); backdrop-filter: blur(var(--ui-glass-blur)) saturate(var(--ui-glass-saturate)); -webkit-backdrop-filter: blur(var(--ui-glass-blur)) saturate(var(--ui-glass-saturate));
+  background: var(--ui-bg-elevated);
   transition: transform var(--ui-dur-base) var(--ui-ease), opacity var(--ui-dur-base) var(--ui-ease); }
 .ui-message.show { transform: translate(-50%, 0); opacity: 1; }
 .ui-message .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--ui-color-brand); }
@@ -567,7 +545,7 @@ input[type="range"] { width: 100%; min-width: 0; }
 .ui-vtable-head { position: sticky; top: 0; z-index: 3; display: grid; grid-template-columns: 1.6fr 0.9fr 0.9fr 0.8fr 0.9fr 1fr; background: var(--ui-bg-elevated); box-shadow: inset 0 -1px 0 var(--ui-border); font-weight: 700; }
 .ui-vtable-row { position: absolute; left: 0; right: 0; display: grid; grid-template-columns: 1.6fr 0.9fr 0.9fr 0.8fr 0.9fr 1fr; height: 33px; box-sizing: border-box; will-change: transform; }
 .ui-vtable-head > span, .ui-vtable-row > span { padding: 0 12px; line-height: 33px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-bottom: 1px solid var(--ui-border); }
-.ui-vtable-row:hover { background: rgb(var(--ui-glass-tint) / 0.40); }
+.ui-vtable-row:hover { background: var(--ui-bg); }
 .ui-vtable-row .sticky-col, .ui-vtable-head .sticky-col { position: sticky; left: 0; background: var(--ui-bg-elevated); z-index: 1; }
 .ui-vtable-head .sticky-col { z-index: 4; }
 .ui-vtable-row [data-num] { text-align: right; font-variant-numeric: tabular-nums; }
@@ -721,70 +699,11 @@ input[type="range"] { width: 100%; min-width: 0; }
 .ui-contextmenu-target { border: 1px dashed var(--ui-border); border-radius: var(--ui-radius-md); padding: var(--ui-space-4); color: var(--ui-text-muted); font-size: 13px; text-align: center; }
 
 /* ============================================================
-   4.1 玻璃开关（data-glass="off"）— 逐组件 / 全站按需关闭磨砂
-   编号沿用 §4 主题层（contracts/token.md 与 docs/USAGE.md 均引用「§4.1」），
-   但物理位置置于文件末尾，原因见下方「位置约束」。
-   用法：
-     · 组件级：<Dialog glass={false}> → 组件根输出 data-glass="off"
-     · 全站：<html data-glass="off">
-     · 逃生舱：任意祖先元素加 data-glass="off"，即对其子树生效
-   回退策略：半透明 tint 面 → 不透明 --ui-glass-off-surface；backdrop-filter 显式置 none
-   （只把 opacity 压到 100% 会让模糊视觉消失但合成层开销仍在）。遮罩层只去模糊、
-   保留半透明黑（压暗背景是遮罩语义，不属材质）。未标注 data-glass 时零样式影响。
-   ⚠ 位置约束：本段**必须留在文件最末尾**。它与暗色 / 换肤规则（如
-   [data-theme="dark"] .ui-dialog）同为 0,2,0 特异性，同特异性由源码顺序决胜，
-   排在末尾才能保证暗色场景下关闭同样生效。
+   4.1 蒙板层磨砂开关（data-glass="off"）— 按需关闭遮罩模糊
+   组件默认均为实心面，仅 Dialog / Drawer 的蒙板层保留毛玻璃。
+   用法：<html data-glass="off"> 或任意祖先元素加该属性（对子树生效）。
+   遮罩只去模糊、保留半透明黑（压暗背景是遮罩语义，不属材质）。
    ============================================================ */
-:root {
-  /* 关闭磨砂后的实心面（可覆盖成任意不透明色）；active 面用于 hover 保持反馈 */
-  --ui-glass-off-surface: var(--ui-bg-elevated);
-  --ui-glass-off-surface-active: var(--ui-bg);
-}
-
-/* ① 玻璃浮层 / 半透明底：统一压成实心面，并真正移除背景模糊 */
-[data-glass="off"].ui-glass,
-[data-glass="off"] .ui-glass,
-[data-glass="off"].ui-drawer,
-[data-glass="off"] .ui-drawer,
-[data-glass="off"].ui-select-menu,
-[data-glass="off"] .ui-select-menu,
-[data-glass="off"].ui-search-suggest,
-[data-glass="off"] .ui-search-suggest,
-[data-glass="off"].ui-message,
-[data-glass="off"] .ui-message,
-[data-glass="off"].ui-tabs-arrow,
-[data-glass="off"] .ui-tabs-arrow,
-[data-glass="off"].ui-table,
-[data-glass="off"] .ui-table,
-[data-glass="off"] .ui-table thead th,
-[data-glass="off"].ui-select-trigger,
-[data-glass="off"] .ui-select-trigger,
-[data-glass="off"].ui-search-input,
-[data-glass="off"] .ui-search-input,
-[data-glass="off"].ui-input,
-[data-glass="off"] .ui-input,
-[data-glass="off"].ui-btn--default,
-[data-glass="off"] .ui-btn--default,
-[data-glass="off"].ui-pagination button,
-[data-glass="off"] .ui-pagination button,
-[data-glass="off"].ui-tip.ui-tip--surface .bubble,
-[data-glass="off"] .ui-tip.ui-tip--surface .bubble,
-[data-glass="off"].nav,
-[data-glass="off"] .nav {
-  background: var(--ui-glass-off-surface);
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-}
-
-/* ② hover 面：实心底上仍需可辨识的交互反馈（原 tint/0.40 半透明白在同色底上会消失） */
-[data-glass="off"].ui-btn--default:hover,
-[data-glass="off"] .ui-btn--default:hover,
-[data-glass="off"] .ui-table tbody tr:hover,
-[data-glass="off"] .ui-vtable-row:hover {
-  background: var(--ui-glass-off-surface-active);
-}
-
-/* ③ 遮罩：只移除背景模糊，保留半透明黑（遮罩本质是压暗背景，不是材质） */
 [data-glass="off"].ui-overlay,
 [data-glass="off"] .ui-overlay,
 [data-glass="off"].ui-drawer-overlay,

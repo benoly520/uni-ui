@@ -206,7 +206,7 @@ export const plainDocs: Record<string, PlainCase[]> = {
     },
     {
       title: '玻璃开关（glass）',
-      desc: 'glass 默认 true 保持磨砂观感；传 false 时组件根节点输出 data-glass="off"，theme.css 把半透明面回退为不透明实心面并真移除 backdrop-filter（不是把透明度压到 100%）。左为默认，右为关闭。',
+      desc: '组件默认实心面；传 false 时根节点输出 data-glass="off"，theme.css 移除蒙板层的 backdrop-filter（真移除合成层，不是把透明度压到 100%）。左为默认，右为关闭。',
       code: `<Button variant="default">默认：磨砂</Button>\n<Button variant="default" glass={false}>关闭：实心</Button>`,
       Comp: () => (
         <div class="demo-row">
@@ -385,7 +385,7 @@ export const plainDocs: Record<string, PlainCase[]> = {
     },
     {
       title: '玻璃开关（glass）',
-      desc: 'glass 默认 true 保持磨砂观感；传 false 时组件根节点输出 data-glass="off"，theme.css 把半透明面回退为不透明实心面并真移除 backdrop-filter（不是把透明度压到 100%）。左为默认，右为关闭。',
+      desc: '组件默认实心面；传 false 时根节点输出 data-glass="off"，theme.css 移除蒙板层的 backdrop-filter（真移除合成层，不是把透明度压到 100%）。左为默认，右为关闭。',
       code: `<Input placeholder="默认：磨砂" />\n<Input placeholder="关闭：实心" glass={false} />`,
       Comp: () => (
         <div class="demo-row">
@@ -478,7 +478,7 @@ export const plainDocs: Record<string, PlainCase[]> = {
     },
     {
       title: '玻璃开关（glass）',
-      desc: 'glass 默认 true 保持磨砂观感；传 false 时组件根节点输出 data-glass="off"，theme.css 把半透明面回退为不透明实心面并真移除 backdrop-filter（不是把透明度压到 100%）。左为默认，右为关闭。',
+      desc: '组件默认实心面；传 false 时根节点输出 data-glass="off"，theme.css 移除蒙板层的 backdrop-filter（真移除合成层，不是把透明度压到 100%）。左为默认，右为关闭。',
       code: `<Select options={options} placeholder="默认：磨砂" />\n<Select options={options} placeholder="关闭：实心" glass={false} />`,
       Comp: () => (
         <div class="demo-row">
@@ -606,7 +606,7 @@ export const plainDocs: Record<string, PlainCase[]> = {
     },
     {
       title: '玻璃开关（glass）',
-      desc: 'glass 默认 true 保持磨砂观感；传 false 时组件根节点输出 data-glass="off"，theme.css 把半透明面回退为不透明实心面并真移除 backdrop-filter（不是把透明度压到 100%）。左为默认，右为关闭。',
+      desc: '组件默认实心面；传 false 时根节点输出 data-glass="off"，theme.css 移除蒙板层的 backdrop-filter（真移除合成层，不是把透明度压到 100%）。左为默认，右为关闭。',
       code: `<DatePicker defaultValue="2026-01-01" />\n<DatePicker defaultValue="2026-01-01" glass={false} />`,
       Comp: () => (
         <div class="demo-row">
@@ -721,7 +721,7 @@ export const plainDocs: Record<string, PlainCase[]> = {
     },
     {
       title: '玻璃开关（glass）',
-      desc: 'glass 默认 true 保持磨砂观感；传 false 时组件根节点输出 data-glass="off"，theme.css 把半透明面回退为不透明实心面并真移除 backdrop-filter（不是把透明度压到 100%）。左为默认，右为关闭。',
+      desc: '组件默认实心面；传 false 时根节点输出 data-glass="off"，theme.css 移除蒙板层的 backdrop-filter（真移除合成层，不是把透明度压到 100%）。左为默认，右为关闭。',
       code: `<Search options={options} placeholder="默认：磨砂" />\n<Search options={options} placeholder="关闭：实心" glass={false} />`,
       Comp: () => (
         <div class="demo-row">
@@ -892,7 +892,7 @@ export const plainDocs: Record<string, PlainCase[]> = {
     },
     {
       title: '玻璃开关（glass）',
-      desc: 'glass 默认 true 保持磨砂观感；传 false 时组件根节点输出 data-glass="off"，theme.css 把半透明面回退为不透明实心面并真移除 backdrop-filter（不是把透明度压到 100%）。左为默认，右为关闭。',
+      desc: '组件默认实心面；传 false 时根节点输出 data-glass="off"，theme.css 移除蒙板层的 backdrop-filter（真移除合成层，不是把透明度压到 100%）。左为默认，右为关闭。',
       code: `<Tabs items={items} defaultValue="on-a" />\n<Tabs items={items} defaultValue="on-a" glass={false} />`,
       Comp: () => (
         <div class="demo-row">
@@ -1032,7 +1032,7 @@ export const plainDocs: Record<string, PlainCase[]> = {
     },
     {
       title: '玻璃开关（glass）',
-      desc: 'glass 默认 true 保持磨砂观感；传 false 时组件根节点输出 data-glass="off"，theme.css 把半透明面回退为不透明实心面并真移除 backdrop-filter（不是把透明度压到 100%）。左为默认，右为关闭。',
+      desc: '组件默认实心面；传 false 时根节点输出 data-glass="off"，theme.css 移除蒙板层的 backdrop-filter（真移除合成层，不是把透明度压到 100%）。左为默认，右为关闭。',
       code: `<Pagination total={240} pageSize={10} defaultPage={3} />\n<Pagination total={240} pageSize={10} defaultPage={3} glass={false} />`,
       Comp: () => (
         <div class="demo-row">
@@ -1081,7 +1081,7 @@ export const plainDocs: Record<string, PlainCase[]> = {
     },
     {
       title: '玻璃开关（glass）',
-      desc: 'glass 默认 true 保持磨砂观感；传 false 时组件根节点输出 data-glass="off"，theme.css 把半透明面回退为不透明实心面并真移除 backdrop-filter（不是把透明度压到 100%）。',
+      desc: '组件默认实心面；传 false 时根节点输出 data-glass="off"，theme.css 移除蒙板层的 backdrop-filter（真移除合成层，不是把透明度压到 100%）。',
       code: `<Tooltip content="默认：磨砂气泡"><Button>悬停：磨砂</Button></Tooltip>\n<Tooltip content="关闭：实心气泡" variant="surface" glass={false}><Button variant="outline">悬停：实心</Button></Tooltip>`,
       Comp: () => (
         <div class="demo-row">
@@ -1194,7 +1194,7 @@ export const plainDocs: Record<string, PlainCase[]> = {
     },
     {
       title: '玻璃开关（glass）',
-      desc: 'glass 默认 true 保持磨砂观感；传 false 时组件根节点输出 data-glass="off"，theme.css 把半透明面回退为不透明实心面并真移除 backdrop-filter（不是把透明度压到 100%）。',
+      desc: '组件默认实心面；传 false 时根节点输出 data-glass="off"，theme.css 移除蒙板层的 backdrop-filter（真移除合成层，不是把透明度压到 100%）。',
       code: `const a = signal(false);\nconst b = signal(false);\n<Button onClick={() => a.set(true)}>默认：磨砂</Button>\n<Button variant="outline" onClick={() => b.set(true)}>关闭：实心</Button>\n<Dialog open={a()} onOpenChange={(v) => a.set(v)} title="磨砂面板">面板走 backdrop-filter。</Dialog>\n<Dialog open={b()} onOpenChange={(v) => b.set(v)} title="实心面板" glass={false}>背景不透明。</Dialog>`,
       Comp: () => {
         const a = signal(false);
@@ -1260,7 +1260,7 @@ export const plainDocs: Record<string, PlainCase[]> = {
     },
     {
       title: '玻璃开关（glass）',
-      desc: 'glass 默认 true 保持磨砂观感；传 false 时组件根节点输出 data-glass="off"，theme.css 把半透明面回退为不透明实心面并真移除 backdrop-filter（不是把透明度压到 100%）。',
+      desc: '组件默认实心面；传 false 时根节点输出 data-glass="off"，theme.css 移除蒙板层的 backdrop-filter（真移除合成层，不是把透明度压到 100%）。',
       code: `const a = signal(false);\nconst b = signal(false);\n<Button onClick={() => a.set(true)}>默认：磨砂</Button>\n<Button variant="outline" onClick={() => b.set(true)}>关闭：实心</Button>\n<Drawer open={a()} onOpenChange={(v) => a.set(v)} title="磨砂抽屉">面板走 backdrop-filter。</Drawer>\n<Drawer open={b()} onOpenChange={(v) => b.set(v)} title="实心抽屉" glass={false}>背景不透明。</Drawer>`,
       Comp: () => {
         const a = signal(false);
@@ -1455,7 +1455,7 @@ export const plainDocs: Record<string, PlainCase[]> = {
     },
     {
       title: '玻璃开关（glass）',
-      desc: 'glass 默认 true 保持磨砂观感；传 false 时组件根节点输出 data-glass="off"，theme.css 把半透明面回退为不透明实心面并真移除 backdrop-filter（不是把透明度压到 100%）。左为默认，右为关闭。',
+      desc: '组件默认实心面；传 false 时根节点输出 data-glass="off"，theme.css 移除蒙板层的 backdrop-filter（真移除合成层，不是把透明度压到 100%）。左为默认，右为关闭。',
       code: `<DataTable columns={columns} data={data} compact />\n<DataTable columns={columns} data={data} compact glass={false} />`,
       Comp: () => (
         <div class="demo-row">
@@ -1544,7 +1544,7 @@ export const plainDocs: Record<string, PlainCase[]> = {
     },
     {
       title: '玻璃开关（glass）',
-      desc: 'glass 默认 true 保持磨砂观感；传 false 时组件根节点输出 data-glass="off"，theme.css 把半透明面回退为不透明实心面并真移除 backdrop-filter（不是把透明度压到 100%）。',
+      desc: '组件默认实心面；传 false 时根节点输出 data-glass="off"，theme.css 移除蒙板层的 backdrop-filter（真移除合成层，不是把透明度压到 100%）。',
       code: `toast('默认：磨砂');\ntoast('关闭：实心', { glass: false });`,
       Comp: () => (
         <div class="demo-row">
@@ -1579,7 +1579,7 @@ export const plainDocs: Record<string, PlainCase[]> = {
     },
     {
       title: '玻璃开关（glass）',
-      desc: 'glass 默认 true 保持磨砂观感；传 false 时组件根节点输出 data-glass="off"，theme.css 把半透明面回退为不透明实心面并真移除 backdrop-filter（不是把透明度压到 100%）。',
+      desc: '组件默认实心面；传 false 时根节点输出 data-glass="off"，theme.css 移除蒙板层的 backdrop-filter（真移除合成层，不是把透明度压到 100%）。',
       code: `showMessage('默认：磨砂', 'success');\nshowMessage('关闭：实心', 'success', 2600, false);`,
       Comp: () => (
         <div class="demo-row">
@@ -1646,7 +1646,7 @@ export const plainDocs: Record<string, PlainCase[]> = {
     },
     {
       title: '玻璃开关（glass）',
-      desc: 'glass 默认 true 保持磨砂观感；传 false 时组件根节点输出 data-glass="off"，theme.css 把半透明面回退为不透明实心面并真移除 backdrop-filter（不是把透明度压到 100%）。',
+      desc: '组件默认实心面；传 false 时根节点输出 data-glass="off"，theme.css 移除蒙板层的 backdrop-filter（真移除合成层，不是把透明度压到 100%）。',
       code: `<Form fields={fields} idPrefix="glass-on" />\n<Form fields={fields} idPrefix="glass-off" glass={false} />`,
       Comp: () => {
         const fields = [
@@ -1739,7 +1739,7 @@ export const plainDocs: Record<string, PlainCase[]> = {
     },
     {
       title: '玻璃开关（glass）',
-      desc: 'glass 默认 true 保持磨砂观感；传 false 时组件根节点输出 data-glass="off"，theme.css 把半透明面回退为不透明实心面并真移除 backdrop-filter（不是把透明度压到 100%）。左为默认，右为关闭。',
+      desc: '组件默认实心面；传 false 时根节点输出 data-glass="off"，theme.css 移除蒙板层的 backdrop-filter（真移除合成层，不是把透明度压到 100%）。左为默认，右为关闭。',
       code: `<VirtualTable rows={rows} columns={columns} />\n<VirtualTable rows={rows} columns={columns} glass={false} />`,
       Comp: () => {
         const cols = [

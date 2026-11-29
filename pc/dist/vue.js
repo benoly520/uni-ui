@@ -394,7 +394,7 @@ const _sfc_main$r = /* @__PURE__ */ defineComponent({
         if (onDoc) document.removeEventListener("mousedown", onDoc);
         if (onKey) document.removeEventListener("keydown", onKey);
       }
-    });
+    }, { immediate: true });
     watch(
       () => [isOpen.value, pos.value, props.items],
       () => {
@@ -404,7 +404,7 @@ const _sfc_main$r = /* @__PURE__ */ defineComponent({
         let py = pos.value.y;
         if (px + r.width > window.innerWidth) px = px - r.width;
         if (py + r.height > window.innerHeight) py = py - r.height;
-        pos.value = { x: px, y: py };
+        if (px !== pos.value.x || py !== pos.value.y) pos.value = { x: px, y: py };
       },
       { deep: true }
     );
@@ -551,6 +551,14 @@ const _sfc_main$q = /* @__PURE__ */ defineComponent({
         commitSel(Array.from(/* @__PURE__ */ new Set([...selected.value, ...add])));
       }
     }
+    function onRowCheck(e, key) {
+      toggleRow(key);
+      e.target.checked = selectedSet.value.has(key);
+    }
+    function onAllCheck(e) {
+      toggleAll();
+      e.target.checked = allChecked.value;
+    }
     function onRowClick(e, key) {
       if (props.selectable && e.target.closest(".col-check")) return;
       if (props.selectable) toggleRow(key);
@@ -572,7 +580,7 @@ const _sfc_main$q = /* @__PURE__ */ defineComponent({
                   class: "row-check-all",
                   "aria-label": "全选",
                   checked: allChecked.value,
-                  onChange: toggleAll
+                  onChange: onAllCheck
                 }, null, 40, _hoisted_3$g)
               ])) : createCommentVNode("", true),
               (openBlock(true), createElementBlock(Fragment, null, renderList(__props.columns, (col) => {
@@ -608,7 +616,7 @@ const _sfc_main$q = /* @__PURE__ */ defineComponent({
                     class: "row-check",
                     "aria-label": "选择",
                     checked: selectedSet.value.has(row[__props.rowKey]),
-                    onChange: ($event) => toggleRow(row[__props.rowKey]),
+                    onChange: ($event) => onRowCheck($event, row[__props.rowKey]),
                     onClick: _cache[0] || (_cache[0] = withModifiers(() => {
                     }, ["stop"]))
                   }, null, 40, _hoisted_8$2)
@@ -659,7 +667,7 @@ const _sfc_main$p = /* @__PURE__ */ defineComponent({
   setup(__props, { emit: __emit }) {
     const props = __props;
     const emit = __emit;
-    const isControlled = computed(() => props.value != null);
+    const isControlled = computed(() => props.value !== void 0);
     const open = ref(false);
     const rootRef = ref(null);
     const today = /* @__PURE__ */ new Date();
@@ -684,15 +692,15 @@ const _sfc_main$p = /* @__PURE__ */ defineComponent({
       const s = typeof v === "string" && v ? parse(v) : null;
       return { start: s, end: null, view: new Date((s ?? today).getFullYear(), (s ?? today).getMonth(), 1) };
     }
-    const init = initFrom(props.defaultValue ?? null);
+    const init = initFrom(props.value ?? props.defaultValue ?? null);
     const view = ref(init.view);
     const start = ref(init.start);
     const end = ref(init.end);
     watch(
       () => props.value,
       (v) => {
-        if (!isControlled.value || v == null) return;
-        const r = initFrom(v);
+        if (!isControlled.value) return;
+        const r = initFrom(v ?? null);
         start.value = r.start;
         end.value = r.end;
         view.value = r.view;
@@ -701,12 +709,13 @@ const _sfc_main$p = /* @__PURE__ */ defineComponent({
     const popAria = computed(() => props.range ? "选择日期区间" : "选择日期");
     const triggerAria = computed(() => props["aria-label"] ?? popAria.value);
     const triggerText = computed(() => {
+      const committed = isControlled.value ? initFrom(props.value ?? null) : { start: start.value, end: end.value };
       if (props.range) {
-        if (start.value && end.value) return `${fmt(start.value)} ~ ${fmt(end.value)}`;
-        if (start.value) return fmt(start.value);
+        if (committed.start && committed.end) return `${fmt(committed.start)} ~ ${fmt(committed.end)}`;
+        if (committed.start) return fmt(committed.start);
         return props.placeholder ?? "选择日期区间";
       }
-      return start.value ? fmt(start.value) : props.placeholder ?? "选择日期";
+      return committed.start ? fmt(committed.start) : props.placeholder ?? "选择日期";
     });
     function commit(s, e) {
       if (props.range) emit("change", s && e ? [fmt(s), fmt(e)] : null);
@@ -934,17 +943,23 @@ const _sfc_main$o = /* @__PURE__ */ defineComponent({
       if (props.closeOnOverlay && e.target === overlayRef.value) emit("open-change", false);
     }
     let escHandler = null;
+    let focusFrame;
     function applyOpen(open) {
       var _a;
+      if (focusFrame !== void 0) cancelAnimationFrame(focusFrame);
+      focusFrame = void 0;
       const overlay = overlayRef.value;
       if (!overlay) return;
       if (open) {
         lastFocus = document.activeElement;
         overlay.removeAttribute("inert");
         overlay.setAttribute("aria-hidden", "false");
-        requestAnimationFrame(() => {
+        focusFrame = requestAnimationFrame(() => {
+          var _a2;
+          focusFrame = void 0;
+          if (!props.open || !overlay.isConnected) return;
           const f = focusables();
-          (f[0] ?? overlay).focus();
+          (_a2 = f[0] ?? overlay.querySelector('[role="dialog"]')) == null ? void 0 : _a2.focus();
         });
         if (escHandler) document.removeEventListener("keydown", escHandler);
         escHandler = (e) => {
@@ -964,6 +979,7 @@ const _sfc_main$o = /* @__PURE__ */ defineComponent({
     watch(() => props.open, applyOpen, { immediate: true });
     onMounted(() => applyOpen(props.open));
     onBeforeUnmount(() => {
+      if (focusFrame !== void 0) cancelAnimationFrame(focusFrame);
       if (escHandler) document.removeEventListener("keydown", escHandler);
     });
     useSlots();
@@ -987,6 +1003,7 @@ const _sfc_main$o = /* @__PURE__ */ defineComponent({
         createElementVNode("div", {
           class: "ui-dialog ui-glass",
           role: "dialog",
+          tabindex: "-1",
           "aria-modal": "true",
           "aria-label": labelText()
         }, [
@@ -1062,17 +1079,23 @@ const _sfc_main$n = /* @__PURE__ */ defineComponent({
       if (props.closeOnOverlay && e.target === overlayRef.value) emit("open-change", false);
     }
     let escHandler = null;
+    let focusFrame;
     function applyOpen(open) {
       var _a;
+      if (focusFrame !== void 0) cancelAnimationFrame(focusFrame);
+      focusFrame = void 0;
       const overlay = overlayRef.value;
       if (!overlay) return;
       if (open) {
         lastFocus = document.activeElement;
         overlay.removeAttribute("inert");
         overlay.setAttribute("aria-hidden", "false");
-        requestAnimationFrame(() => {
+        focusFrame = requestAnimationFrame(() => {
+          var _a2;
+          focusFrame = void 0;
+          if (!props.open || !overlay.isConnected) return;
           const f = focusables();
-          (f[0] ?? overlay).focus();
+          (_a2 = f[0] ?? overlay.querySelector('[role="dialog"]')) == null ? void 0 : _a2.focus();
         });
         if (escHandler) document.removeEventListener("keydown", escHandler);
         escHandler = (e) => {
@@ -1092,6 +1115,7 @@ const _sfc_main$n = /* @__PURE__ */ defineComponent({
     watch(() => props.open, applyOpen, { immediate: true });
     onMounted(() => applyOpen(props.open));
     onBeforeUnmount(() => {
+      if (focusFrame !== void 0) cancelAnimationFrame(focusFrame);
       if (escHandler) document.removeEventListener("keydown", escHandler);
     });
     useSlots();
@@ -1110,6 +1134,7 @@ const _sfc_main$n = /* @__PURE__ */ defineComponent({
         createElementVNode("aside", {
           class: normalizeClass(["ui-drawer ui-glass", __props.side !== "right" && `ui-drawer--${__props.side}`]),
           role: "dialog",
+          tabindex: "-1",
           "aria-modal": "true",
           "aria-label": labelText()
         }, [
@@ -1610,7 +1635,7 @@ const _sfc_main$g = /* @__PURE__ */ defineComponent({
   __name: "Popover",
   props: {
     glass: { type: Boolean, default: true },
-    open: { type: Boolean },
+    open: { type: Boolean, default: void 0 },
     defaultOpen: { type: Boolean, default: false },
     ariaLabel: { default: "Popover" },
     id: {}
@@ -1625,6 +1650,7 @@ const _sfc_main$g = /* @__PURE__ */ defineComponent({
     const open = computed(() => isControlled.value ? props.open : innerOpen.value);
     const rootRef = ref(null);
     let hideTimer;
+    onUnmounted(() => window.clearTimeout(hideTimer));
     function setOpen(next) {
       if (!isControlled.value) innerOpen.value = next;
       emit("open-change", next);
@@ -2016,6 +2042,12 @@ const _sfc_main$c = /* @__PURE__ */ defineComponent({
       }
     }
     const rootRef = ref(null);
+    function onRootKey(e) {
+      var _a, _b;
+      if (e.key !== "Escape" || !open.value) return;
+      open.value = false;
+      (_b = (_a = rootRef.value) == null ? void 0 : _a.querySelector(".ui-select-trigger")) == null ? void 0 : _b.focus();
+    }
     function onDocClick(e) {
       if (rootRef.value && !rootRef.value.contains(e.target)) open.value = false;
     }
@@ -2031,9 +2063,7 @@ const _sfc_main$c = /* @__PURE__ */ defineComponent({
         ref: rootRef,
         class: normalizeClass(["ui-select", open.value && "open"]),
         "data-multiple": __props.multiple || void 0,
-        onKeydown: _cache[3] || (_cache[3] = (e) => {
-          if (e.key === "Escape") open.value = false;
-        })
+        onKeydown: onRootKey
       }, [
         createElementVNode("button", {
           type: "button",
@@ -2659,7 +2689,7 @@ const _sfc_main$3 = /* @__PURE__ */ defineComponent({
     content: {},
     variant: { default: "surface" },
     placement: { default: "top" },
-    open: { type: Boolean },
+    open: { type: Boolean, default: void 0 },
     defaultOpen: { type: Boolean, default: false },
     delay: { default: 0 },
     disabled: { type: Boolean, default: false },
@@ -2679,6 +2709,7 @@ const _sfc_main$3 = /* @__PURE__ */ defineComponent({
       window.clearTimeout(hideTimer);
       window.clearTimeout(showTimer);
     }
+    onBeforeUnmount(clearTimers);
     function setOpen(next) {
       if (!isControlled.value) innerOpen.value = next;
       emit("open-change", next);
@@ -2794,8 +2825,10 @@ const _sfc_main$2 = /* @__PURE__ */ defineComponent({
     function onCaretClick() {
       if (hasChildren.value) props.onExpand(props.node.key);
     }
-    function onCheckClick() {
+    function onCheckClick(e) {
+      const input = e.target;
       props.onCheck(props.node.key);
+      input.checked = isChecked.value;
     }
     return (_ctx, _cache) => {
       const _component_TreeNode = resolveComponent("TreeNode", true);
@@ -2887,14 +2920,14 @@ const _sfc_main$1 = /* @__PURE__ */ defineComponent({
       (v) => {
         if (v) expanded.value = v.slice();
       },
-      { deep: true }
+      { deep: true, immediate: true }
     );
     watch(
       () => props.checkedKeys,
       (v) => {
         if (v) checked.value = v.slice();
       },
-      { deep: true }
+      { deep: true, immediate: true }
     );
     function toggleExpand(key) {
       const isOpen = expanded.value.includes(key);
@@ -2979,8 +3012,12 @@ const _sfc_main = /* @__PURE__ */ defineComponent({
       for (let i = s; i < end; i++) out.push(i);
       return out;
     });
-    watch(() => [props.rows.length, props.rowHeight], recompute);
-    onMounted(recompute);
+    watch(() => [props.rows.length, props.rowHeight, props.buffer], recompute);
+    onMounted(() => {
+      recompute();
+      window.addEventListener("resize", recompute);
+    });
+    onBeforeUnmount(() => window.removeEventListener("resize", recompute));
     return (_ctx, _cache) => {
       return openBlock(), createElementBlock(Fragment, null, [
         createElementVNode("div", {

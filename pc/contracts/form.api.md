@@ -16,7 +16,7 @@
 | `onSubmit` | `(values: Record<string,string>) => void` | — | 校验通过回调 | — |
 | `idPrefix` | `string` | — | 生成 `id`：`${idPrefix}-${name}` | 同页多个 Form 建议传唯一值以避免重复 id；label 关联由 `<label>` 包裹 `<input>` 建立，不依赖 id |
 | `className` / `style` | — | — | — | — |
-| `glass` | `boolean` | `true` | 仅 `false` 时输出 `data-glass="off"` | 玻璃材质开关，`false` 回退为不透明实心面（见 token.md §玻璃开关） |
+| `glass` | `boolean` | `true` | 仅 `false` 时输出 `data-glass="off"` | 蒙板层磨砂开关，`false` 移除遮罩模糊（见 token.md §蒙板层磨砂开关） |
 
 ### FormField
 | 字段 | 类型 | 说明 |
@@ -47,7 +47,7 @@
 
 ## 玻璃开关（glass）
 - `glass?: boolean`，默认 `true`：不输出任何属性，渲染结果与引入开关前完全一致。
-- 传 `false` 时根节点输出 `data-glass="off"`，theme.css §4.1 把受影响的玻璃面回退为不透明 `--ui-glass-off-surface`（默认 `--ui-bg-elevated`）并移除 `backdrop-filter`。
+- 传 `false` 时根节点输出 `data-glass="off"`，theme.css §4.1 移除蒙板层的 `backdrop-filter`；组件默认实心面，遮罩保留半透明黑。
 - 本组件受影响部位：内部 `.ui-input` 底色。
 - 全站关闭用 `<html data-glass="off">`；任意祖先元素加该属性即对其子树生效（逃生阀）。
 

@@ -616,6 +616,8 @@ function ContextMenu(props) {
   };
   const refCb = (el) => {
     rootEl = el;
+    document.addEventListener("mousedown", onDoc);
+    document.addEventListener("keydown", onKey);
     const t = getTarget();
     if (t && t.addEventListener) {
       const onCtx = (e) => {
@@ -624,8 +626,6 @@ function ContextMenu(props) {
         setOpen(true);
       };
       t.addEventListener("contextmenu", onCtx);
-      document.addEventListener("mousedown", onDoc);
-      document.addEventListener("keydown", onKey);
       return () => {
         t.removeEventListener("contextmenu", onCtx);
         document.removeEventListener("mousedown", onDoc);
@@ -634,6 +634,8 @@ function ContextMenu(props) {
       };
     }
     return () => {
+      document.removeEventListener("mousedown", onDoc);
+      document.removeEventListener("keydown", onKey);
       rootEl = null;
     };
   };
@@ -827,7 +829,10 @@ function DataTable(props) {
       effect(() => {
         __el8.checked = allChecked();
       });
-      __el8.addEventListener("change", toggleAll);
+      __el8.addEventListener("change", (e) => {
+        toggleAll();
+        e.target.checked = allChecked();
+      });
       __el7.appendChild(__el8);
       __f6.appendChild(__el7);
       return __f6;
@@ -902,7 +907,10 @@ function DataTable(props) {
         effect(() => {
           __el18.checked = isSel();
         });
-        __el18.addEventListener("change", () => toggleRow(key));
+        __el18.addEventListener("change", (e) => {
+          toggleRow(key);
+          e.target.checked = isSel();
+        });
         __el18.addEventListener("click", (e) => e.stopPropagation());
         __el17.appendChild(__el18);
         __f16.appendChild(__el17);
@@ -952,18 +960,21 @@ const parse = (s) => {
 const startOfMonth = (d) => d ? new Date(d.getFullYear(), d.getMonth(), 1) : /* @__PURE__ */ new Date();
 function DatePicker(props) {
   const range2 = () => props.range ?? false;
-  const isControlled = () => props.value != null;
+  const isControlled = () => props.value !== void 0;
   const placeholder = () => props.placeholder;
   const ariaLabel = () => props["aria-label"];
   const inner = signal(
     isControlled() ? props.value : props.defaultValue != null ? props.defaultValue : null
   );
   const get = () => isControlled() ? props.value : inner();
+  const selectedMonth = () => {
+    const value = get();
+    const start = Array.isArray(value) ? value[0] : value;
+    return startOfMonth(parse(start));
+  };
   const open = signal(false);
-  const view = signal(
-    startOfMonth(parse(range2() ? get()[0] : get())) || /* @__PURE__ */ new Date()
-  );
-  const rangeSel = signal(range2() ? get() : null);
+  const view = signal(selectedMonth());
+  const rangeSel = signal(range2() ? get() ?? [null, null] : null);
   const dataRange = () => range2() ? "" : void 0;
   const setVal = (v) => {
     var _a;
@@ -1073,9 +1084,17 @@ function DatePicker(props) {
       return __f1;
     }
   };
+  const refRoot = (el) => {
+    const onDoc = (event) => {
+      if (!el.contains(event.target)) open.set(false);
+    };
+    document.addEventListener("mousedown", onDoc);
+    return () => document.removeEventListener("mousedown", onDoc);
+  };
   {
     const __f3 = document.createDocumentFragment();
     const __el4 = createEl("div", __f3);
+    __ref(__el4, refRoot);
     effect(() => {
       const __v = props.glass === false ? "off" : void 0;
       if (__v === false || __v == null) __el4.removeAttribute("data-glass");
@@ -1117,9 +1136,7 @@ function DatePicker(props) {
       e.stopPropagation();
       if (!open()) {
         if (range2()) rangeSel.set(get() || [null, null]);
-        view.set(
-          startOfMonth(parse(range2() ? get()[0] : get())) || /* @__PURE__ */ new Date()
-        );
+        view.set(selectedMonth());
       }
       open.set(!open());
     });
@@ -1217,8 +1234,7 @@ function DatePicker(props) {
     __el25.setAttribute("class", "ui-btn ui-btn--primary ui-size-sm");
     __el25.setAttribute("data-act", "clear");
     __el25.addEventListener("click", () => {
-      const empty = range2() ? [null, null] : null;
-      setVal(empty);
+      setVal(null);
       if (range2()) rangeSel.set([null, null]);
     });
     __el25.appendChild(document.createTextNode("\n            清除\n          "));
@@ -1255,15 +1271,14 @@ function Dialog(props) {
   };
   const refCb = (el) => {
     overlayEl = el;
-    applyInert();
     const onKey = (e) => {
       if (closeOnEsc() && e.key === "Escape" && isOpen()) {
         e.preventDefault();
         setOpen(false);
         return;
       }
-      if (e.key !== "Tab") return;
-      const f = el.querySelectorAll(FOCUSABLE$1);
+      if (e.key !== "Tab" || !isOpen()) return;
+      const f = Array.from(el.querySelectorAll(FOCUSABLE$1)).filter((node) => !node.matches(":disabled"));
       if (!f.length) return;
       const first = f[0];
       const last = f[f.length - 1];
@@ -1276,24 +1291,32 @@ function Dialog(props) {
       }
     };
     el.addEventListener("keydown", onKey);
-    return () => el.removeEventListener("keydown", onKey);
+    const focusEffect = effect(syncFocus);
+    return () => {
+      focusEffect.dispose();
+      el.removeEventListener("keydown", onKey);
+      overlayEl = null;
+    };
   };
   let lastFocus = null;
-  effect(() => {
+  const syncFocus = () => {
     var _a;
     const open = isOpen();
     applyInert();
     if (open) {
       lastFocus = document.activeElement;
       requestAnimationFrame(() => {
-        const f = overlayEl == null ? void 0 : overlayEl.querySelectorAll(FOCUSABLE$1);
-        if (f && f.length) f[0].focus();
+        var _a2;
+        const el = overlayEl;
+        if (!isOpen() || !(el == null ? void 0 : el.isConnected)) return;
+        const f = Array.from(el.querySelectorAll(FOCUSABLE$1)).filter((node) => !node.matches(":disabled"));
+        (_a2 = f[0] ?? el.querySelector('[role="dialog"]')) == null ? void 0 : _a2.focus();
       });
     } else {
       (_a = lastFocus == null ? void 0 : lastFocus.focus) == null ? void 0 : _a.call(lastFocus);
       lastFocus = null;
     }
-  });
+  };
   const dialogLabel = () => props.ariaLabel || (typeof props.title === "string" ? props.title : "对话框");
   {
     const __f1 = document.createDocumentFragment();
@@ -1331,6 +1354,10 @@ function Dialog(props) {
       else Object.assign(__el3.style, __s);
     });
     __el3.setAttribute("role", "dialog");
+    effect(() => {
+      const __v = -1;
+      __el3.tabIndex = __v;
+    });
     __el3.setAttribute("aria-modal", "true");
     effect(() => {
       const __v = dialogLabel();
@@ -1395,10 +1422,10 @@ function Drawer(props) {
       setOpen(false);
       return;
     }
-    if (e.key !== "Tab") return;
+    if (e.key !== "Tab" || !isOpen()) return;
     const el = overlayEl;
     if (!el) return;
-    const f = el.querySelectorAll(FOCUSABLE);
+    const f = Array.from(el.querySelectorAll(FOCUSABLE)).filter((node) => !node.matches(":disabled"));
     if (!f.length) return;
     const first = f[0];
     const last = f[f.length - 1];
@@ -1413,14 +1440,15 @@ function Drawer(props) {
   const refCb = (el) => {
     overlayEl = el;
     el.addEventListener("keydown", onKeyDown);
-    applyInert();
+    const focusEffect = effect(syncFocus);
     return () => {
+      focusEffect.dispose();
       el.removeEventListener("keydown", onKeyDown);
       overlayEl = null;
     };
   };
   let lastFocus = null;
-  effect(() => {
+  const syncFocus = () => {
     var _a;
     const open = isOpen();
     applyInert();
@@ -1431,12 +1459,13 @@ function Drawer(props) {
     }
     lastFocus = document.activeElement;
     requestAnimationFrame(() => {
+      var _a2;
       const el = overlayEl;
-      if (!el) return;
-      const f = el.querySelectorAll(FOCUSABLE);
-      (f[0] ?? el).focus();
+      if (!isOpen() || !(el == null ? void 0 : el.isConnected)) return;
+      const f = Array.from(el.querySelectorAll(FOCUSABLE)).filter((node) => !node.matches(":disabled"));
+      (_a2 = f[0] ?? el.querySelector('[role="dialog"]')) == null ? void 0 : _a2.focus();
     });
-  });
+  };
   const dialogLabel = () => props.ariaLabel || (typeof props.title === "string" ? props.title : "抽屉");
   {
     const __f1 = document.createDocumentFragment();
@@ -1479,6 +1508,10 @@ function Drawer(props) {
       else Object.assign(__el3.style, __s);
     });
     __el3.setAttribute("role", "dialog");
+    effect(() => {
+      const __v = -1;
+      __el3.tabIndex = __v;
+    });
     __el3.setAttribute("aria-modal", "true");
     effect(() => {
       const __v = dialogLabel();
@@ -2234,10 +2267,14 @@ function Popover(props) {
   let rootEl = null;
   const refCb = (el) => {
     rootEl = el;
-    const trigger = el.firstElementChild;
-    if (trigger) {
+    const first = el.firstElementChild;
+    const trigger = (first == null ? void 0 : first.classList.contains("ui-popover-panel")) ? null : first;
+    const ariaEffect = effect(() => {
+      if (!trigger) return;
       trigger.setAttribute("aria-controls", popId());
       trigger.setAttribute("aria-expanded", shown() ? "true" : "false");
+    });
+    if (trigger) {
       const onClick = () => setOpen(!shown());
       const onFocusIn = () => show();
       const onFocusOut = (e) => {
@@ -2248,6 +2285,8 @@ function Popover(props) {
       el.addEventListener("focusin", onFocusIn);
       el.addEventListener("focusout", onFocusOut);
       return () => {
+        window.clearTimeout(hideTimer);
+        ariaEffect.dispose();
         trigger.removeEventListener("click", onClick);
         el.removeEventListener("focusin", onFocusIn);
         el.removeEventListener("focusout", onFocusOut);
@@ -2255,18 +2294,11 @@ function Popover(props) {
       };
     }
     return () => {
+      window.clearTimeout(hideTimer);
+      ariaEffect.dispose();
       rootEl = null;
     };
   };
-  effect(() => {
-    const id = popId();
-    const expanded = shown() ? "true" : "false";
-    const trigger = rootEl == null ? void 0 : rootEl.firstElementChild;
-    if (trigger) {
-      trigger.setAttribute("aria-controls", id);
-      trigger.setAttribute("aria-expanded", expanded);
-    }
-  });
   {
     const __f1 = document.createDocumentFragment();
     const __el2 = createEl("div", __f1);
@@ -2395,9 +2427,10 @@ function Search(props) {
     );
   };
   const select = (o) => {
-    var _a;
-    (_a = props.onSelect) == null ? void 0 : _a.call(props, o);
+    var _a, _b;
     if (!isControlled()) inner.set(o.label);
+    (_a = props.onChange) == null ? void 0 : _a.call(props, o.label);
+    (_b = props.onSelect) == null ? void 0 : _b.call(props, o);
     open.set(false);
     active.set(-1);
   };
@@ -2417,9 +2450,19 @@ function Search(props) {
       active.set(-1);
     }
   };
+  const refRoot = (el) => {
+    const onClick = (event) => {
+      if (el.contains(event.target)) return;
+      open.set(false);
+      active.set(-1);
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  };
   {
     const __f1 = document.createDocumentFragment();
     const __el2 = createEl("div", __f1);
+    __ref(__el2, refRoot);
     effect(() => {
       const __v = props.glass === false ? "off" : void 0;
       if (__v === false || __v == null) __el2.removeAttribute("data-glass");
@@ -2642,7 +2685,7 @@ function Select(props) {
     return isMulti() ? labels.join("、") : labels[0] ?? placeholder();
   };
   const filtered = () => {
-    const q = query().toLowerCase();
+    const q = query().trim().toLowerCase();
     const o = opts() || [];
     if (!searchable() || !q) return o;
     return o.filter(
@@ -2674,7 +2717,10 @@ function Select(props) {
     open.set(false);
   };
   const onDocKey = (e) => {
-    if (e.key === "Escape" && open()) open.set(false);
+    var _a;
+    if (e.key !== "Escape" || !open() || !(rootEl == null ? void 0 : rootEl.contains(e.target))) return;
+    open.set(false);
+    (_a = rootEl.querySelector(".ui-select-trigger")) == null ? void 0 : _a.focus();
   };
   const refRoot = (el) => {
     rootEl = el;
@@ -3665,6 +3711,7 @@ function Tooltip(props) {
       };
     });
     return () => {
+      clearTimers();
       if (detach) {
         detach();
         detach = null;
@@ -3819,7 +3866,10 @@ function Tree(props) {
           else __el7.setAttribute("aria-label", stringify(__v));
         });
         __el7.addEventListener("click", (e) => e.stopPropagation());
-        __el7.addEventListener("change", () => toggleCheck(node));
+        __el7.addEventListener("change", (e) => {
+          toggleCheck(node);
+          e.target.checked = isOn();
+        });
         __f6.appendChild(__el7);
         return __f6;
       }, null);
@@ -3913,129 +3963,136 @@ function VirtualTable(props) {
   const windowIndices = () => {
     const [s, e] = range2();
     const out = [];
-    for (let i = s; i < e; i++) out.push(i);
+    for (let i = s; i < Math.min(e, total()); i++) out.push(i);
     return out;
   };
-  let vtEl = null;
   const refVt = (el) => {
-    vtEl = el;
     const onResize = () => recompute(el.scrollTop, el.clientHeight);
+    const windowEffect = effect(onResize);
     window.addEventListener("resize", onResize);
     return () => {
+      windowEffect.dispose();
       window.removeEventListener("resize", onResize);
-      vtEl = null;
     };
   };
-  requestAnimationFrame(() => {
-    if (vtEl) recompute(vtEl.scrollTop, vtEl.clientHeight);
-  });
-  const ariaLabel = () => props.ariaLabel;
-  {
+  const renderRows = () => {
     const __f1 = document.createDocumentFragment();
-    const __el2 = createEl("div", __f1);
-    effect(() => {
-      const __v = props.glass === false ? "off" : void 0;
-      if (__v === false || __v == null) __el2.removeAttribute("data-glass");
-      else __el2.setAttribute("data-glass", stringify(__v));
-    });
-    effect(() => {
-      const __v = props.id;
-      if (__v == null) __el2.removeAttribute("id");
-      else __el2.id = __v;
-    });
-    __ref(__el2, refVt);
-    effect(() => {
-      __el2.className = stringify(cx("ui-vtable", props.className));
-    });
-    effect(() => {
-      const __s = props.style;
-      if (typeof __s === "string") __el2.setAttribute("style", __s);
-      else Object.assign(__el2.style, __s);
-    });
-    effect(() => {
-      const __v = ariaLabel();
-      if (__v === false || __v == null) __el2.removeAttribute("aria-label");
-      else __el2.setAttribute("aria-label", stringify(__v));
-    });
-    __el2.addEventListener("scroll", (e) => {
-      const el = e.currentTarget;
-      recompute(el.scrollTop, el.clientHeight);
-    });
-    const __el3 = createEl("div", __el2);
-    __el3.setAttribute("class", "ui-vtable-head");
-    effect(() => {
-      const __s = gridStyle();
-      if (typeof __s === "string") __el3.setAttribute("style", __s);
-      else Object.assign(__el3.style, __s);
-    });
-    each(__el3, () => props.columns, (col) => {
-      const __f4 = document.createDocumentFragment();
-      const __el5 = createEl("span", __f4);
+    each(__f1, () => windowIndices(), (i) => {
+      const row = () => props.rows[i];
+      const rh = () => Number(props.rowHeight ?? 33);
+      const __f2 = document.createDocumentFragment();
+      const __el3 = createEl("div", __f2);
+      __el3.setAttribute("class", "ui-vtable-row");
       effect(() => {
-        __el5.className = stringify(cx(col.sticky && "sticky-col"));
+        const __s = { ...gridStyle(), transform: `translateY(${i * rh()}px)` };
+        if (typeof __s === "string") __el3.setAttribute("style", __s);
+        else Object.assign(__el3.style, __s);
       });
-      effect(() => {
-        const __v = col.numeric || void 0;
-        if (__v === false || __v == null) __el5.removeAttribute("data-num");
-        else __el5.setAttribute("data-num", stringify(__v));
-      });
-      insert(__el5, () => col.title);
-      __f4.appendChild(__el5);
-      return __f4;
-    });
-    __el2.appendChild(__el3);
-    const __el6 = createEl("div", __el2);
-    __el6.setAttribute("class", "ui-vtable-viewport");
-    effect(() => {
-      const __s = { height: `${total() * Number(props.rowHeight ?? 33)}px` };
-      if (typeof __s === "string") __el6.setAttribute("style", __s);
-      else Object.assign(__el6.style, __s);
-    });
-    each(__el6, () => windowIndices(), (i) => {
-      const row = props.rows[i];
-      const rh = Number(props.rowHeight ?? 33);
-      const __f7 = document.createDocumentFragment();
-      const __el8 = createEl("div", __f7);
-      __el8.setAttribute("class", "ui-vtable-row");
-      effect(() => {
-        const __s = { ...gridStyle(), transform: `translateY(${i * rh}px)` };
-        if (typeof __s === "string") __el8.setAttribute("style", __s);
-        else Object.assign(__el8.style, __s);
-      });
-      each(__el8, () => props.columns, (col) => {
-        const t = () => col.trend ? col.trend(row) : void 0;
-        const __f9 = document.createDocumentFragment();
-        const __el10 = createEl("span", __f9);
+      each(__el3, () => props.columns, (col) => {
+        const trend = () => {
+          var _a;
+          return row() ? (_a = col.trend) == null ? void 0 : _a.call(col, row()) : void 0;
+        };
+        const __f4 = document.createDocumentFragment();
+        const __el5 = createEl("span", __f4);
         effect(() => {
-          __el10.className = stringify(cx(
+          __el5.className = stringify(cx(
             col.sticky && "sticky-col",
             col.numeric && "ui-num",
-            t() && `ui-num--${t()}`
+            trend() && `ui-num--${trend()}`
           ));
         });
         effect(() => {
           const __v = col.numeric || void 0;
-          if (__v === false || __v == null) __el10.removeAttribute("data-num");
-          else __el10.setAttribute("data-num", stringify(__v));
+          if (__v === false || __v == null) __el5.removeAttribute("data-num");
+          else __el5.setAttribute("data-num", stringify(__v));
         });
-        insert(__el10, () => row[col.key]);
-        __f9.appendChild(__el10);
-        return __f9;
+        insert(__el5, () => {
+          var _a;
+          return (_a = row()) == null ? void 0 : _a[col.key];
+        });
+        __f4.appendChild(__el5);
+        return __f4;
       });
-      __f7.appendChild(__el8);
-      return __f7;
-    });
-    __el2.appendChild(__el6);
-    __f1.appendChild(__el2);
-    const __el11 = createEl("div", __f1);
-    __el11.setAttribute("class", "ui-vtable-meta");
-    __el11.appendChild(document.createTextNode("渲染 "));
-    insert(__el11, () => range2()[1] - range2()[0]);
-    __el11.appendChild(document.createTextNode(" 行 / 共 "));
-    insert(__el11, () => total());
-    __el11.appendChild(document.createTextNode(" 行"));
-    __f1.appendChild(__el11);
+      __f2.appendChild(__el3);
+      return __f2;
+    }, (i) => i);
     return __f1;
+  };
+  const ariaLabel = () => props.ariaLabel;
+  {
+    const __f10 = document.createDocumentFragment();
+    const __el11 = createEl("div", __f10);
+    effect(() => {
+      const __v = props.glass === false ? "off" : void 0;
+      if (__v === false || __v == null) __el11.removeAttribute("data-glass");
+      else __el11.setAttribute("data-glass", stringify(__v));
+    });
+    effect(() => {
+      const __v = props.id;
+      if (__v == null) __el11.removeAttribute("id");
+      else __el11.id = __v;
+    });
+    __ref(__el11, refVt);
+    effect(() => {
+      __el11.className = stringify(cx("ui-vtable", props.className));
+    });
+    effect(() => {
+      const __s = props.style;
+      if (typeof __s === "string") __el11.setAttribute("style", __s);
+      else Object.assign(__el11.style, __s);
+    });
+    effect(() => {
+      const __v = ariaLabel();
+      if (__v === false || __v == null) __el11.removeAttribute("aria-label");
+      else __el11.setAttribute("aria-label", stringify(__v));
+    });
+    __el11.addEventListener("scroll", (e) => {
+      const el = e.currentTarget;
+      recompute(el.scrollTop, el.clientHeight);
+    });
+    const __el12 = createEl("div", __el11);
+    __el12.setAttribute("class", "ui-vtable-head");
+    effect(() => {
+      const __s = gridStyle();
+      if (typeof __s === "string") __el12.setAttribute("style", __s);
+      else Object.assign(__el12.style, __s);
+    });
+    each(__el12, () => props.columns, (col) => {
+      const __f13 = document.createDocumentFragment();
+      const __el14 = createEl("span", __f13);
+      effect(() => {
+        __el14.className = stringify(cx(col.sticky && "sticky-col"));
+      });
+      effect(() => {
+        const __v = col.numeric || void 0;
+        if (__v === false || __v == null) __el14.removeAttribute("data-num");
+        else __el14.setAttribute("data-num", stringify(__v));
+      });
+      insert(__el14, () => col.title);
+      __f13.appendChild(__el14);
+      return __f13;
+    });
+    __el11.appendChild(__el12);
+    const __el15 = createEl("div", __el11);
+    __el15.setAttribute("class", "ui-vtable-viewport");
+    effect(() => {
+      const __s = { height: `${total() * Number(props.rowHeight ?? 33)}px` };
+      if (typeof __s === "string") __el15.setAttribute("style", __s);
+      else Object.assign(__el15.style, __s);
+    });
+    insert(__el15, () => renderRows());
+    __el11.appendChild(__el15);
+    __f10.appendChild(__el11);
+    const __el16 = createEl("div", __f10);
+    __el16.setAttribute("class", "ui-vtable-meta");
+    __el16.appendChild(document.createTextNode("渲染 "));
+    insert(__el16, () => range2()[1] - range2()[0]);
+    __el16.appendChild(document.createTextNode(" 行 / 共 "));
+    insert(__el16, () => total());
+    __el16.appendChild(document.createTextNode(" 行"));
+    __f10.appendChild(__el16);
+    return __f10;
   }
 }
 let container$1 = null;

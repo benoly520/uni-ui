@@ -42,6 +42,7 @@ declare const _default: __VLS_WithSlots<import("vue").DefineComponent<{
 }> & Readonly<{
     "onOpen-change"?: ((open: boolean) => any) | undefined;
 }>, {
+    open: boolean;
     glass: boolean;
     disabled: boolean;
     variant: "invert" | "surface";

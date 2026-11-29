@@ -1,7 +1,7 @@
 {
   "name": "uni-ui",
   "version": "0.1.0",
-  "description": "面向产品的跨框架 PC Web 组件库（React 18 + Vue 3），macOS 毛玻璃设计语言，零运行时、tree-shaking。",
+  "description": "面向产品的跨框架 PC Web 组件库（React 18 + Vue 3），macOS 风格实心面设计语言（仅蒙板层保留毛玻璃），零运行时、tree-shaking。",
   "type": "module",
   "license": "MIT",
   "author": "benoly520",

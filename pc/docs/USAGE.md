@@ -67,13 +67,14 @@ Plain 端同构：`import { Button } from 'uni-ui/plain'`，配合 `plain/vite` 
 
 ```css
 :root {
-  --ui-color-brand: #0a84ff;                        /* 品牌主色：换肤唯一入口 */
-  --ui-color-brand-hover: #0a6cf0;
-  --ui-color-brand-soft: rgba(10, 132, 255, 0.12);  /* 派生强调底（hover / 选中 / 焦点环） */
-  --ui-bg: #f5f5f7;                                 /* 页面背景 */
-  --ui-bg-elevated: #ffffff;                        /* 抬升面（卡片 / 浮层） */
+  --ui-color-brand: #0a84ff;      /* 品牌主色：换肤唯一入口 */
+  --ui-bg: #f5f5f7;               /* 页面背景 */
+  --ui-bg-elevated: #ffffff;      /* 抬升面（卡片 / 浮层） */
 }
 ```
+
+`--ui-color-brand-hover` 与 `--ui-color-brand-soft` 由 `--ui-color-brand` 通过 `color-mix`
+自动派生，只覆盖品牌主色即可，不需要再手工同步 hover / 选中底色。
 
 ### 3.3 市场域与涨跌色
 
@@ -156,6 +157,23 @@ Plain 端同构：`import { Button } from 'uni-ui/plain'`，配合 `plain/vite` 
 命令式 API 也可单独指定：`toast('已保存', { glass: false })`、`showMessage('已更新', 'success', 2600, false)`。
 
 `--ui-glass-*` 系列 token 保留为扩展点：组件默认不消费，如需为某组件恢复玻璃效果，可用组件级旋钮（`--ui-dialog-glass-opacity` 等）自行覆盖。
+
+### 3.4 语义与外观（Button）
+
+Button 的旧 `variant` 已拆成两个正交维度，三端（React / Vue / Plain）命名一致：
+
+- `intent`：`brand | neutral | danger`，表达操作意图；
+- `appearance`：`solid | outline | ghost`，表达强调级别。
+
+```tsx
+<Button intent="brand" appearance="solid">保存</Button>
+<Button intent="danger">删除</Button>                  {/* 默认 outline，弱强调 */}
+<Button intent="danger" appearance="solid">确认删除</Button> {/* 确认弹窗中的最终动作 */}
+```
+
+旧 `variant="primary" / "default" / "ghost" / "outline" / "danger"` 继续可用，类名与视觉不变。
+新代码建议使用 `intent + appearance`：品牌色为红色或橙色时，`danger` 默认不会与主按钮
+争夺同样的实心红色，避免语义混淆。完整映射见 [`contracts/button.api.md`](../contracts/button.api.md)。
 
 ## 4. 按需引入（可选）
 

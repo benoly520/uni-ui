@@ -6,7 +6,7 @@
 
 | 组 | 代表 token | 说明 |
 |---|---|---|
-| 品牌色 | `--ui-color-brand` / `-hover` / `-soft` | 七色光谱可覆盖，**唯一换肤入口** |
+| 品牌色 | `--ui-color-brand` / `-hover` / `-soft` | 七色光谱可覆盖，**唯一换肤入口**；hover / soft 由 brand 用 `color-mix` 派生 |
 | 语义色 | `--ui-color-danger` / `-success` / `-warning` / `-info` | warning / info 已抽离（§17.29），不硬编码 |
 | 涨跌色 | `--ui-color-up` / `-down` | **独立于** danger / success（中国红涨非 danger） |
 | 语义表面 | `--ui-bg` / `-elevated` / `-text` / `-text-muted` / `-border` | 亮 / 暗双主题 |
@@ -21,7 +21,8 @@
 
 ## 主题覆盖（零 JS）
 - 暗色：`[data-theme="dark"]` 覆盖语义表面组。
-- 品牌换肤：仅改 `--ui-color-brand`（+ hover / soft 协调），全站跟随。
+- 品牌换肤：仅改 `--ui-color-brand` 即可，`-hover` / `-soft` 自动派生，全站跟随。
+- 危险语义固定使用 `--ui-color-danger`，不随品牌色推导；危险按钮焦点圈同样使用 danger 色。
 - 涨跌约定：`[data-mkt="cn"]` 红涨绿跌（默认）；`[data-mkt="intl"]` 绿涨红跌。
 
 ## 蒙板层磨砂开关（data-glass="off"）

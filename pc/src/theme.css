@@ -8,8 +8,9 @@ html { font-size: 16px; }
 :root {
   /* — 品牌色（可覆盖，多品牌换肤的唯一入口）— */
   --ui-color-brand: #0a84ff;        /* 默认：Mac OS 系统蓝（systemBlue），有辨识度 */
-  --ui-color-brand-hover: #0a6cf0;
-  --ui-color-brand-soft: rgba(10, 132, 255, 0.12);
+  /* hover / soft 由 brand 派生：换肤只需覆盖 --ui-color-brand，派生色自动跟随 */
+  --ui-color-brand-hover: color-mix(in srgb, var(--ui-color-brand) 88%, #000);
+  --ui-color-brand-soft: color-mix(in srgb, var(--ui-color-brand) 12%, transparent);
   --ui-color-danger: #e5484d;
   --ui-color-success: #2fa66b;
   --ui-color-warning: #ff9f0a;          /* 警告（橙色，独立于 danger 的红色语义） */
@@ -111,7 +112,7 @@ html { font-size: 16px; }
   --ui-shadow-color: rgba(0, 0, 0, 0.55);
   --ui-shadow-2: 0 8px 24px rgba(0, 0, 0, 0.45);
   --ui-shadow-3: 0 24px 64px rgba(0, 0, 0, 0.6);
-  --ui-color-brand-soft: rgba(10, 132, 255, 0.20);
+  --ui-color-brand-soft: color-mix(in srgb, var(--ui-color-brand) 20%, transparent);
   /* Segmented 暗色：轨道更深、选中块提亮（对应浅色灰底白块） */
   --ui-seg-track: #2b2b2d;
   --ui-seg-thumb: #5a5a5e;
@@ -150,8 +151,8 @@ body::after {
   content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0.04;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-/* 焦点圈：2px brand + 2px 偏移，键盘可达性 */
-:focus-visible { outline: 2px solid var(--ui-color-brand); outline-offset: 2px; border-radius: var(--ui-radius-sm); }
+/* 焦点圈：默认 2px brand；危险语义按钮通过 --ui-btn-focus 切换为 danger，避免混合信号 */
+:focus-visible { outline: 2px solid var(--ui-btn-focus, var(--ui-color-brand)); outline-offset: 2px; border-radius: var(--ui-radius-sm); }
 h1, h2, h3 { font-family: var(--ui-font-display); font-weight: 800; letter-spacing: -0.03em; line-height: 1.02; }
 a { color: var(--ui-color-brand); text-decoration: none; }
 
@@ -211,8 +212,46 @@ a { color: var(--ui-color-brand); text-decoration: none; }
 .ui-btn--ghost:hover { background: var(--ui-color-brand-soft); }
 .ui-btn--outline { background: transparent; color: var(--ui-text); border-color: var(--ui-border); }
 .ui-btn--outline:hover { border-color: var(--ui-color-brand); color: var(--ui-color-brand); background: var(--ui-color-brand-soft); }
-.ui-btn--danger { background: var(--ui-color-danger); color: #fff; }
+.ui-btn--danger { background: var(--ui-color-danger); color: #fff; --ui-btn-focus: var(--ui-color-danger); }
 .ui-btn--danger:hover { transform: translateY(-1px); filter: brightness(0.95); }
+
+/* 语义拆分：intent（意图）× appearance（强调）。
+   旧 variant 类保持原样仅供兼容；新代码使用下方组合类。 */
+.ui-btn--intent-brand {
+  --ui-btn-accent: var(--ui-color-brand);
+  --ui-btn-accent-hover: var(--ui-color-brand-hover);
+  --ui-btn-accent-soft: var(--ui-color-brand-soft);
+  --ui-btn-focus: var(--ui-color-brand);
+}
+.ui-btn--intent-neutral {
+  --ui-btn-accent: var(--ui-text);
+  --ui-btn-accent-hover: var(--ui-text);
+  --ui-btn-accent-soft: color-mix(in srgb, var(--ui-text) 8%, transparent);
+  --ui-btn-focus: var(--ui-color-brand);
+}
+.ui-btn--intent-danger {
+  --ui-btn-accent: var(--ui-color-danger);
+  --ui-btn-accent-hover: color-mix(in srgb, var(--ui-color-danger) 90%, #000);
+  --ui-btn-accent-soft: color-mix(in srgb, var(--ui-color-danger) 14%, transparent);
+  --ui-btn-focus: var(--ui-color-danger);
+}
+
+.ui-btn--appearance-solid { background: var(--ui-btn-accent); color: #fff; }
+.ui-btn--appearance-solid:hover { background: var(--ui-btn-accent-hover); transform: translateY(-1px); }
+.ui-btn--intent-brand.ui-btn--appearance-solid { box-shadow: var(--ui-shadow-1); }
+.ui-btn--intent-neutral.ui-btn--appearance-solid { background: var(--ui-bg-elevated); color: var(--ui-text); border-color: var(--ui-border); }
+.ui-btn--intent-neutral.ui-btn--appearance-solid:hover { background: var(--ui-bg-elevated); }
+
+.ui-btn--appearance-outline { background: transparent; color: var(--ui-btn-accent); border-color: var(--ui-btn-accent); }
+.ui-btn--appearance-outline:hover { background: var(--ui-btn-accent-soft); }
+.ui-btn--intent-neutral.ui-btn--appearance-outline { color: var(--ui-text); border-color: var(--ui-border); }
+.ui-btn--intent-neutral.ui-btn--appearance-outline:hover { color: var(--ui-color-brand); border-color: var(--ui-color-brand); background: var(--ui-color-brand-soft); }
+
+.ui-btn--appearance-ghost { background: transparent; color: var(--ui-btn-accent); }
+.ui-btn--appearance-ghost:hover { background: var(--ui-btn-accent-soft); }
+.ui-btn--intent-neutral.ui-btn--appearance-ghost { color: var(--ui-text); }
+.ui-btn--intent-neutral.ui-btn--appearance-ghost:hover { background: var(--ui-color-brand-soft); }
+
 .ui-btn:active { transform: translateY(0) scale(0.98); }
 .ui-btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
 .ui-btn--loading { color: transparent; position: relative; pointer-events: none; }

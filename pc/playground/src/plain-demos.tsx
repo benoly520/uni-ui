@@ -155,6 +155,18 @@ function SearchIcon() {
 export const plainDocs: Record<string, PlainCase[]> = {
   Button: [
     {
+      title: '意图与外观',
+      desc: 'intent 表达操作意图，appearance 表达强调级别；danger 默认 outline，避免红色品牌下与主按钮混淆。',
+      code: `<Button intent="brand" appearance="solid">保存</Button>\n<Button intent="danger">删除</Button>\n<Button intent="danger" appearance="solid">确认删除</Button>`,
+      Comp: () => (
+        <div class="demo-row">
+          <Button intent="brand" appearance="solid">保存</Button>
+          <Button intent="danger">删除</Button>
+          <Button intent="danger" appearance="solid">确认删除</Button>
+        </div>
+      ),
+    },
+    {
       title: '语义变体',
       desc: '通过 variant 表达操作层级：primary 主操作、default 次操作、ghost 轻量、outline 描边、danger 危险操作。',
       code: `<Button>默认</Button>\n<Button variant="primary">主要</Button>\n<Button variant="ghost">幽灵</Button>\n<Button variant="outline">描边</Button>\n<Button variant="danger">危险</Button>`,

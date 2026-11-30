@@ -6,7 +6,14 @@ export { Accordion, type AccordionProps, type AccordionItemData } from './Accord
 export { Avatar, type AvatarProps, type AvatarTone, type AvatarSize } from './Avatar';
 export { Badge, type BadgeProps, type BadgeTone } from './Badge';
 export { Breadcrumb, type BreadcrumbProps, type BreadcrumbItem } from './Breadcrumb';
-export { Button, type ButtonProps, type ButtonVariant, type ButtonSize } from './Button';
+export {
+  Button,
+  type ButtonProps,
+  type ButtonVariant,
+  type ButtonIntent,
+  type ButtonAppearance,
+  type ButtonSize,
+} from './Button';
 export { ContextMenu, type ContextMenuProps, type ContextMenuItem } from './ContextMenu';
 export { DataTable, type DataTableProps, type DataTableColumn } from './DataTable';
 export { DatePicker, type DatePickerProps, type DatePickerValue } from './DatePicker';

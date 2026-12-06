@@ -1,6 +1,7 @@
 // uni-ui · React 18 入口（自动聚合所有组件 + 类型 + 命令式辅助）
 // 组件零样式：应用侧需 `import 'uni-ui/theme.css'` 一次。
 
+export { Carousel, type CarouselProps, type CarouselItem } from './Carousel';
 export { Accordion, type AccordionProps, type AccordionItemData } from './Accordion';
 export { Avatar, type AvatarProps, type AvatarTone, type AvatarSize } from './Avatar';
 export { Badge, type BadgeProps, type BadgeTone } from './Badge';

@@ -2,6 +2,7 @@
 // 组件零样式：应用侧需 `import 'uni-ui/theme.css'` 一次。
 // 视图用 plain 的 TSX + 编译器（direct DOM）编写，无虚拟 DOM。
 
+export { Carousel, type CarouselProps, type CarouselItem } from './Carousel';
 export { Accordion, type AccordionProps, type AccordionItemData } from './Accordion';
 export { Avatar, type AvatarProps, type AvatarTone, type AvatarSize } from './Avatar';
 export { Badge, type BadgeProps, type BadgeTone } from './Badge';

@@ -7,12 +7,14 @@
 //   · 不能把 JSX 直接写进属性（会被编译器丢弃/报错），需要 JSX 属性时改为「调用子组件」传入；
 //   · 内联样式用 kebab-case 字符串，避免 camelCase 转换差异。
 import { signal } from 'plain';
+import { carouselItems } from './carousel-fixtures';
 import {
   Accordion,
   Avatar,
   Badge,
   Breadcrumb,
   Button,
+  Carousel,
   ContextMenu,
   DataTable,
   DatePicker,
@@ -696,6 +698,40 @@ export const plainDocs: Record<string, PlainCase[]> = {
             />
             <Search defaultValue="茅台" options={options} />
             <p class="demo-hint">当前输入：{q()} · 已选：{picked()}</p>
+          </div>
+        );
+      },
+    },
+  ],
+
+  Carousel: [
+    {
+      title: '基础轮播',
+      desc: '非受控索引 + 箭头 / 圆点导航；loop 开启时首尾循环，悬停或聚焦自动暂停播放。',
+      code: `<Carousel items={slides} ariaLabel="产品图集" />\n// slides: { src, alt?, title? }[]，图片可用 data URI / 本地路径 / CDN`,
+      Comp: () => (
+        <div style="width:420px">
+          <Carousel items={carouselItems} ariaLabel="产品图集" />
+        </div>
+      ),
+    },
+    {
+      title: '自动播放与受控索引',
+      desc: 'index + onChange 受控；autoplay 按 interval 前进，系统开启「减少动态」时不启动。',
+      code: `const index = signal(0);\n<Carousel items={slides} index={index()} onChange={(v) => index.set(v)}\n  autoplay interval={2500} loop={false} />\n<p>当前：{index() + 1} / {slides.length}</p>`,
+      Comp: () => {
+        const index = signal(0);
+        return (
+          <div style="width: 420px">
+            <Carousel
+              items={carouselItems}
+              index={index()}
+              onChange={(next: number) => index.set(next)}
+              autoplay
+              interval={2500}
+              loop={false}
+            />
+            <p class="demo-hint">当前：{String(index() + 1)} / {carouselItems.length}</p>
           </div>
         );
       },

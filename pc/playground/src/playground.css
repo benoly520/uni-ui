@@ -115,6 +115,23 @@ html::-webkit-scrollbar-thumb:hover { background: rgb(var(--ui-glass-tint) / 0.4
   border-right: 1px solid var(--ui-border);
   background: var(--ui-bg-elevated);
 }
+.pg-component-count {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 0 8px 14px;
+  padding: 4px 0 12px;
+  border-bottom: 1px solid var(--ui-border);
+  color: var(--ui-text-muted);
+  font-size: 12px;
+}
+.pg-component-count strong {
+  color: var(--ui-color-brand);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
 .pg-group { margin-bottom: 14px; }
 .pg-group-title {
   font-size: 11px;

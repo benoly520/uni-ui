@@ -7,6 +7,10 @@ export const fixtures: Record<string, { props: any; selector: string; text?: str
   Badge: { props: { count: 120, max: 99 }, selector: '.ui-badge', text: '99+' },
   Breadcrumb: { props: { items: [{ label: '首页', href: '/' }, { label: '详情' }] }, selector: 'nav', text: '详情' },
   Button: { props: { variant: 'primary' }, selector: 'button.ui-btn--primary' },
+  Carousel: {
+    props: { items: [{ src: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg"/>', alt: '图一' }] },
+    selector: '.ui-carousel',
+  },
   ContextMenu: { props: { open: true, items: [{ key: 'a', label: '复制' }] }, selector: '[role="menu"]', text: '复制' },
   DataTable: { props: { columns: [{ key: 'name', title: '名称' }], data: [{ id: '1', name: '数据行' }] }, selector: 'table', text: '数据行' },
   DatePicker: { props: { value: '2026-01-02' }, selector: '.ui-datepicker' },

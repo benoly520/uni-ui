@@ -1,4 +1,129 @@
-import { defineComponent, h, computed, ref, watch, nextTick, openBlock, createElementBlock, Fragment, renderList, normalizeClass, createElementVNode, toDisplayString, createCommentVNode, createVNode, unref, normalizeStyle, createBlock, resolveDynamicComponent, createTextVNode, renderSlot, onMounted, onBeforeUnmount, withModifiers, useSlots, reactive, withDirectives, vModelDynamic, mergeProps, onUnmounted, cloneVNode, vModelText, resolveComponent, createApp } from "vue";
+import { defineComponent, ref, computed, watchEffect, openBlock, createElementBlock, createElementVNode, Fragment, renderList, createCommentVNode, h, watch, nextTick, normalizeClass, toDisplayString, createVNode, unref, normalizeStyle, createBlock, resolveDynamicComponent, createTextVNode, renderSlot, onMounted, onBeforeUnmount, withModifiers, useSlots, reactive, withDirectives, vModelDynamic, mergeProps, onUnmounted, cloneVNode, vModelText, resolveComponent, createApp } from "vue";
+import { d as carouselIndex, c as carouselReducedMotion, a as carouselInterval, b as carouselKey } from "./carousel-hS0bryc3.js";
+const _hoisted_1$x = ["aria-label"];
+const _hoisted_2$o = ["aria-live"];
+const _hoisted_3$k = ["hidden", "aria-label"];
+const _hoisted_4$i = ["src", "alt", "title"];
+const _hoisted_5$c = {
+  key: 0,
+  class: "ui-carousel-empty"
+};
+const _hoisted_6$7 = ["disabled"];
+const _hoisted_7$5 = ["disabled"];
+const _hoisted_8$3 = {
+  class: "ui-carousel-dots",
+  role: "group",
+  "aria-label": "选择图片"
+};
+const _hoisted_9$2 = ["aria-label", "aria-current", "onClick"];
+const _sfc_main$x = /* @__PURE__ */ defineComponent({
+  __name: "Carousel",
+  props: {
+    items: {},
+    index: {},
+    defaultIndex: {},
+    loop: { type: Boolean, default: true },
+    autoplay: { type: Boolean, default: false },
+    interval: { default: 3e3 },
+    ariaLabel: { default: "图片轮播" }
+  },
+  emits: ["change", "update:index"],
+  setup(__props, { emit: __emit }) {
+    const props = __props;
+    const emit = __emit;
+    const inner = ref(props.defaultIndex ?? 0);
+    const hover = ref(false);
+    const focus = ref(false);
+    const current = computed(() => carouselIndex(props.index ?? inner.value, props.items.length));
+    function select(index) {
+      const next = carouselIndex(index, props.items.length, props.loop);
+      if (!props.items.length || next === current.value) return;
+      if (props.index === void 0) inner.value = next;
+      emit("update:index", next);
+      emit("change", next);
+    }
+    function blur(event) {
+      if (!event.currentTarget.contains(event.relatedTarget)) focus.value = false;
+    }
+    function keydown(event) {
+      const next = carouselKey(event, current.value, props.items.length);
+      if (next !== void 0) {
+        event.preventDefault();
+        select(next);
+      }
+    }
+    watchEffect((cleanup) => {
+      const index = current.value;
+      if (!props.autoplay || hover.value || focus.value || carouselReducedMotion() || props.items.length < 2 || !props.loop && index === props.items.length - 1) return;
+      const timer2 = setInterval(() => select(index + 1), carouselInterval(props.interval));
+      cleanup(() => clearInterval(timer2));
+    });
+    return (_ctx, _cache) => {
+      return openBlock(), createElementBlock("div", {
+        class: "ui-carousel",
+        role: "region",
+        "aria-roledescription": "轮播图",
+        "aria-label": __props.ariaLabel,
+        tabindex: "0",
+        onMouseenter: _cache[2] || (_cache[2] = ($event) => hover.value = true),
+        onMouseleave: _cache[3] || (_cache[3] = ($event) => hover.value = false),
+        onFocusin: _cache[4] || (_cache[4] = ($event) => focus.value = true),
+        onFocusout: blur,
+        onKeydown: keydown
+      }, [
+        createElementVNode("div", {
+          class: "ui-carousel-viewport",
+          "aria-live": __props.autoplay && !hover.value && !focus.value ? "off" : "polite"
+        }, [
+          (openBlock(true), createElementBlock(Fragment, null, renderList(__props.items, (item, i) => {
+            return openBlock(), createElementBlock("div", {
+              key: i,
+              class: "ui-carousel-slide",
+              hidden: i !== current.value,
+              role: "group",
+              "aria-roledescription": "幻灯片",
+              "aria-label": `${i + 1} / ${__props.items.length}`
+            }, [
+              createElementVNode("img", {
+                class: "ui-carousel-image",
+                src: item.src,
+                alt: item.alt ?? "",
+                title: item.title
+              }, null, 8, _hoisted_4$i)
+            ], 8, _hoisted_3$k);
+          }), 128)),
+          !__props.items.length ? (openBlock(), createElementBlock("div", _hoisted_5$c, "暂无图片")) : createCommentVNode("", true)
+        ], 8, _hoisted_2$o),
+        createElementVNode("button", {
+          type: "button",
+          class: "ui-carousel-prev",
+          "aria-label": "上一张",
+          disabled: __props.items.length < 2 || !__props.loop && current.value === 0,
+          onClick: _cache[0] || (_cache[0] = ($event) => select(current.value - 1))
+        }, "‹", 8, _hoisted_6$7),
+        createElementVNode("button", {
+          type: "button",
+          class: "ui-carousel-next",
+          "aria-label": "下一张",
+          disabled: __props.items.length < 2 || !__props.loop && current.value === __props.items.length - 1,
+          onClick: _cache[1] || (_cache[1] = ($event) => select(current.value + 1))
+        }, "›", 8, _hoisted_7$5),
+        createElementVNode("div", _hoisted_8$3, [
+          (openBlock(true), createElementBlock(Fragment, null, renderList(__props.items, (_, i) => {
+            return openBlock(), createElementBlock("button", {
+              key: i,
+              type: "button",
+              class: "ui-carousel-dot",
+              "aria-label": `第 ${i + 1} 张`,
+              "aria-current": i === current.value ? "true" : "false",
+              onClick: ($event) => select(i)
+            }, null, 8, _hoisted_9$2);
+          }), 128))
+        ])
+      ], 40, _hoisted_1$x);
+    };
+  }
+});
 const Svg = defineComponent({
   name: "UiIconSvg",
   props: {
@@ -277,6 +402,8 @@ const _sfc_main$s = /* @__PURE__ */ defineComponent({
   __name: "Button",
   props: {
     variant: { default: "default" },
+    intent: {},
+    appearance: {},
     size: { default: "md" },
     pill: { type: Boolean, default: false },
     loading: { type: Boolean, default: false },
@@ -286,12 +413,37 @@ const _sfc_main$s = /* @__PURE__ */ defineComponent({
   },
   emits: ["click"],
   setup(__props, { emit: __emit }) {
+    const VARIANT_INTENT = {
+      primary: "brand",
+      default: "neutral",
+      ghost: "neutral",
+      outline: "neutral",
+      danger: "danger"
+    };
+    const VARIANT_APPEARANCE = {
+      primary: "solid",
+      default: "solid",
+      ghost: "ghost",
+      outline: "outline",
+      danger: "solid"
+    };
+    function defaultAppearance(intent) {
+      return intent === "danger" ? "outline" : "solid";
+    }
     const props = __props;
     const emit = __emit;
     const isDisabled = computed(() => props.disabled || props.loading);
+    const legacy = computed(() => props.intent === void 0 && props.appearance === void 0);
+    const resolvedIntent = computed(() => props.intent ?? VARIANT_INTENT[props.variant]);
+    const resolvedAppearance = computed(() => {
+      if (props.appearance !== void 0) return props.appearance;
+      if (props.intent !== void 0) return defaultAppearance(resolvedIntent.value);
+      return VARIANT_APPEARANCE[props.variant];
+    });
     const cls = computed(() => [
       "ui-btn",
-      `ui-btn--${props.variant}`,
+      legacy.value ? `ui-btn--${props.variant}` : `ui-btn--intent-${resolvedIntent.value}`,
+      !legacy.value && `ui-btn--appearance-${resolvedAppearance.value}`,
       props.size !== "md" && `ui-size-${props.size}`,
       props.pill && "ui-btn--pill",
       props.loading && "ui-btn--loading"
@@ -3095,6 +3247,7 @@ export {
   _sfc_main$u as Badge,
   _sfc_main$t as Breadcrumb,
   _sfc_main$s as Button,
+  _sfc_main$x as Carousel,
   _sfc_main$r as ContextMenu,
   _sfc_main$q as DataTable,
   _sfc_main$p as DatePicker,

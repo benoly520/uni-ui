@@ -1,6 +1,8 @@
 import { h, defineComponent, ref, computed, type DefineComponent } from 'vue';
+import { carouselItems } from './carousel-fixtures';
 import {
   Button,
+  Carousel,
   Tag,
   Badge,
   Avatar,
@@ -604,6 +606,38 @@ export const vueDocs: Record<string, DemoCase[]> = {
             h(Search, { defaultValue: '茅台', options }),
             h('p', { class: 'demo-hint' }, '当前输入：' + q.value + ' · 已选：' + picked.value),
           ]);
+        },
+      }),
+    },
+  ],
+
+  Carousel: [
+    {
+      code: `<Carousel :items="slides" aria-label="产品图集" />\n// slides: { src, alt?, title? }[]，图片可用 data URI / 本地路径 / CDN`,
+      Comp: S(() => () =>
+        h('div', { style: { width: '420px' } }, [
+          h(Carousel, { items: carouselItems, ariaLabel: '产品图集' }),
+        ]),
+      ),
+    },
+    {
+      code: `<script setup>\nconst index = ref(0);\n</script>\n<Carousel :items="slides" :index="index" @change="index = $event"\n  autoplay :interval="2500" :loop="false" />\n<p>当前：{{ index + 1 }} / {{ slides.length }}</p>`,
+      Comp: defineComponent({
+        setup() {
+          const index = ref(0);
+          return () =>
+            h('div', { style: { width: '420px' } }, [
+              h(Carousel, {
+                items: carouselItems,
+                index: index.value,
+                onChange: (next: number) => (index.value = next),
+                'onUpdate:index': (next: number) => (index.value = next),
+                autoplay: true,
+                interval: 2500,
+                loop: false,
+              }),
+              h('p', { class: 'demo-hint' }, `当前：${index.value + 1} / ${carouselItems.length}`),
+            ]);
         },
       }),
     },

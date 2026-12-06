@@ -1,3 +1,5 @@
+export { default as Carousel } from './Carousel.vue';
+export type { CarouselItem, CarouselOptions as CarouselProps } from '../utils/carousel';
 export { default as Accordion } from './Accordion.vue';
 export { default as Avatar } from './Avatar.vue';
 export { default as Badge } from './Badge.vue';

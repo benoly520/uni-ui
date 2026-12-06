@@ -222,6 +222,21 @@ export const docs: ComponentDoc[] = [
     ],
   },
   {
+    id: 'Carousel',
+    label: 'Carousel 轮播',
+    category: '展示',
+    summary: '图片轮播：箭头 / 圆点 / 键盘导航，支持受控索引、循环与悬停暂停自动播放。',
+    api: [
+      { name: 'items', type: 'CarouselItem[]', default: '必填', desc: '{ src, alt?, title? } 图片列表' },
+      { name: 'index / defaultIndex', type: 'number', default: '— / 0', desc: '受控索引 / 非受控初始值' },
+      { name: 'loop', type: 'boolean', default: 'true', desc: '首尾循环；false 时边界按钮禁用' },
+      { name: 'autoplay / interval', type: 'boolean / number', default: 'false / 3000', desc: '自动播放与间隔（ms）' },
+      { name: 'ariaLabel', type: 'string', default: "'图片轮播'", desc: '根节点无障碍名称' },
+      { name: 'onChange', type: '(index: number) => void', default: '—', desc: '索引变更（React / Plain）/ @change（Vue）' },
+      { name: 'update:index', type: 'number', default: '—', desc: 'Vue 侧 v-model:index 回写' },
+    ],
+  },
+  {
     id: 'Stat',
     label: 'Stat 指标卡',
     category: '展示',
@@ -528,6 +543,7 @@ export const categories: { name: string; items: { id: string; label: string }[] 
     { id: 'Form', label: 'Form 表单' },
   ] },
   { name: '展示 Display', items: [
+    { id: 'Carousel', label: 'Carousel 轮播' },
     { id: 'Stat', label: 'Stat 指标卡' },
     { id: 'Progress', label: 'Progress 进度' },
     { id: 'Skeleton', label: 'Skeleton 骨架' },

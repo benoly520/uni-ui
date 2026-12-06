@@ -5,6 +5,28 @@
 /* 根字号基准：1rem = 16px；宿主覆盖 html font-size 即可整体放大缩小（产品缩放/大屏/无障碍） */
 html { font-size: 16px; }
 
+/* 图片轮播：三个框架共用语义主题与 DOM 类名。 */
+.ui-carousel { position: relative; width: 100%; overflow: hidden;
+  border-radius: var(--ui-radius-lg); background: var(--ui-bg-elevated); color: var(--ui-text); }
+.ui-carousel-viewport { aspect-ratio: 16 / 9; }
+.ui-carousel-slide, .ui-carousel-image { width: 100%; height: 100%; }
+.ui-carousel-slide[hidden] { display: none; }
+.ui-carousel-image { display: block; object-fit: cover; }
+.ui-carousel-empty { display: grid; height: 100%; place-items: center; color: var(--ui-text-muted); }
+.ui-carousel-prev, .ui-carousel-next { position: absolute; top: 50%; transform: translateY(-50%);
+  width: 2rem; height: 2rem; border: 1px solid var(--ui-border); border-radius: var(--ui-radius-pill);
+  background: var(--ui-bg-elevated); color: var(--ui-text); cursor: pointer; font-size: 1.5rem; }
+.ui-carousel-prev { left: .75rem; }
+.ui-carousel-next { right: .75rem; }
+.ui-carousel-prev:disabled, .ui-carousel-next:disabled { opacity: .4; cursor: default; }
+.ui-carousel-dots { position: absolute; bottom: .75rem; left: 50%; transform: translateX(-50%);
+  display: flex; gap: .5rem; padding: .5rem; border-radius: var(--ui-radius-pill);
+  background: var(--ui-bg-elevated); }
+.ui-carousel-dots:empty { display: none; }
+.ui-carousel-dot { width: .625rem; height: .625rem; padding: 0; border: 0;
+  border-radius: var(--ui-radius-pill); background: var(--ui-text-muted); cursor: pointer; }
+.ui-carousel-dot[aria-current='true'] { background: var(--ui-color-brand); }
+
 :root {
   /* — 品牌色（可覆盖，多品牌换肤的唯一入口）— */
   --ui-color-brand: #0a84ff;        /* 默认：Mac OS 系统蓝（systemBlue），有辨识度 */

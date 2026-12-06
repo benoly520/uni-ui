@@ -1,8 +1,14 @@
 type ButtonVariant = 'primary' | 'default' | 'ghost' | 'outline' | 'danger';
+type ButtonIntent = 'brand' | 'neutral' | 'danger';
+type ButtonAppearance = 'solid' | 'outline' | 'ghost';
 type ButtonSize = 'lg' | 'md' | 'xs' | 'sm';
 type __VLS_Props = {
-    /** 语义变体（颜色语义） */
+    /** 旧语义变体；新代码建议改用 intent + appearance */
     variant?: ButtonVariant;
+    /** 操作意图：品牌 / 中性 / 危险（语义色，不随品牌换肤改变含义） */
+    intent?: ButtonIntent;
+    /** 强调级别：实心 / 描边 / 幽灵（与 intent 正交） */
+    appearance?: ButtonAppearance;
     /** 尺寸 Scale（全局修饰，md 默认无类） */
     size?: ButtonSize;
     /** 胶囊形状，与语义正交，可叠加任意变体 */

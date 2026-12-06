@@ -1,7 +1,120 @@
 import { jsxs, jsx, Fragment } from "react/jsx-runtime";
-import React, { forwardRef, useState, useMemo, useCallback, useRef, useLayoutEffect, useEffect, useId, createElement } from "react";
+import React, { useState, useEffect, forwardRef, useMemo, useCallback, useRef, useLayoutEffect, useId, createElement } from "react";
+import { d as carouselIndex, c as carouselReducedMotion, a as carouselInterval, b as carouselKey } from "./carousel-hS0bryc3.js";
 import { c as cx } from "./cx-pO2J0QXL.js";
 import require$$0 from "react-dom";
+function Carousel(props) {
+  const { items, loop = true, autoplay = false } = props;
+  const [inner, setInner] = useState(props.defaultIndex ?? 0);
+  const [hover, setHover] = useState(false);
+  const [focus, setFocus] = useState(false);
+  const current = carouselIndex(props.index ?? inner, items.length);
+  function select(index) {
+    var _a;
+    const next = carouselIndex(index, items.length, loop);
+    if (!items.length || next === current) return;
+    if (props.index === void 0) setInner(next);
+    (_a = props.onChange) == null ? void 0 : _a.call(props, next);
+  }
+  useEffect(() => {
+    if (!autoplay || hover || focus || carouselReducedMotion() || items.length < 2 || !loop && current === items.length - 1) return;
+    const timer2 = setInterval(() => select(current + 1), carouselInterval(props.interval));
+    return () => clearInterval(timer2);
+  }, [
+    autoplay,
+    hover,
+    focus,
+    items.length,
+    loop,
+    current,
+    props.interval,
+    props.onChange,
+    props.index
+  ]);
+  return /* @__PURE__ */ jsxs(
+    "div",
+    {
+      className: ["ui-carousel", props.className].filter(Boolean).join(" "),
+      id: props.id,
+      style: props.style,
+      role: "region",
+      "aria-roledescription": "轮播图",
+      "aria-label": props.ariaLabel ?? "图片轮播",
+      tabIndex: 0,
+      onMouseEnter: () => setHover(true),
+      onMouseLeave: () => setHover(false),
+      onFocus: () => setFocus(true),
+      onBlur: (event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setFocus(false);
+      },
+      onKeyDown: (event) => {
+        const next = carouselKey(event, current, items.length);
+        if (next !== void 0) {
+          event.preventDefault();
+          select(next);
+        }
+      },
+      children: [
+        /* @__PURE__ */ jsxs("div", { className: "ui-carousel-viewport", "aria-live": autoplay && !hover && !focus ? "off" : "polite", children: [
+          items.map((item, i) => /* @__PURE__ */ jsx(
+            "div",
+            {
+              className: "ui-carousel-slide",
+              hidden: i !== current,
+              role: "group",
+              "aria-roledescription": "幻灯片",
+              "aria-label": `${i + 1} / ${items.length}`,
+              children: /* @__PURE__ */ jsx(
+                "img",
+                {
+                  className: "ui-carousel-image",
+                  src: item.src,
+                  alt: item.alt ?? "",
+                  title: item.title
+                }
+              )
+            },
+            i
+          )),
+          !items.length && /* @__PURE__ */ jsx("div", { className: "ui-carousel-empty", children: "暂无图片" })
+        ] }),
+        /* @__PURE__ */ jsx(
+          "button",
+          {
+            type: "button",
+            className: "ui-carousel-prev",
+            "aria-label": "上一张",
+            disabled: items.length < 2 || !loop && current === 0,
+            onClick: () => select(current - 1),
+            children: "‹"
+          }
+        ),
+        /* @__PURE__ */ jsx(
+          "button",
+          {
+            type: "button",
+            className: "ui-carousel-next",
+            "aria-label": "下一张",
+            disabled: items.length < 2 || !loop && current === items.length - 1,
+            onClick: () => select(current + 1),
+            children: "›"
+          }
+        ),
+        /* @__PURE__ */ jsx("div", { className: "ui-carousel-dots", role: "group", "aria-label": "选择图片", children: items.map((_, i) => /* @__PURE__ */ jsx(
+          "button",
+          {
+            type: "button",
+            className: "ui-carousel-dot",
+            "aria-label": `第 ${i + 1} 张`,
+            "aria-current": i === current ? "true" : "false",
+            onClick: () => select(i)
+          },
+          i
+        )) })
+      ]
+    }
+  );
+}
 function Svg({ strokeWidth, children }) {
   return /* @__PURE__ */ jsx(
     "svg",
@@ -196,8 +309,27 @@ const Breadcrumb = forwardRef(
     return /* @__PURE__ */ jsx("nav", { className: cx("ui-breadcrumb", className), style, "aria-label": ariaLabel, ref, children: nodes });
   }
 );
+const VARIANT_INTENT = {
+  primary: "brand",
+  default: "neutral",
+  ghost: "neutral",
+  outline: "neutral",
+  danger: "danger"
+};
+const VARIANT_APPEARANCE = {
+  primary: "solid",
+  default: "solid",
+  ghost: "ghost",
+  outline: "outline",
+  danger: "solid"
+};
+function defaultAppearance(intent) {
+  return intent === "danger" ? "outline" : "solid";
+}
 const Button = forwardRef(function Button2({
   variant = "default",
+  intent,
+  appearance,
   size = "md",
   pill = false,
   loading = false,
@@ -211,6 +343,9 @@ const Button = forwardRef(function Button2({
   ...rest
 }, ref) {
   const isDisabled = disabled || loading;
+  const legacy = intent === void 0 && appearance === void 0;
+  const resolvedIntent = intent ?? VARIANT_INTENT[variant];
+  const resolvedAppearance = appearance ?? (intent !== void 0 ? defaultAppearance(resolvedIntent) : VARIANT_APPEARANCE[variant]);
   return /* @__PURE__ */ jsxs(
     "button",
     {
@@ -218,7 +353,8 @@ const Button = forwardRef(function Button2({
       type,
       className: cx(
         "ui-btn",
-        `ui-btn--${variant}`,
+        legacy ? `ui-btn--${variant}` : `ui-btn--intent-${resolvedIntent}`,
+        !legacy && `ui-btn--appearance-${resolvedAppearance}`,
         size !== "md" && `ui-size-${size}`,
         pill && "ui-btn--pill",
         loading && "ui-btn--loading",
@@ -2702,6 +2838,7 @@ export {
   Badge,
   Breadcrumb,
   Button,
+  Carousel,
   ContextMenu,
   DataTable,
   DatePicker,

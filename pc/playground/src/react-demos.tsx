@@ -1,6 +1,8 @@
 import React, { useState, useRef } from 'react';
+import { carouselItems } from './carousel-fixtures';
 import {
   Button,
+  Carousel,
   Tag,
   Badge,
   Avatar,
@@ -669,6 +671,40 @@ export const reactDocs: Record<string, DemoCase[]> = {
             <p className="demo-hint">
               当前输入：{q} · 已选：{picked}
             </p>
+          </div>
+        );
+      },
+    },
+  ],
+
+  Carousel: [
+    {
+      title: '基础轮播',
+      desc: '非受控索引 + 箭头 / 圆点导航；loop 开启时首尾循环，悬停或聚焦自动暂停播放。',
+      code: `<Carousel items={slides} ariaLabel="产品图集" />\n// slides: { src, alt?, title? }[]，图片可用 data URI / 本地路径 / CDN`,
+      Comp: () => (
+        <div style={{ width: 420 }}>
+          <Carousel items={carouselItems} ariaLabel="产品图集" />
+        </div>
+      ),
+    },
+    {
+      title: '自动播放与受控索引',
+      desc: 'index + onChange 受控；autoplay 按 interval 前进，系统开启「减少动态」时不启动。',
+      code: `const [index, setIndex] = useState(0);\n<Carousel items={slides} index={index} onChange={setIndex}\n  autoplay interval={2500} loop={false} />\n<p>当前：{index + 1} / {slides.length}</p>`,
+      Comp: () => {
+        const [index, setIndex] = useState(0);
+        return (
+          <div style={{ width: 420 }}>
+            <Carousel
+              items={carouselItems}
+              index={index}
+              onChange={setIndex}
+              autoplay
+              interval={2500}
+              loop={false}
+            />
+            <p className="demo-hint">当前：{index + 1} / {carouselItems.length}</p>
           </div>
         );
       },

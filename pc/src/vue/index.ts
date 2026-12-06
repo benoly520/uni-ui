@@ -1,6 +1,8 @@
 // uni-ui · Vue 3 入口（自动聚合所有组件 + 类型 + 命令式辅助）
 // 组件零样式：应用侧需 `import 'uni-ui/theme.css'` 一次。
 
+export { default as Carousel } from './Carousel.vue';
+export type { CarouselItem, CarouselOptions as CarouselProps } from '../utils/carousel';
 export { default as Accordion } from './Accordion.vue';
 export { default as Avatar } from './Avatar.vue';
 export { default as Badge } from './Badge.vue';

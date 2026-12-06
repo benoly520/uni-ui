@@ -257,6 +257,7 @@ key 必须与组件导出名一致（如 `Button`），三端共用同一 key。
 ## 8. 设计铁律（给二开者）
 
 - **三禁**：禁 scoped 样式、禁运行时 CSS-in-JS、禁 CSS Modules 自动 hash（class 手写稳定字符串）。
-- **组件零样式**：视觉只来自 `theme.css` 已有 class，组件文件不写 CSS、不改 `theme.css`。
+- **组件零样式**：组件文件不写 CSS；视觉只来自根 `theme.css` 的 class。新增组件时只允许在
+  `theme.css` **追加**样式，并同步到 `src/theme.css`（两份内容必须逐字节一致）；改已有样式前先确认契约。
 - **三端 DOM 一致**：React / Vue / Plain 产出完全一致的标签、class、层级。
 - **零字体依赖**：`theme.css` 不含 `@font-face`，展示字体由应用侧加载（见 §3.1），缺失时回落系统字体。

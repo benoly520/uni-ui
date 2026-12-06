@@ -106,13 +106,22 @@ export function createShowcase(view: HTMLElement): ShowcaseHandle {
     }
   }
 
-  /** 构建左侧分组列表 */
+  /** 构建左侧组件统计与分组列表 */
+  const componentCount = document.createElement('div');
+  componentCount.className = 'pg-component-count';
+  const countValue = document.createElement('strong');
+  countValue.textContent = String(allItems.length);
+  const countLabel = document.createElement('span');
+  countLabel.textContent = '个组件';
+  componentCount.append(countValue, countLabel);
+  side.appendChild(componentCount);
+
   for (const cat of categories) {
     const group = document.createElement('div');
     group.className = 'pg-group';
     const title = document.createElement('div');
     title.className = 'pg-group-title';
-    title.textContent = cat.name;
+    title.textContent = `${cat.name} · ${cat.items.length}`;
     group.appendChild(title);
     for (const it of cat.items) {
       const btn = document.createElement('button');

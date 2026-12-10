@@ -90,33 +90,42 @@ export function componentContract(framework: string, components: any) {
       expect(onClick).not.toHaveBeenCalled();
     });
 
-    it('Button 新语义 intent/appearance 与旧 variant 兼容', async () => {
+    it('Button 单轴 variant 与旧 intent/appearance 别名归一', async () => {
+      const variants = await mount(framework, components.Button, { variant: 'destructive' });
+      expect(variants.host.querySelector('button')!.className).toBe(
+        'ui-btn ui-btn--destructive',
+      );
+
       const legacy = await mount(framework, components.Button, { variant: 'danger' });
-      const legacyBtn = legacy.host.querySelector('button')!;
-      expect(legacyBtn.classList.contains('ui-btn--danger')).toBe(true);
-      expect(legacyBtn.classList.contains('ui-btn--intent-danger')).toBe(false);
+      expect(legacy.host.querySelector('button')!.className).toBe(
+        'ui-btn ui-btn--destructive',
+      );
+
+      const defaultBtn = await mount(framework, components.Button, {});
+      expect(defaultBtn.host.querySelector('button')!.className).toBe(
+        'ui-btn ui-btn--secondary',
+      );
 
       const ambientDanger = await mount(framework, components.Button, { intent: 'danger' });
-      const ambientBtn = ambientDanger.host.querySelector('button')!;
-      expect(ambientBtn.classList.contains('ui-btn--intent-danger')).toBe(true);
-      expect(ambientBtn.classList.contains('ui-btn--appearance-outline')).toBe(true);
-      expect(ambientBtn.classList.contains('ui-btn--danger')).toBe(false);
+      expect(ambientDanger.host.querySelector('button')!.className).toBe(
+        'ui-btn ui-btn--destructive',
+      );
 
       const solidDanger = await mount(framework, components.Button, {
         intent: 'danger',
         appearance: 'solid',
       });
-      const solidBtn = solidDanger.host.querySelector('button')!;
-      expect(solidBtn.classList.contains('ui-btn--intent-danger')).toBe(true);
-      expect(solidBtn.classList.contains('ui-btn--appearance-solid')).toBe(true);
+      expect(solidDanger.host.querySelector('button')!.className).toBe(
+        'ui-btn ui-btn--destructive',
+      );
 
       const brandGhost = await mount(framework, components.Button, {
         variant: 'primary',
         appearance: 'ghost',
       });
-      const ghostBtn = brandGhost.host.querySelector('button')!;
-      expect(ghostBtn.classList.contains('ui-btn--intent-brand')).toBe(true);
-      expect(ghostBtn.classList.contains('ui-btn--appearance-ghost')).toBe(true);
+      expect(brandGhost.host.querySelector('button')!.className).toBe(
+        'ui-btn ui-btn--ghost',
+      );
     });
 
     it('Progress 更新数值与不确定状态', async () => {

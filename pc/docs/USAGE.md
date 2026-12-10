@@ -160,20 +160,27 @@ Plain 端同构：`import { Button } from 'uni-ui/plain'`，配合 `plain/vite` 
 
 ### 3.4 语义与外观（Button）
 
-Button 的旧 `variant` 已拆成两个正交维度，三端（React / Vue / Plain）命名一致：
+Button 采用单轴 `variant`，把颜色与强调级别合并为一个枚举，三端（React / Vue / Plain）命名一致：
 
-- `intent`：`brand | neutral | danger`，表达操作意图；
-- `appearance`：`solid | outline | ghost`，表达强调级别。
+- `primary`：品牌色实心，页面唯一主操作；
+- `secondary`：中性实心，默认值；
+- `outline` / `ghost`：描边 / 轻量操作；
+- `subtle`：品牌 soft 底的低强调操作；
+- `destructive`：危险色实心，破坏性操作。
 
 ```tsx
-<Button intent="brand" appearance="solid">保存</Button>
-<Button intent="danger">删除</Button>                  {/* 默认 outline，弱强调 */}
-<Button intent="danger" appearance="solid">确认删除</Button> {/* 确认弹窗中的最终动作 */}
+<Button variant="primary">保存</Button>
+<Button variant="secondary">取消</Button>
+<Button variant="destructive">删除</Button>
 ```
 
-旧 `variant="primary" / "default" / "ghost" / "outline" / "danger"` 继续可用，类名与视觉不变。
-新代码建议使用 `intent + appearance`：品牌色为红色或橙色时，`danger` 默认不会与主按钮
-争夺同样的实心红色，避免语义混淆。完整映射见 [`contracts/button.api.md`](../contracts/button.api.md)。
+危险操作统一为实心 `destructive`，不再区分「弱强调危险」。需要降低权重时改用
+`outline` / `ghost`，并配合破坏性文案、图标与二次确认提供冗余编码。
+
+旧 `variant="default"` / `"danger"` 与 `intent` / `appearance` 属性仍可用，但统一归一到
+单个 `variant` 类（例如 `variant="danger"` → `ui-btn--destructive`），不再输出
+`ui-btn--intent-*` / `ui-btn--appearance-*` 组合类。完整映射见
+[`contracts/button.api.md`](../contracts/button.api.md)。
 
 ## 4. 按需引入（可选）
 

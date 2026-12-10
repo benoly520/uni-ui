@@ -157,28 +157,29 @@ function SearchIcon() {
 export const plainDocs: Record<string, PlainCase[]> = {
   Button: [
     {
-      title: '意图与外观',
-      desc: 'intent 表达操作意图，appearance 表达强调级别；danger 默认 outline，避免红色品牌下与主按钮混淆。',
-      code: `<Button intent="brand" appearance="solid">保存</Button>\n<Button intent="danger">删除</Button>\n<Button intent="danger" appearance="solid">确认删除</Button>`,
+      title: '单轴变体',
+      desc: 'variant 把颜色与强调级别合并为一个枚举：primary 主操作、secondary 默认、outline 描边、ghost 轻量、destructive 危险、subtle 品牌低强调。',
+      code: `<Button variant="primary">保存</Button>\n<Button variant="secondary">次要</Button>\n<Button variant="outline">描边</Button>\n<Button variant="ghost">幽灵</Button>\n<Button variant="subtle">低强调</Button>\n<Button variant="destructive">删除</Button>`,
       Comp: () => (
         <div class="demo-row">
-          <Button intent="brand" appearance="solid">保存</Button>
-          <Button intent="danger">删除</Button>
-          <Button intent="danger" appearance="solid">确认删除</Button>
+          <Button variant="primary">保存</Button>
+          <Button variant="secondary">次要</Button>
+          <Button variant="outline">描边</Button>
+          <Button variant="ghost">幽灵</Button>
+          <Button variant="subtle">低强调</Button>
+          <Button variant="destructive">删除</Button>
         </div>
       ),
     },
     {
-      title: '语义变体',
-      desc: '通过 variant 表达操作层级：primary 主操作、default 次操作、ghost 轻量、outline 描边、danger 危险操作。',
-      code: `<Button>默认</Button>\n<Button variant="primary">主要</Button>\n<Button variant="ghost">幽灵</Button>\n<Button variant="outline">描边</Button>\n<Button variant="danger">危险</Button>`,
+      title: '旧别名兼容',
+      desc: 'intent / appearance 与旧 variant 值仍可用，但统一归一到单个 variant 类；危险操作一律实心 destructive。',
+      code: `<Button variant="danger">危险</Button>\n<Button intent="danger">删除</Button>\n<Button intent="brand" appearance="solid">保存</Button>`,
       Comp: () => (
         <div class="demo-row">
-          <Button>默认</Button>
-          <Button variant="primary">主要</Button>
-          <Button variant="ghost">幽灵</Button>
-          <Button variant="outline">描边</Button>
           <Button variant="danger">危险</Button>
+          <Button intent="danger">删除</Button>
+          <Button intent="brand" appearance="solid">保存</Button>
         </div>
       ),
     },

@@ -155,24 +155,25 @@ const S = (makeRender: () => () => ReturnType<typeof h>): DefineComponent =>
 export const vueDocs: Record<string, DemoCase[]> = {
   Button: [
     {
-      code: `<Button intent="brand" appearance="solid">保存</Button>\n<Button intent="danger">删除</Button>\n<Button intent="danger" appearance="solid">确认删除</Button>`,
+      code: `<Button variant="primary">保存</Button>\n<Button variant="secondary">次要</Button>\n<Button variant="outline">描边</Button>\n<Button variant="ghost">幽灵</Button>\n<Button variant="subtle">低强调</Button>\n<Button variant="destructive">删除</Button>`,
       Comp: S(() => () =>
         h('div', { class: 'demo-row' }, [
-          h(Button, { intent: 'brand', appearance: 'solid' }, '保存'),
-          h(Button, { intent: 'danger' }, '删除'),
-          h(Button, { intent: 'danger', appearance: 'solid' }, '确认删除'),
+          h(Button, { variant: 'primary' }, '保存'),
+          h(Button, { variant: 'secondary' }, '次要'),
+          h(Button, { variant: 'outline' }, '描边'),
+          h(Button, { variant: 'ghost' }, '幽灵'),
+          h(Button, { variant: 'subtle' }, '低强调'),
+          h(Button, { variant: 'destructive' }, '删除'),
         ]),
       ),
     },
     {
-      code: `<Button>默认</Button>\n<Button variant="primary">主要</Button>\n<Button variant="ghost">幽灵</Button>\n<Button variant="outline">描边</Button>\n<Button variant="danger">危险</Button>`,
+      code: `<Button variant="danger">危险</Button>\n<Button intent="danger">删除</Button>\n<Button intent="brand" appearance="solid">保存</Button>`,
       Comp: S(() => () =>
         h('div', { class: 'demo-row' }, [
-          h(Button, null, '默认'),
-          h(Button, { variant: 'primary' }, '主要'),
-          h(Button, { variant: 'ghost' }, '幽灵'),
-          h(Button, { variant: 'outline' }, '描边'),
           h(Button, { variant: 'danger' }, '危险'),
+          h(Button, { intent: 'danger' }, '删除'),
+          h(Button, { intent: 'brand', appearance: 'solid' }, '保存'),
         ]),
       ),
     },

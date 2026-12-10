@@ -219,17 +219,25 @@ a { color: var(--ui-color-brand); text-decoration: none; }
               box-shadow var(--ui-dur-fast) ease, border-color var(--ui-dur-fast) ease;
   user-select: none;
 }
+/* 单轴 variant：primary / secondary / outline / ghost / destructive / subtle；
+   旧 variant 类保留为别名，兼容静态 HTML。 */
 .ui-btn--primary { background: var(--ui-color-brand); color: #fff; box-shadow: var(--ui-shadow-1); }
-.ui-btn--primary:hover { background: var(--ui-color-brand-hover); transform: translateY(-1px); }
+.ui-btn--primary:hover { background: var(--ui-color-brand-hover); }
+.ui-btn--secondary { background: var(--ui-bg-elevated); color: var(--ui-text); border-color: var(--ui-border); }
+.ui-btn--secondary:hover { background: var(--ui-color-brand-soft); }
 .ui-btn--default { background: var(--ui-bg-elevated); color: var(--ui-text); border-color: var(--ui-border); }
-.ui-btn--default:hover { background: var(--ui-bg-elevated); transform: translateY(-1px); }
+.ui-btn--default:hover { background: var(--ui-color-brand-soft); }
 .ui-btn--ghost { background: transparent; color: var(--ui-text); }
 .ui-btn--ghost:hover { background: var(--ui-color-brand-soft); }
 .ui-btn--outline { background: transparent; color: var(--ui-text); border-color: var(--ui-border); }
 .ui-btn--outline:hover { border-color: var(--ui-color-brand); color: var(--ui-color-brand); background: var(--ui-color-brand-soft); }
-.ui-btn--danger { background: var(--ui-color-danger); color: #fff; }
-.ui-btn--danger:hover { transform: translateY(-1px); filter: brightness(0.95); }
-.ui-btn:active { transform: translateY(0) scale(0.98); }
+.ui-btn--destructive { background: var(--ui-color-danger); color: #fff; --ui-btn-focus: var(--ui-color-danger); }
+.ui-btn--destructive:hover { filter: brightness(0.95); }
+.ui-btn--danger { background: var(--ui-color-danger); color: #fff; --ui-btn-focus: var(--ui-color-danger); }
+.ui-btn--danger:hover { filter: brightness(0.95); }
+.ui-btn--subtle { background: var(--ui-color-brand-soft); color: var(--ui-color-brand); }
+.ui-btn--subtle:hover { background: color-mix(in srgb, var(--ui-color-brand) 20%, transparent); }
+.ui-btn:active { transform: scale(0.98); }
 .ui-btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
 .ui-btn--loading { color: transparent; position: relative; pointer-events: none; }
 .ui-btn--loading::after {

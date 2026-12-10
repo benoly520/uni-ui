@@ -1,41 +1,22 @@
 <script setup lang="ts">
 import { computed } from 'vue';
+import {
+  resolveButtonVariant,
+  type ButtonVariant,
+  type ButtonLegacyVariant,
+  type ButtonIntent,
+  type ButtonAppearance,
+} from '../utils/button';
 
-type ButtonVariant = 'primary' | 'default' | 'ghost' | 'outline' | 'danger';
-type ButtonIntent = 'brand' | 'neutral' | 'danger';
-type ButtonAppearance = 'solid' | 'outline' | 'ghost';
 type ButtonSize = 'lg' | 'md' | 'xs' | 'sm';
-
-/** 旧 variant → 意图映射，仅供兼容分支使用 */
-const VARIANT_INTENT: Record<ButtonVariant, ButtonIntent> = {
-  primary: 'brand',
-  default: 'neutral',
-  ghost: 'neutral',
-  outline: 'neutral',
-  danger: 'danger',
-};
-
-/** 旧 variant → 外观映射，仅供兼容分支使用 */
-const VARIANT_APPEARANCE: Record<ButtonVariant, ButtonAppearance> = {
-  primary: 'solid',
-  default: 'solid',
-  ghost: 'ghost',
-  outline: 'outline',
-  danger: 'solid',
-};
-
-/** 新语义下未显式指定 appearance 时的默认外观：danger 默认描边，避免与红色品牌主按钮混淆 */
-function defaultAppearance(intent: ButtonIntent): ButtonAppearance {
-  return intent === 'danger' ? 'outline' : 'solid';
-}
 
 const props = withDefaults(
   defineProps<{
-    /** 旧语义变体；新代码建议改用 intent + appearance */
-    variant?: ButtonVariant;
-    /** 操作意图：品牌 / 中性 / 危险（语义色，不随品牌换肤改变含义） */
+    /** 单轴变体：primary / secondary / outline / ghost / destructive / subtle */
+    variant?: ButtonVariant | ButtonLegacyVariant;
+    /** @deprecated 已废弃，仅作旧代码别名，归一到 variant */
     intent?: ButtonIntent;
-    /** 强调级别：实心 / 描边 / 幽灵（与 intent 正交） */
+    /** @deprecated 已废弃，仅作旧代码别名，归一到 variant */
     appearance?: ButtonAppearance;
     /** 尺寸 Scale（全局修饰，md 默认无类） */
     size?: ButtonSize;
@@ -51,7 +32,6 @@ const props = withDefaults(
     icon?: unknown;
   }>(),
   {
-    variant: 'default',
     size: 'md',
     pill: false,
     loading: false,
@@ -65,20 +45,13 @@ const emit = defineEmits<{
 }>();
 
 const isDisabled = computed(() => props.disabled || props.loading);
-
-// 未传新属性时保持旧 variant 的单类输出，确保既有使用方与 DOM 契约不变
-const legacy = computed(() => props.intent === undefined && props.appearance === undefined);
-const resolvedIntent = computed(() => props.intent ?? VARIANT_INTENT[props.variant]);
-const resolvedAppearance = computed(() => {
-  if (props.appearance !== undefined) return props.appearance;
-  if (props.intent !== undefined) return defaultAppearance(resolvedIntent.value);
-  return VARIANT_APPEARANCE[props.variant];
-});
+const resolvedVariant = computed(() =>
+  resolveButtonVariant(props.variant, props.intent, props.appearance),
+);
 
 const cls = computed(() => [
   'ui-btn',
-  legacy.value ? `ui-btn--${props.variant}` : `ui-btn--intent-${resolvedIntent.value}`,
-  !legacy.value && `ui-btn--appearance-${resolvedAppearance.value}`,
+  `ui-btn--${resolvedVariant.value}`,
   props.size !== 'md' && `ui-size-${props.size}`,
   props.pill && 'ui-btn--pill',
   props.loading && 'ui-btn--loading',

@@ -1,13 +1,11 @@
-type ButtonVariant = 'primary' | 'default' | 'ghost' | 'outline' | 'danger';
-type ButtonIntent = 'brand' | 'neutral' | 'danger';
-type ButtonAppearance = 'solid' | 'outline' | 'ghost';
+import { type ButtonVariant, type ButtonLegacyVariant, type ButtonIntent, type ButtonAppearance } from '../utils/button';
 type ButtonSize = 'lg' | 'md' | 'xs' | 'sm';
 type __VLS_Props = {
-    /** 旧语义变体；新代码建议改用 intent + appearance */
-    variant?: ButtonVariant;
-    /** 操作意图：品牌 / 中性 / 危险（语义色，不随品牌换肤改变含义） */
+    /** 单轴变体：primary / secondary / outline / ghost / destructive / subtle */
+    variant?: ButtonVariant | ButtonLegacyVariant;
+    /** @deprecated 已废弃，仅作旧代码别名，归一到 variant */
     intent?: ButtonIntent;
-    /** 强调级别：实心 / 描边 / 幽灵（与 intent 正交） */
+    /** @deprecated 已废弃，仅作旧代码别名，归一到 variant */
     appearance?: ButtonAppearance;
     /** 尺寸 Scale（全局修饰，md 默认无类） */
     size?: ButtonSize;
@@ -34,7 +32,6 @@ declare const __VLS_component: import("vue").DefineComponent<__VLS_Props, {}, {}
     type: "button" | "submit" | "reset";
     size: ButtonSize;
     disabled: boolean;
-    variant: ButtonVariant;
     pill: boolean;
     loading: boolean;
 }, {}, {}, {}, string, import("vue").ComponentProvideOptions, false, {}, any>;

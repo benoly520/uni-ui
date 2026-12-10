@@ -889,7 +889,7 @@ showMessage('已切换到研究视图', 'info');`,Comp:()=>{const e=document.cre
         <h3>多品牌换肤 — 只覆盖 <code style="font-family:var(--ui-font-mono);">--ui-color-brand</code></h3>
         <div class="row">
           <button class="skin" style="background:#ff453a;" data-skin="#ff453a" aria-pressed="false" title="绯红" aria-label="绯红（红）"></button>
-          <button class="skin" style="background:#ff6a00;" data-skin="#ff6a00" aria-pressed="false" title="丹橙" aria-label="丹橙（橙）"></button>
+          <button class="skin" style="background:#df5d3d;" data-skin="#df5d3d" aria-pressed="false" title="丹橙" aria-label="丹橙（橙）"></button>
           <button class="skin" style="background:#ffd60a;" data-skin="#ffd60a" aria-pressed="false" title="流金" aria-label="流金（黄）"></button>
           <button class="skin" style="background:#00c896;" data-skin="#00c896" aria-pressed="false" title="翡翠" aria-label="翡翠（绿）"></button>
           <button class="skin" style="background:#0a84ff;" data-skin="#0a84ff" aria-pressed="true" title="晴空（默认）" aria-label="晴空（蓝·默认）"></button>
